@@ -1,0 +1,222 @@
+{
+  "_doc": "Training runs at the full 1M budget (only the runs that are in experiments/). 'base' = the paper's standard DiffCSE command with the 1M train file; 'simcse' = the changes that turn it into SimCSE (used by runs with \"use\": \"simcse\"); each run lists only what differs. Value null = flag without value; false = remove the flag. C07 uses SimCSE without BatchNorm (the Table 15 baseline is B07). Model names resolve to /AIClub_NAS/core_baotg/khang/cache/cs221_models/<name> when that folder exists.",
+  "base": {
+    "model_name_or_path": "bert-base-uncased",
+    "generator_name": "distilbert-base-uncased",
+    "train_file": "/AIClub_NAS/core_baotg/khang/CS221/data/download/wiki1m_for_simcse.txt",
+    "num_train_epochs": "2",
+    "per_device_train_batch_size": "64",
+    "learning_rate": "7e-6",
+    "max_seq_length": "32",
+    "evaluation_strategy": "steps",
+    "eval_steps": "125",
+    "metric_for_best_model": "stsb_spearman",
+    "load_best_model_at_end": null,
+    "pooler_type": "cls",
+    "mlp_only_train": null,
+    "temp": "0.05",
+    "batchnorm": null,
+    "lambda_weight": "0.005",
+    "masking_ratio": "0.30",
+    "fp16": null,
+    "seed": "42",
+    "do_train": null,
+    "do_eval": null,
+    "overwrite_output_dir": null,
+    "logging_first_step": null
+  },
+  "simcse": {
+    "lambda_weight": "0",
+    "skip_rtd": null
+  },
+  "runs": {
+    "A02": {
+      "method": "SimCSE",
+      "tables": "1,5,8",
+      "keep_ckpt": true,
+      "use": "simcse",
+      "changes": {}
+    },
+    "A05": {
+      "method": "DiffCSE",
+      "tables": "1,3,4,5,6,7,8",
+      "keep_ckpt": true,
+      "changes": {}
+    },
+    "A08": {
+      "method": "DiffCSE",
+      "tables": "8",
+      "changes": {
+        "lambda_weight": "0.0001"
+      }
+    },
+    "A09": {
+      "method": "DiffCSE",
+      "tables": "8",
+      "changes": {
+        "lambda_weight": "0.0005"
+      }
+    },
+    "A10": {
+      "method": "DiffCSE",
+      "tables": "8",
+      "changes": {
+        "lambda_weight": "0.001"
+      }
+    },
+    "A11": {
+      "method": "DiffCSE",
+      "tables": "8",
+      "changes": {
+        "lambda_weight": "0.01"
+      }
+    },
+    "A12": {
+      "method": "DiffCSE",
+      "tables": "8",
+      "changes": {
+        "lambda_weight": "0.05"
+      }
+    },
+    "A13": {
+      "method": "DiffCSE",
+      "tables": "8",
+      "changes": {
+        "lambda_weight": "0.1"
+      }
+    },
+    "B01": {
+      "method": "DiffCSE",
+      "tables": "7,4,15",
+      "changes": {
+        "masking_ratio": "0.15"
+      }
+    },
+    "B02": {
+      "method": "DiffCSE",
+      "tables": "7",
+      "changes": {
+        "masking_ratio": "0.20"
+      }
+    },
+    "B03": {
+      "method": "DiffCSE",
+      "tables": "7",
+      "changes": {
+        "masking_ratio": "0.25"
+      }
+    },
+    "B04": {
+      "method": "DiffCSE",
+      "tables": "7",
+      "changes": {
+        "masking_ratio": "0.40"
+      }
+    },
+    "B05": {
+      "method": "DiffCSE",
+      "tables": "7",
+      "changes": {
+        "masking_ratio": "0.50"
+      }
+    },
+    "B06": {
+      "method": "DiffCSE",
+      "tables": "5",
+      "changes": {
+        "batchnorm": false
+      }
+    },
+    "B07": {
+      "method": "SimCSE",
+      "tables": "5,3,6,15",
+      "use": "simcse",
+      "changes": {
+        "batchnorm": false
+      }
+    },
+    "B08": {
+      "method": "DiffCSE w/o contrastive",
+      "tables": "3",
+      "changes": {
+        "no_contrastive": null
+      }
+    },
+    "C01": {
+      "method": "DiffCSE",
+      "tables": "6",
+      "changes": {
+        "generator_name": "bert-large-uncased"
+      }
+    },
+    "C02": {
+      "method": "DiffCSE",
+      "tables": "6",
+      "changes": {
+        "generator_name": "bert-base-uncased"
+      }
+    },
+    "C03": {
+      "method": "DiffCSE",
+      "tables": "6",
+      "changes": {
+        "generator_name": "google/bert_uncased_L-8_H-512_A-8"
+      }
+    },
+    "C04": {
+      "method": "DiffCSE",
+      "tables": "6",
+      "changes": {
+        "generator_name": "google/bert_uncased_L-4_H-512_A-8"
+      }
+    },
+    "C05": {
+      "method": "DiffCSE",
+      "tables": "6",
+      "changes": {
+        "generator_name": "google/bert_uncased_L-4_H-256_A-4"
+      }
+    },
+    "C07": {
+      "method": "SimCSE + pos MLM",
+      "tables": "15",
+      "use": "simcse",
+      "changes": {
+        "train_file": "/AIClub_NAS/core_baotg/khang/CS221/data/aug1m/v1/wiki1m_pos_mlm15.csv",
+        "batchnorm": false
+      }
+    },
+    "D01": {
+      "method": "SimCSE",
+      "tables": "1",
+      "keep_ckpt": true,
+      "use": "simcse",
+      "changes": {
+        "model_name_or_path": "roberta-base",
+        "generator_name": "distilroberta-base",
+        "learning_rate": "1e-5"
+      }
+    },
+    "D02": {
+      "method": "DiffCSE",
+      "tables": "1",
+      "keep_ckpt": true,
+      "changes": {
+        "model_name_or_path": "roberta-base",
+        "generator_name": "distilroberta-base",
+        "learning_rate": "1e-5",
+        "masking_ratio": "0.20"
+      }
+    },
+    "D03": {
+      "method": "DiffCSE (transfer)",
+      "tables": "2",
+      "keep_ckpt": true,
+      "changes": {
+        "learning_rate": "2e-6",
+        "masking_ratio": "0.15",
+        "lambda_weight": "0.05"
+      }
+    }
+  }
+}

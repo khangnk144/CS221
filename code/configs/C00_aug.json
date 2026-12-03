@@ -1,0 +1,20 @@
+{
+  "_doc": "C00: static augmented training data for SimCSE with additional positives/negatives (paper Appendix B / Table 15), full 1M budget. Read by scripts/make_augmented.py. Rows = datasets 1.2.1 text-loader rows of input_file (str.splitlines of the utf-8 text). Each row is tokenised with the training tokenizer, truncated to max_seq_length (as train.py does), augmented once with the fixed seed, and written back as text.",
+  "run_id": "C00",
+  "input_file": "/AIClub_NAS/core_baotg/khang/CS221/data/download/wiki1m_for_simcse.txt",
+  "input_sha256": "7b1825863a99aa76479b0456f7c210539dfaeeb69598b41fb4de4f524dd5a706",
+  "input_rows": 1000001,
+  "output_dir": "/AIClub_NAS/core_baotg/khang/CS221/data/aug1m/v1",
+  "tokenizer": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased",
+  "generator": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/distilbert-base-uncased",
+  "max_seq_length": 32,
+  "seed": 42,
+  "chunk_rows": 50000,
+  "generator_batch_size": 256,
+  "device": {"mlm": "cuda", "insert": "cuda", "delete": "cpu"},
+  "mlm": {"probability": 0.15, "mask_prob": 0.8, "random_prob_of_rest": 0.5},
+  "insert_ratio": 0.15,
+  "delete_ratio": 0.15,
+  "csv_columns": {"pos": ["sent0", "sent1"], "neg": ["sent0", "sent1", "hard_neg"]},
+  "check": {"n_sentences": 1000, "seed": 0, "ratio_min": 0.11, "ratio_max": 0.19, "n_examples": 20, "load_rows": 5}
+}

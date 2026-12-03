@@ -1,0 +1,5 @@
+packaging==26.3
+pip==26.0.1
+setuptools==82.0.1
+wheel==0.48.0
+wikiextractor==3.0.6

@@ -1,0 +1,51 @@
+{
+  "_doc": "D12-vists-existing: eval-only ViSTS (7 bộ test tiếng Việt) cho các checkpoint ĐÃ CÓ (chưa train tiếng Việt): 5 checkpoint công khai tiếng Anh + PromptBERT, checkpoint A02/A05/D01/D02 của nhóm, và mBERT chưa train (sàn tham chiếu, [CLS] và avg first-last). Đọc bởi scripts/eval_vists.py (dùng lại eval_new_datasets.py). stsb_test (tiếng Anh, SentEval) chỉ để kiểm tra script trước khi chạy, không phải ViSTS. PromptBERT dùng nguyên template tiếng Anh của D06 bọc câu tiếng Việt. Model tiếng Anh uncased/RoBERTa trên câu tiếng Việt: tokenizer tách dấu/bpe theo vocab tiếng Anh -> số liệu chỉ là mốc so sánh chéo ngôn ngữ.",
+  "run_id": "D12-vists-existing",
+  "data_config": "/AIClub_NAS/core_baotg/khang/CS221/code/configs/D12_vists_data.json",
+  "batch_size": 64,
+  "max_length": 512,
+  "bootstrap": {"resamples": 1000, "seed": 42, "ci": 0.95},
+  "validation": {
+    "model": "diffcse_bert_A05",
+    "dataset": "stsb_test",
+    "senteval_value": 79.68,
+    "senteval_source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/eval_sts_test.log",
+    "tolerance": 0.1
+  },
+  "average_over": ["sts12_vi", "sts13_vi", "sts14_vi", "sts15_vi", "sts16_vi", "stsb_vi", "sickr_vi"],
+  "datasets": {
+    "stsb_test": {"kind": "sts", "format": "senteval_stsb",
+                  "path": "/AIClub_NAS/core_baotg/khang/CS221/data/senteval/STS/STSBenchmark/sts-test.csv"},
+    "sts12_vi": {"kind": "sts", "format": "hf", "columns": ["sentence1", "sentence2"], "label": "score"},
+    "sts13_vi": {"kind": "sts", "format": "hf", "columns": ["sentence1", "sentence2"], "label": "score"},
+    "sts14_vi": {"kind": "sts", "format": "hf", "columns": ["sentence1", "sentence2"], "label": "score"},
+    "sts15_vi": {"kind": "sts", "format": "hf", "columns": ["sentence1", "sentence2"], "label": "score"},
+    "sts16_vi": {"kind": "sts", "format": "hf", "columns": ["sentence1", "sentence2"], "label": "score"},
+    "stsb_vi": {"kind": "sts", "format": "hf", "columns": ["sentence1", "sentence2"], "label": "score"},
+    "sickr_vi": {"kind": "sts", "format": "hf", "columns": ["sentence1", "sentence2"], "label": "score"}
+  },
+  "models": {
+    "simcse_bert": {"path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+                    "encoder": "pooler", "pooler": "cls_before_pooler"},
+    "diffcse_bert": {"path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+                     "encoder": "pooler", "pooler": "cls_before_pooler"},
+    "promptbert": {"path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/royokong/unsup-PromptBERT",
+                   "encoder": "prompt", "prompt_config": "/AIClub_NAS/core_baotg/khang/CS221/code/configs/D06.json"},
+    "simcse_roberta": {"path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+                       "encoder": "pooler", "pooler": "cls_before_pooler"},
+    "diffcse_roberta": {"path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+                        "encoder": "pooler", "pooler": "cls_before_pooler"},
+    "simcse_bert_A02": {"path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+                        "encoder": "pooler", "pooler": "cls_before_pooler"},
+    "diffcse_bert_A05": {"path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+                         "encoder": "pooler", "pooler": "cls_before_pooler"},
+    "simcse_roberta_D01": {"path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+                           "encoder": "pooler", "pooler": "cls_before_pooler"},
+    "diffcse_roberta_D02": {"path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+                            "encoder": "pooler", "pooler": "cls_before_pooler"},
+    "mbert_cls": {"path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-multilingual-cased",
+                  "encoder": "pooler", "pooler": "cls_before_pooler"},
+    "mbert_avg_first_last": {"path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-multilingual-cased",
+                             "encoder": "pooler", "pooler": "avg_first_last"}
+  }
+}

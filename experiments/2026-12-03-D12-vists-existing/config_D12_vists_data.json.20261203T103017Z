@@ -1,0 +1,14 @@
+{
+  "_doc": "D12: ViSTS (anti-ai/ViSTS, 7 bộ test tiếng Việt dịch từ STS12-16, STS-B, SICK-R), tải thẳng file .jsonl từ HF Hub ở commit ghim. Đọc bởi scripts/download_new_en.py (cùng định dạng config với D11_data.json) và scripts/eval_vists.py. File đích: <dest_root>/<key>/<revision>/<basename>, kèm <file>.provenance.json. Revision = sha nhánh main lúc tải (2026-12-03, lastModified 2024-04-10). sickr_vi có 9.927 cặp = toàn bộ SICK (train+trial+test), không phải 4.927 cặp test như SICKRelatedness của SentEval; STS12-16 là các tập con nối lại (Spearman tính trên toàn bộ cặp, giống chế độ 'all' của SimCSE).",
+  "dest_root": "/AIClub_NAS/core_baotg/khang/CS221/data/vi/vists",
+  "url_template": "https://huggingface.co/datasets/{repo}/resolve/{revision}/{file}",
+  "datasets": {
+    "sts12_vi": {"repo": "anti-ai/ViSTS", "revision": "2368879e681c277a1da7e013b3f4ae8573e88c4f", "file": "test/sts12/sts12_vi.jsonl", "license": "mit (dataset card)"},
+    "sts13_vi": {"repo": "anti-ai/ViSTS", "revision": "2368879e681c277a1da7e013b3f4ae8573e88c4f", "file": "test/sts13/sts13_vi.jsonl", "license": "mit (dataset card)"},
+    "sts14_vi": {"repo": "anti-ai/ViSTS", "revision": "2368879e681c277a1da7e013b3f4ae8573e88c4f", "file": "test/sts14/sts14_vi.jsonl", "license": "mit (dataset card)"},
+    "sts15_vi": {"repo": "anti-ai/ViSTS", "revision": "2368879e681c277a1da7e013b3f4ae8573e88c4f", "file": "test/sts15/sts15_vi.jsonl", "license": "mit (dataset card)"},
+    "sts16_vi": {"repo": "anti-ai/ViSTS", "revision": "2368879e681c277a1da7e013b3f4ae8573e88c4f", "file": "test/sts16/sts16_vi.jsonl", "license": "mit (dataset card)"},
+    "stsb_vi": {"repo": "anti-ai/ViSTS", "revision": "2368879e681c277a1da7e013b3f4ae8573e88c4f", "file": "test/stsb/stsbenchmark_vi.jsonl", "license": "mit (dataset card)"},
+    "sickr_vi": {"repo": "anti-ai/ViSTS", "revision": "2368879e681c277a1da7e013b3f4ae8573e88c4f", "file": "test/sickr_sts/sickr_sts_vi.jsonl", "license": "mit (dataset card)"}
+  }
+}

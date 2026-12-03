@@ -1,0 +1,17 @@
+[eval] D03_diffcse_bert_trans (/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out, cls_before_pooler) start 2026-12-01T14:27:50+00:00
+[eval] D03_diffcse_bert_trans done; table:
++-------+-------+-------+-------+-------+-------+-------+-------+
+|   MR  |   CR  |  SUBJ |  MPQA |  SST2 |  TREC |  MRPC |  Avg. |
++-------+-------+-------+-------+-------+-------+-------+-------+
+| 82.39 | 86.99 | 95.16 | 89.33 | 86.38 | 90.40 | 76.29 | 86.71 |
++-------+-------+-------+-------+-------+-------+-------+-------+
+/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out {"MR": "82.39", "CR": "86.99", "SUBJ": "95.16", "MPQA": "89.33", "SST2": "86.38", "TREC": "90.40", "MRPC": "76.29", "Avg.": "86.71"}
+[eval] A02_simcse_bert (/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out, cls_before_pooler) start 2026-12-01T18:15:49+00:00
+[eval] A02_simcse_bert done; table:
++-------+-------+-------+-------+-------+-------+-------+-------+
+|   MR  |   CR  |  SUBJ |  MPQA |  SST2 |  TREC |  MRPC |  Avg. |
++-------+-------+-------+-------+-------+-------+-------+-------+
+| 81.19 | 86.12 | 94.98 | 89.30 | 85.17 | 89.60 | 76.35 | 86.10 |
++-------+-------+-------+-------+-------+-------+-------+-------+
+/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out {"MR": "81.19", "CR": "86.12", "SUBJ": "94.98", "MPQA": "89.30", "SST2": "85.17", "TREC": "89.60", "MRPC": "76.35", "Avg.": "86.10"}
+[eval] finished 2026-12-01T20:48:45+00:00

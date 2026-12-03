@@ -1,0 +1,12 @@
+epoch = 2.0
+eval_CR = 86.94
+eval_MPQA = 88.42
+eval_MR = 81.55
+eval_MRPC = 75.29
+eval_SST2 = 88.07
+eval_SUBJ = 95.12
+eval_TREC = 82.48
+eval_avg_sts = 0.7846277667282476
+eval_avg_transfer = 85.41
+eval_sickr_spearman = 0.7398264656594514
+eval_stsb_spearman = 0.8294290677970438

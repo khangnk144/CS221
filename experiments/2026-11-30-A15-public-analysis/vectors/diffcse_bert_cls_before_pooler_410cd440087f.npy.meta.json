@@ -1,0 +1,23 @@
+{
+  "key": {
+    "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+    "revision": "ea605f716bd57f97407640374487c2c9effc94af",
+    "pooler": "cls_before_pooler",
+    "input": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/sentences.txt",
+    "input_sha256": "7e705a1b243ddb645f882fdf811ba58084328dc03db54f74a71203b7385ce333"
+  },
+  "shape": [
+    2761,
+    768
+  ],
+  "dtype": "float32",
+  "utc_time": "2026-11-30T19:13:44+00:00",
+  "code": {
+    "commit": "2a58525af53394598cb96b5ec577fa0644a5eaf9",
+    "dirty": false
+  },
+  "torch": "1.7.1+cu110",
+  "transformers": "4.2.1",
+  "device": "Tesla P40",
+  "cuda_visible_devices": "4"
+}

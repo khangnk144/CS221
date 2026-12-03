@@ -1,0 +1,17 @@
+{
+  "_doc": "D06: eval checkpoint PromptBERT công khai trên 7 STS test, đúng lệnh `bash eval_only.sh unsup-bert` của repo kongds/Prompt-BERT @ 690ba6e (không --mask_embedding_sentence_delta: template denoising chỉ dùng lúc train trong run.sh unsup-bert; lúc eval thì không). Template cũng được D11 (configs/D11.json -> prompt_config) dùng lại cho PromptBERT.",
+  "run_id": "D06",
+  "python": "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python",
+  "evaluation_dir": "/AIClub_NAS/core_baotg/khang/CS221/code/promptbert",
+  "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/royokong/unsup-PromptBERT",
+  "template": "*cls*_This_sentence_of_\"*sent_0*\"_means*mask*.*sep+*",
+  "evaluation_args": ["--pooler", "avg", "--mode", "test", "--task_set", "sts", "--mask_embedding_sentence"],
+  "reference": {
+    "_source": "README.md của kongds/Prompt-BERT @ 690ba6ef3a1d954c24d9a992ff8e339816866a05, dòng royokong/unsup-PromptBERT (mean ± std qua nhiều seed train; số giống hệt từ commit fbc6f60 khi link còn là Google Drive)",
+    "tasks": {"STS12": 71.56, "STS13": 84.58, "STS14": 76.98, "STS15": 84.47, "STS16": 80.60,
+              "STSBenchmark": 81.60, "SICKRelatedness": 69.87},
+    "avg": 78.54,
+    "avg_std_over_seeds": 0.15,
+    "pass_tolerance": 0.3
+  }
+}

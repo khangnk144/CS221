@@ -1,0 +1,98 @@
+2026-11-30 19:26:11,507 : ***** Transfer task : STS12 *****
+
+
+/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/promptbert/./SentEval/senteval/sts.py:42: VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray
+  sent1 = np.array([s.split() for s in sent1])[not_empty_idx]
+/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/promptbert/./SentEval/senteval/sts.py:43: VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray
+  sent2 = np.array([s.split() for s in sent2])[not_empty_idx]
+2026-11-30 19:26:14,068 : MSRpar : pearson = 0.6723, spearman = 0.6621
+2026-11-30 19:26:15,326 : MSRvid : pearson = 0.8876, spearman = 0.8883
+2026-11-30 19:26:16,323 : SMTeuroparl : pearson = 0.4860, spearman = 0.6078
+2026-11-30 19:26:18,035 : surprise.OnWN : pearson = 0.7647, spearman = 0.7192
+2026-11-30 19:26:18,960 : surprise.SMTnews : pearson = 0.6922, spearman = 0.6180
+2026-11-30 19:26:18,964 : ALL : Pearson = 0.8046,             Spearman = 0.7198
+2026-11-30 19:26:18,965 : ALL (weighted average) : Pearson = 0.7216,             Spearman = 0.7168
+2026-11-30 19:26:18,965 : ALL (average) : Pearson = 0.7006,             Spearman = 0.6991
+
+2026-11-30 19:26:18,972 : ***** Transfer task : STS13 (-SMT) *****
+
+
+2026-11-30 19:26:19,855 : FNWN : pearson = 0.5861, spearman = 0.5960
+2026-11-30 19:26:21,271 : headlines : pearson = 0.8237, spearman = 0.8325
+2026-11-30 19:26:22,344 : OnWN : pearson = 0.8758, spearman = 0.8527
+2026-11-30 19:26:22,347 : ALL : Pearson = 0.8408,             Spearman = 0.8466
+2026-11-30 19:26:22,347 : ALL (weighted average) : Pearson = 0.8133,             Spearman = 0.8103
+2026-11-30 19:26:22,347 : ALL (average) : Pearson = 0.7619,             Spearman = 0.7604
+
+2026-11-30 19:26:22,350 : ***** Transfer task : STS14 *****
+
+
+2026-11-30 19:26:23,793 : deft-forum : pearson = 0.5828, spearman = 0.5743
+2026-11-30 19:26:24,724 : deft-news : pearson = 0.8015, spearman = 0.7716
+2026-11-30 19:26:26,272 : headlines : pearson = 0.8063, spearman = 0.7928
+2026-11-30 19:26:27,693 : images : pearson = 0.8588, spearman = 0.8395
+2026-11-30 19:26:29,177 : OnWN : pearson = 0.8982, spearman = 0.8726
+2026-11-30 19:26:30,970 : tweet-news : pearson = 0.8070, spearman = 0.7447
+2026-11-30 19:26:30,976 : ALL : Pearson = 0.8060,             Spearman = 0.7713
+2026-11-30 19:26:30,976 : ALL (weighted average) : Pearson = 0.8081,             Spearman = 0.7806
+2026-11-30 19:26:30,976 : ALL (average) : Pearson = 0.7924,             Spearman = 0.7659
+
+2026-11-30 19:26:30,983 : ***** Transfer task : STS15 *****
+
+
+2026-11-30 19:26:32,411 : answers-forums : pearson = 0.7819, spearman = 0.7871
+2026-11-30 19:26:33,865 : answers-students : pearson = 0.7723, spearman = 0.7819
+2026-11-30 19:26:35,038 : belief : pearson = 0.8248, spearman = 0.8374
+2026-11-30 19:26:36,649 : headlines : pearson = 0.8370, spearman = 0.8426
+2026-11-30 19:26:38,159 : images : pearson = 0.8749, spearman = 0.8889
+2026-11-30 19:26:38,165 : ALL : Pearson = 0.8383,             Spearman = 0.8452
+2026-11-30 19:26:38,165 : ALL (weighted average) : Pearson = 0.8219,             Spearman = 0.8314
+2026-11-30 19:26:38,165 : ALL (average) : Pearson = 0.8182,             Spearman = 0.8276
+
+2026-11-30 19:26:38,172 : ***** Transfer task : STS16 *****
+
+
+2026-11-30 19:26:39,295 : answer-answer : pearson = 0.7407, spearman = 0.7404
+2026-11-30 19:26:39,777 : headlines : pearson = 0.8144, spearman = 0.8342
+2026-11-30 19:26:40,300 : plagiarism : pearson = 0.8563, spearman = 0.8606
+2026-11-30 19:26:41,129 : postediting : pearson = 0.8680, spearman = 0.8846
+2026-11-30 19:26:41,566 : question-question : pearson = 0.7399, spearman = 0.7476
+2026-11-30 19:26:41,568 : ALL : Pearson = 0.8006,             Spearman = 0.8110
+2026-11-30 19:26:41,569 : ALL (weighted average) : Pearson = 0.8047,             Spearman = 0.8143
+2026-11-30 19:26:41,569 : ALL (average) : Pearson = 0.8039,             Spearman = 0.8135
+
+2026-11-30 19:26:41,572 : 
+
+***** Transfer task : STSBenchmark*****
+
+
+2026-11-30 19:26:55,731 : train : pearson = 0.8252, spearman = 0.8078
+2026-11-30 19:26:59,683 : dev : pearson = 0.8527, spearman = 0.8545
+2026-11-30 19:27:03,123 : test : pearson = 0.8185, spearman = 0.8203
+2026-11-30 19:27:03,132 : ALL : Pearson = 0.8300,             Spearman = 0.8210
+2026-11-30 19:27:03,132 : ALL (weighted average) : Pearson = 0.8289,             Spearman = 0.8179
+2026-11-30 19:27:03,132 : ALL (average) : Pearson = 0.8321,             Spearman = 0.8275
+
+2026-11-30 19:27:03,146 : 
+
+***** Transfer task : SICKRelatedness*****
+
+
+2026-11-30 19:27:12,799 : train : pearson = 0.7970, spearman = 0.7116
+2026-11-30 19:27:13,954 : dev : pearson = 0.7894, spearman = 0.7333
+2026-11-30 19:27:24,402 : test : pearson = 0.7891, spearman = 0.7064
+2026-11-30 19:27:24,408 : ALL : Pearson = 0.7927,             Spearman = 0.7101
+2026-11-30 19:27:24,408 : ALL (weighted average) : Pearson = 0.7927,             Spearman = 0.7101
+2026-11-30 19:27:24,409 : ALL (average) : Pearson = 0.7918,             Spearman = 0.7171
+
+------ test ------
++-------+-------+-------+-------+-------+--------------+-----------------+-------+
+| STS12 | STS13 | STS14 | STS15 | STS16 | STSBenchmark | SICKRelatedness |  Avg. |
++-------+-------+-------+-------+-------+--------------+-----------------+-------+
+| 71.98 | 84.66 | 77.13 | 84.52 | 81.10 |    82.03     |      70.64      | 78.87 |
++-------+-------+-------+-------+-------+--------------+-----------------+-------+
++------+------+------+------+------+------+------+------+
+|  MR  |  CR  | SUBJ | MPQA | SST2 | TREC | MRPC | Avg. |
++------+------+------+------+------+------+------+------+
+| 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
++------+------+------+------+------+------+------+------+

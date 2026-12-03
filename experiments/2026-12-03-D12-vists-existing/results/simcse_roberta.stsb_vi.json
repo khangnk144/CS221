@@ -1,0 +1,51 @@
+{
+  "key": {
+    "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+    "revision": "db28710348cf9f33a2be25c505f98f0fbbbfe768",
+    "encoder": {
+      "encoder": "pooler",
+      "pooler": "cls_before_pooler",
+      "truncation_max_length": 512
+    },
+    "data": {
+      "path": "/AIClub_NAS/core_baotg/khang/CS221/data/vi/vists/stsb_vi/2368879e681c277a1da7e013b3f4ae8573e88c4f/stsbenchmark_vi.jsonl",
+      "sha256": "f2b7a73bf2dd40554b2c4108565767c755f12b8c93378d195de192a8dfdaa867",
+      "rows": 1379
+    },
+    "kind": "sts",
+    "bootstrap": {
+      "resamples": 1000,
+      "seed": 42,
+      "ci": 0.95
+    },
+    "max_length": 512,
+    "code_sha256": {
+      "eval_new_datasets.py": "fbea9ae46ed2e3815945bc8d4f5c1b8bdeb99db27ca4ed31f9e255456dead849",
+      "encode.py": "dfb63f86b503208ed8b6d9b6e262ed4873b2b1587427d4c96a0735bdec7b7a55",
+      "prompt_encoder.py": "ebe0929217162efe8f5bd8723a99ee057b2b9c5f5a8782425fb4660b02feca71"
+    }
+  },
+  "model_name": "simcse_roberta",
+  "dataset": "stsb_vi",
+  "kind": "sts",
+  "metric": "spearman_x100",
+  "n_pairs": 1379,
+  "n_unique_sentences": 2488,
+  "n_sentences_over_max_length": 0,
+  "n_truncated_by_prompt_encoder": null,
+  "value": 48.3345698514393,
+  "ci_low": 44.03747399274168,
+  "ci_high": 52.33571344415849,
+  "bootstrap_std": 2.1661106314784524,
+  "utc_time": "2026-12-03T10:40:43+00:00",
+  "code": {
+    "commit": "a703866263c98d19b8c450b592dfbc341e3b93c6",
+    "dirty": true
+  },
+  "host": "<host>",
+  "device": "Tesla P40",
+  "cuda_visible_devices": "4",
+  "torch": "1.7.1+cu110",
+  "transformers": "4.2.1",
+  "python": "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python"
+}

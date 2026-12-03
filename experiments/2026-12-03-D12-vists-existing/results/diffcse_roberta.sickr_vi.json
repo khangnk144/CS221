@@ -1,0 +1,51 @@
+{
+  "key": {
+    "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+    "revision": "86997f384192a00b3fdc451cf1d2ec47d32fa138",
+    "encoder": {
+      "encoder": "pooler",
+      "pooler": "cls_before_pooler",
+      "truncation_max_length": 512
+    },
+    "data": {
+      "path": "/AIClub_NAS/core_baotg/khang/CS221/data/vi/vists/sickr_vi/2368879e681c277a1da7e013b3f4ae8573e88c4f/sickr_sts_vi.jsonl",
+      "sha256": "0b51895e1f31aa075a08970c5283edb41f203f067a625a520d0939a655088ea8",
+      "rows": 9927
+    },
+    "kind": "sts",
+    "bootstrap": {
+      "resamples": 1000,
+      "seed": 42,
+      "ci": 0.95
+    },
+    "max_length": 512,
+    "code_sha256": {
+      "eval_new_datasets.py": "fbea9ae46ed2e3815945bc8d4f5c1b8bdeb99db27ca4ed31f9e255456dead849",
+      "encode.py": "dfb63f86b503208ed8b6d9b6e262ed4873b2b1587427d4c96a0735bdec7b7a55",
+      "prompt_encoder.py": "ebe0929217162efe8f5bd8723a99ee057b2b9c5f5a8782425fb4660b02feca71"
+    }
+  },
+  "model_name": "diffcse_roberta",
+  "dataset": "sickr_vi",
+  "kind": "sts",
+  "metric": "spearman_x100",
+  "n_pairs": 9927,
+  "n_unique_sentences": 5740,
+  "n_sentences_over_max_length": 0,
+  "n_truncated_by_prompt_encoder": null,
+  "value": 50.39735092789602,
+  "ci_low": 48.950124846194974,
+  "ci_high": 51.83375853574283,
+  "bootstrap_std": 0.7368699839674447,
+  "utc_time": "2026-12-03T10:43:29+00:00",
+  "code": {
+    "commit": "a703866263c98d19b8c450b592dfbc341e3b93c6",
+    "dirty": true
+  },
+  "host": "<host>",
+  "device": "Tesla P40",
+  "cuda_visible_devices": "4",
+  "torch": "1.7.1+cu110",
+  "transformers": "4.2.1",
+  "python": "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python"
+}

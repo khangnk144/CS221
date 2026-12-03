@@ -1,0 +1,22 @@
+
+### 2026-11-30T19:13:09+00:00 /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python encode.py --model /AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts --pooler cls_before_pooler --input /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/sentences.txt --output /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/diffcse_bert_cls_before_pooler_410cd440087f.npy
+2026-11-30 19:13:12,866 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts
+Some weights of BertModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts and are newly initialized: ['bert.pooler.dense.weight', 'bert.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+2026-11-30 19:13:45,107 INFO encode: Đã ghi 2761 vector -> /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/diffcse_bert_cls_before_pooler_410cd440087f.npy
+
+### 2026-11-30T19:13:45+00:00 /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python analysis_retrieval.py --vectors /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/diffcse_bert_cls_before_pooler_410cd440087f.npy --config /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/config_A15_public.json --out /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/retrieval_diffcse_bert.json
+{"main": [79.9, 95.36, 97.42], "row_level": [63.4, 92.27, 96.39]}
+
+### 2026-11-30T19:13:47+00:00 /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python analysis_align_uniform.py --vectors /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/diffcse_bert_cls_before_pooler_410cd440087f.npy --config /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/config_A15_public.json --out /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/align_uniform_diffcse_bert.json
+alignment(>4) 0.0967, alignment(=5) 0.0831, uniformity -1.4593
+
+### 2026-11-30T19:13:53+00:00 /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python plot_cosine_dist.py compute --vectors /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/diffcse_bert_cls_before_pooler_410cd440087f.npy --config /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/config_A15_public.json --out /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/cosine_diffcse_bert.json

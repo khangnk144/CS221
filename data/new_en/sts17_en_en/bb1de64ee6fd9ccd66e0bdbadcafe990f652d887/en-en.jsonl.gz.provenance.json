@@ -1,0 +1,19 @@
+{
+  "key": "sts17_en_en",
+  "repo": "mteb/sts17-crosslingual-sts",
+  "revision": "bb1de64ee6fd9ccd66e0bdbadcafe990f652d887",
+  "file": "test/en-en.jsonl.gz",
+  "url": "https://huggingface.co/datasets/mteb/sts17-crosslingual-sts/resolve/bb1de64ee6fd9ccd66e0bdbadcafe990f652d887/test/en-en.jsonl.gz",
+  "path": "/AIClub_NAS/core_baotg/khang/CS221/data/new_en/sts17_en_en/bb1de64ee6fd9ccd66e0bdbadcafe990f652d887/en-en.jsonl.gz",
+  "bytes": 8857,
+  "sha256": "fcb0a275365b9c600fe1954a20eae089a258b18ab518a5fcdf9ec2d5a9ce50e5",
+  "rows": 250,
+  "columns": [
+    "sentence1",
+    "sentence2",
+    "score",
+    "lang"
+  ],
+  "license": "unknown (dataset card)",
+  "utc_time": "2026-11-30T19:26:49+00:00"
+}

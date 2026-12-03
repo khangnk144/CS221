@@ -1,0 +1,101 @@
+Some weights of RobertaModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out and are newly initialized: ['roberta.pooler.dense.weight', 'roberta.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-01 21:06:06,237 : ***** Transfer task : STS12 *****
+
+
+/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/code/diffcse/./SentEval/senteval/sts.py:42: VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray
+  sent1 = np.array([s.split() for s in sent1])[not_empty_idx]
+/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/code/diffcse/./SentEval/senteval/sts.py:43: VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray
+  sent2 = np.array([s.split() for s in sent2])[not_empty_idx]
+2026-12-01 21:06:09,939 : MSRpar : pearson = 0.6214, spearman = 0.6234
+2026-12-01 21:06:11,377 : MSRvid : pearson = 0.8432, spearman = 0.8426
+2026-12-01 21:06:12,625 : SMTeuroparl : pearson = 0.5026, spearman = 0.5578
+2026-12-01 21:06:14,894 : surprise.OnWN : pearson = 0.7466, spearman = 0.7072
+2026-12-01 21:06:16,154 : surprise.SMTnews : pearson = 0.6893, spearman = 0.5834
+2026-12-01 21:06:16,157 : ALL : Pearson = 0.7530,             Spearman = 0.6870
+2026-12-01 21:06:16,158 : ALL (weighted average) : Pearson = 0.6963,             Spearman = 0.6817
+2026-12-01 21:06:16,158 : ALL (average) : Pearson = 0.6806,             Spearman = 0.6629
+
+2026-12-01 21:06:16,162 : ***** Transfer task : STS13 (-SMT) *****
+
+
+2026-12-01 21:06:17,424 : FNWN : pearson = 0.5345, spearman = 0.5557
+2026-12-01 21:06:19,277 : headlines : pearson = 0.7853, spearman = 0.7886
+2026-12-01 21:06:20,474 : OnWN : pearson = 0.8344, spearman = 0.8205
+2026-12-01 21:06:20,476 : ALL : Pearson = 0.8037,             Spearman = 0.8112
+2026-12-01 21:06:20,476 : ALL (weighted average) : Pearson = 0.7721,             Spearman = 0.7712
+2026-12-01 21:06:20,476 : ALL (average) : Pearson = 0.7181,             Spearman = 0.7216
+
+2026-12-01 21:06:20,478 : ***** Transfer task : STS14 *****
+
+
+2026-12-01 21:06:21,998 : deft-forum : pearson = 0.5329, spearman = 0.5252
+2026-12-01 21:06:23,480 : deft-news : pearson = 0.7820, spearman = 0.7473
+2026-12-01 21:06:25,526 : headlines : pearson = 0.7678, spearman = 0.7583
+2026-12-01 21:06:27,357 : images : pearson = 0.8258, spearman = 0.8038
+2026-12-01 21:06:29,111 : OnWN : pearson = 0.8514, spearman = 0.8445
+2026-12-01 21:06:31,548 : tweet-news : pearson = 0.7622, spearman = 0.7012
+2026-12-01 21:06:31,553 : ALL : Pearson = 0.7676,             Spearman = 0.7352
+2026-12-01 21:06:31,554 : ALL (weighted average) : Pearson = 0.7680,             Spearman = 0.7444
+2026-12-01 21:06:31,554 : ALL (average) : Pearson = 0.7537,             Spearman = 0.7300
+
+2026-12-01 21:06:31,560 : ***** Transfer task : STS15 *****
+
+
+2026-12-01 21:06:33,662 : answers-forums : pearson = 0.6659, spearman = 0.6702
+2026-12-01 21:06:35,473 : answers-students : pearson = 0.7427, spearman = 0.7479
+2026-12-01 21:06:37,206 : belief : pearson = 0.7751, spearman = 0.7835
+2026-12-01 21:06:39,366 : headlines : pearson = 0.8128, spearman = 0.8247
+2026-12-01 21:06:41,203 : images : pearson = 0.8730, spearman = 0.8891
+2026-12-01 21:06:41,207 : ALL : Pearson = 0.7943,             Spearman = 0.8053
+2026-12-01 21:06:41,208 : ALL (weighted average) : Pearson = 0.7872,             Spearman = 0.7971
+2026-12-01 21:06:41,208 : ALL (average) : Pearson = 0.7739,             Spearman = 0.7831
+
+2026-12-01 21:06:41,212 : ***** Transfer task : STS16 *****
+
+
+2026-12-01 21:06:42,289 : answer-answer : pearson = 0.7263, spearman = 0.7382
+2026-12-01 21:06:42,921 : headlines : pearson = 0.8129, spearman = 0.8378
+2026-12-01 21:06:43,654 : plagiarism : pearson = 0.8543, spearman = 0.8606
+2026-12-01 21:06:44,998 : postediting : pearson = 0.8381, spearman = 0.8608
+2026-12-01 21:06:45,515 : question-question : pearson = 0.7286, spearman = 0.7327
+2026-12-01 21:06:45,518 : ALL : Pearson = 0.7903,             Spearman = 0.8071
+2026-12-01 21:06:45,518 : ALL (weighted average) : Pearson = 0.7927,             Spearman = 0.8071
+2026-12-01 21:06:45,518 : ALL (average) : Pearson = 0.7921,             Spearman = 0.8060
+
+2026-12-01 21:06:45,521 : 
+
+***** Transfer task : STSBenchmark*****
+
+
+2026-12-01 21:07:06,166 : train : pearson = 0.7987, spearman = 0.7826
+2026-12-01 21:07:12,369 : dev : pearson = 0.8226, spearman = 0.8307
+2026-12-01 21:07:17,400 : test : pearson = 0.7898, spearman = 0.7918
+2026-12-01 21:07:17,406 : ALL : Pearson = 0.8023,             Spearman = 0.7961
+2026-12-01 21:07:17,407 : ALL (weighted average) : Pearson = 0.8014,             Spearman = 0.7924
+2026-12-01 21:07:17,407 : ALL (average) : Pearson = 0.8037,             Spearman = 0.8017
+
+2026-12-01 21:07:17,418 : 
+
+***** Transfer task : SICKRelatedness*****
+
+
+2026-12-01 21:07:30,231 : train : pearson = 0.7659, spearman = 0.6852
+2026-12-01 21:07:31,840 : dev : pearson = 0.7665, spearman = 0.6968
+2026-12-01 21:07:45,675 : test : pearson = 0.7621, spearman = 0.6804
+2026-12-01 21:07:45,684 : ALL : Pearson = 0.7640,             Spearman = 0.6833
+2026-12-01 21:07:45,684 : ALL (weighted average) : Pearson = 0.7640,             Spearman = 0.6834
+2026-12-01 21:07:45,685 : ALL (average) : Pearson = 0.7648,             Spearman = 0.6875
+
+------ test ------
++-------+-------+-------+-------+-------+--------------+-----------------+-------+
+| STS12 | STS13 | STS14 | STS15 | STS16 | STSBenchmark | SICKRelatedness |  Avg. |
++-------+-------+-------+-------+-------+--------------+-----------------+-------+
+| 68.70 | 81.12 | 73.52 | 80.53 | 80.71 |    79.18     |      68.04      | 75.97 |
++-------+-------+-------+-------+-------+--------------+-----------------+-------+
++------+------+------+------+------+------+------+------+
+|  MR  |  CR  | SUBJ | MPQA | SST2 | TREC | MRPC | Avg. |
++------+------+------+------+------+------+------+------+
+| 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
++------+------+------+------+------+------+------+------+
+/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out {"STS12": "68.70", "STS13": "81.12", "STS14": "73.52", "STS15": "80.53", "STS16": "80.71", "STSBenchmark": "79.18", "SICKRelatedness": "68.04", "Avg.": "75.97"}

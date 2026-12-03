@@ -1,0 +1,6 @@
+[run_one] B07 start 2026-11-30T16:55:53+00:00 host=<host> CUDA_VISIBLE_DEVICES=5 (rtx5-cuda5)
+  File "<stdin>", line 25
+    tr = s["train_results.txt"]
+    ^
+IndentationError: expected an indented block
+[run_one] B07 done 2026-12-01T01:34:33+00:00

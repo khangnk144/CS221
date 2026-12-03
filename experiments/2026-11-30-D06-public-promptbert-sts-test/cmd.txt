@@ -1,0 +1,1 @@
+cd /AIClub_NAS/core_baotg/khang/CS221/code/promptbert && /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python evaluation.py --model_name_or_path /AIClub_NAS/core_baotg/khang/cache/cs221_models/royokong/unsup-PromptBERT --pooler avg --mode test --task_set sts --mask_embedding_sentence --mask_embedding_sentence_template *cls*_This_sentence_of_\"*sent_0*\"_means*mask*.*sep+*

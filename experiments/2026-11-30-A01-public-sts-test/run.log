@@ -1,0 +1,49 @@
+[eval] bert_first_last (/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased, avg_first_last) start 2026-11-30T12:52:50+00:00
+[eval] bert_first_last done; table:
++------+------+------+------+------+------+------+------+
+|  MR  |  CR  | SUBJ | MPQA | SST2 | TREC | MRPC | Avg. |
++------+------+------+------+------+------+------+------+
+| 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
++------+------+------+------+------+------+------+------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased {"STS12": "39.69", "STS13": "59.37", "STS14": "49.67", "STS15": "66.03", "STS16": "66.19", "STSBenchmark": "53.88", "SICKRelatedness": "62.06", "Avg.": "56.70"}
+[eval] simcse_bert (/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased, cls_before_pooler) start 2026-11-30T12:56:44+00:00
+[eval] simcse_bert done; table:
++------+------+------+------+------+------+------+------+
+|  MR  |  CR  | SUBJ | MPQA | SST2 | TREC | MRPC | Avg. |
++------+------+------+------+------+------+------+------+
+| 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
++------+------+------+------+------+------+------+------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased {"STS12": "68.40", "STS13": "82.41", "STS14": "74.38", "STS15": "80.91", "STS16": "78.56", "STSBenchmark": "76.85", "SICKRelatedness": "72.23", "Avg.": "76.25"}
+[eval] diffcse_bert (/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts, cls_before_pooler) start 2026-11-30T13:00:00+00:00
+[eval] diffcse_bert done; table:
++------+------+------+------+------+------+------+------+
+|  MR  |  CR  | SUBJ | MPQA | SST2 | TREC | MRPC | Avg. |
++------+------+------+------+------+------+------+------+
+| 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
++------+------+------+------+------+------+------+------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts {"STS12": "72.27", "STS13": "84.43", "STS14": "76.47", "STS15": "83.90", "STS16": "80.54", "STSBenchmark": "80.59", "SICKRelatedness": "71.23", "Avg.": "78.49"}
+[eval] roberta_first_last (/AIClub_NAS/core_baotg/khang/cache/cs221_models/roberta-base, avg_first_last) start 2026-11-30T13:03:11+00:00
+[eval] roberta_first_last done; table:
++------+------+------+------+------+------+------+------+
+|  MR  |  CR  | SUBJ | MPQA | SST2 | TREC | MRPC | Avg. |
++------+------+------+------+------+------+------+------+
+| 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
++------+------+------+------+------+------+------+------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/roberta-base {"STS12": "40.88", "STS13": "58.74", "STS14": "49.07", "STS15": "65.63", "STS16": "61.48", "STSBenchmark": "58.55", "SICKRelatedness": "61.63", "Avg.": "56.57"}
+[eval] simcse_roberta (/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base, cls_before_pooler) start 2026-11-30T13:06:04+00:00
+[eval] simcse_roberta done; table:
++------+------+------+------+------+------+------+------+
+|  MR  |  CR  | SUBJ | MPQA | SST2 | TREC | MRPC | Avg. |
++------+------+------+------+------+------+------+------+
+| 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
++------+------+------+------+------+------+------+------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base {"STS12": "70.15", "STS13": "81.77", "STS14": "73.24", "STS15": "81.35", "STS16": "80.65", "STSBenchmark": "80.22", "SICKRelatedness": "68.56", "Avg.": "76.56"}
+[eval] diffcse_roberta (/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts, cls_before_pooler) start 2026-11-30T13:08:52+00:00
+[eval] diffcse_roberta done; table:
++------+------+------+------+------+------+------+------+
+|  MR  |  CR  | SUBJ | MPQA | SST2 | TREC | MRPC | Avg. |
++------+------+------+------+------+------+------+------+
+| 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
++------+------+------+------+------+------+------+------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts {"STS12": "70.05", "STS13": "83.43", "STS14": "75.49", "STS15": "82.81", "STS16": "82.12", "STSBenchmark": "82.38", "SICKRelatedness": "71.19", "Avg.": "78.21"}
+[eval] finished 2026-11-30T13:13:17+00:00

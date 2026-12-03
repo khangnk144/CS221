@@ -1,0 +1,37 @@
+{
+  "run_id": "D06",
+  "utc_start": "2026-11-30T19:25:35+00:00",
+  "host": "<host>",
+  "cuda_visible_devices": "4",
+  "cuda_device_order": "PCI_BUS_ID",
+  "gpu": "4, Tesla P40, 5115 MiB, 23040 MiB",
+  "code": {
+    "commit": "5ef2d21eb40a459386e25b36a95ce710c982ca46",
+    "dirty": false
+  },
+  "env": {
+    "python": "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python",
+    "python_version": "3.9.25",
+    "torch": "1.7.1+cu110",
+    "transformers": "4.2.1",
+    "scipy": "1.5.4"
+  },
+  "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/royokong/unsup-PromptBERT",
+  "model_revision": "28293905ecad4140f96be6495c1415ab8fffe907",
+  "senteval_data": "/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/data/senteval",
+  "command": [
+    "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python",
+    "evaluation.py",
+    "--model_name_or_path",
+    "/AIClub_NAS/core_baotg/khang/cache/cs221_models/royokong/unsup-PromptBERT",
+    "--pooler",
+    "avg",
+    "--mode",
+    "test",
+    "--task_set",
+    "sts",
+    "--mask_embedding_sentence",
+    "--mask_embedding_sentence_template",
+    "*cls*_This_sentence_of_\"*sent_0*\"_means*mask*.*sep+*"
+  ]
+}

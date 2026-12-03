@@ -1,0 +1,69 @@
+2026-12-01 21:10:47,944 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:47,987 INFO eval_new_datasets: Bỏ qua diffcse_bert_A05 x stsb_test: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.stsb_test.json đã có cùng khóa
+2026-12-01 21:10:47,989 INFO eval_new_datasets: Kiểm tra script: diffcse_bert_A05 x stsb_test = 79.6815 vs SentEval 79.68 (diff +0.0015, ngưỡng 0.10) -> ĐẠT
+2026-12-01 21:10:49,365 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,403 INFO eval_new_datasets: Bỏ qua simcse_bert_A02 x stsb_test: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.stsb_test.json đã có cùng khóa
+2026-12-01 21:10:49,404 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,420 INFO eval_new_datasets: Bỏ qua simcse_bert_A02 x biosses: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.biosses.json đã có cùng khóa
+2026-12-01 21:10:49,421 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,437 INFO eval_new_datasets: Bỏ qua simcse_bert_A02 x sts17_en_en: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.sts17_en_en.json đã có cùng khóa
+2026-12-01 21:10:49,439 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,445 INFO eval_new_datasets: Bỏ qua simcse_bert_A02 x sts22_en: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.sts22_en.json đã có cùng khóa
+2026-12-01 21:10:49,447 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,471 INFO eval_new_datasets: Bỏ qua simcse_bert_A02 x paws_labeled_final_test: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.paws_labeled_final_test.json đã có cùng khóa
+2026-12-01 21:10:49,640 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,641 INFO eval_new_datasets: Bỏ qua diffcse_bert_A05 x stsb_test: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.stsb_test.json đã có cùng khóa
+2026-12-01 21:10:49,641 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,654 INFO eval_new_datasets: Bỏ qua diffcse_bert_A05 x biosses: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.biosses.json đã có cùng khóa
+2026-12-01 21:10:49,656 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,670 INFO eval_new_datasets: Bỏ qua diffcse_bert_A05 x sts17_en_en: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.sts17_en_en.json đã có cùng khóa
+2026-12-01 21:10:49,672 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,690 INFO eval_new_datasets: Bỏ qua diffcse_bert_A05 x sts22_en: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.sts22_en.json đã có cùng khóa
+2026-12-01 21:10:49,691 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,709 INFO eval_new_datasets: Bỏ qua diffcse_bert_A05 x paws_labeled_final_test: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.paws_labeled_final_test.json đã có cùng khóa
+2026-12-01 21:10:49,866 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,890 INFO eval_new_datasets: Bỏ qua simcse_roberta_D01 x stsb_test: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.stsb_test.json đã có cùng khóa
+2026-12-01 21:10:49,891 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,927 INFO eval_new_datasets: Bỏ qua simcse_roberta_D01 x biosses: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.biosses.json đã có cùng khóa
+2026-12-01 21:10:49,928 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,935 INFO eval_new_datasets: Bỏ qua simcse_roberta_D01 x sts17_en_en: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.sts17_en_en.json đã có cùng khóa
+2026-12-01 21:10:49,937 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,943 INFO eval_new_datasets: Bỏ qua simcse_roberta_D01 x sts22_en: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.sts22_en.json đã có cùng khóa
+2026-12-01 21:10:49,944 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:49,951 INFO eval_new_datasets: Bỏ qua simcse_roberta_D01 x paws_labeled_final_test: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.paws_labeled_final_test.json đã có cùng khóa
+2026-12-01 21:10:50,108 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:50,109 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:50,110 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:50,111 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:50,112 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 21:10:50,167 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out
+Some weights of RobertaModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out and are newly initialized: ['roberta.pooler.dense.weight', 'roberta.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-01 21:11:02,472 INFO eval_new_datasets: diffcse_roberta_D02 x stsb_test: spearman_x100 = 79.18 [76.84, 81.24] (n=1379)
+2026-12-01 21:11:04,204 INFO eval_new_datasets: diffcse_roberta_D02 x biosses: spearman_x100 = 66.95 [53.74, 77.39] (n=100)
+2026-12-01 21:11:05,922 INFO eval_new_datasets: diffcse_roberta_D02 x sts17_en_en: spearman_x100 = 82.59 [77.83, 86.44] (n=250)
+Token indices sequence length is longer than the specified maximum sequence length for this model (1349 > 512). Running this sequence through the model will result in indexing errors
+2026-12-01 21:11:06,881 WARNING eval_new_datasets: diffcse_roberta_D02 x sts22_en: 165/392 câu dài hơn 512 token -> bị cắt (pooler: encode.py cắt cuối; prompt: PromptEncoder cắt câu, giữ template)
+2026-12-01 21:11:15,422 INFO eval_new_datasets: diffcse_roberta_D02 x sts22_en: spearman_x100 = 60.45 [47.80, 70.49] (n=197)
+2026-12-01 21:11:28,415 INFO eval_new_datasets: diffcse_roberta_D02 x paws_labeled_final_test: average_precision_x100 = 46.49 [45.01, 48.04] (n=8000)
+2026-12-01 21:11:28,544 INFO eval_new_datasets: simcse_bert_A02 stsb_test                spearman_x100 80.03 [77.62, 82.15] n=1379 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: simcse_bert_A02 biosses                  spearman_x100 73.98 [62.62, 82.58] n=100 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: simcse_bert_A02 sts17_en_en              spearman_x100 86.01 [81.75, 89.09] n=250 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: simcse_bert_A02 sts22_en                 spearman_x100 61.87 [49.78, 72.04] n=197 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: simcse_bert_A02 paws_labeled_final_test  average_precision_x100 48.40 [46.85, 50.12] n=8000 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: diffcse_bert_A05 stsb_test                spearman_x100 79.68 [77.31, 81.83] n=1379 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: diffcse_bert_A05 biosses                  spearman_x100 75.11 [64.60, 83.29] n=100 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: diffcse_bert_A05 sts17_en_en              spearman_x100 85.48 [80.79, 88.87] n=250 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: diffcse_bert_A05 sts22_en                 spearman_x100 61.34 [49.11, 71.47] n=197 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: diffcse_bert_A05 paws_labeled_final_test  average_precision_x100 49.28 [47.75, 51.07] n=8000 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: simcse_roberta_D01 stsb_test                spearman_x100 80.51 [78.28, 82.60] n=1379 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: simcse_roberta_D01 biosses                  spearman_x100 71.86 [60.18, 80.77] n=100 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: simcse_roberta_D01 sts17_en_en              spearman_x100 81.70 [76.45, 85.65] n=250 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: simcse_roberta_D01 sts22_en                 spearman_x100 61.21 [48.83, 71.31] n=197 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: simcse_roberta_D01 paws_labeled_final_test  average_precision_x100 50.21 [48.63, 51.92] n=8000 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: diffcse_roberta_D02 stsb_test                spearman_x100 79.18 [76.84, 81.24] n=1379 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: diffcse_roberta_D02 biosses                  spearman_x100 66.95 [53.74, 77.39] n=100 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: diffcse_roberta_D02 sts17_en_en              spearman_x100 82.59 [77.83, 86.44] n=250 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: diffcse_roberta_D02 sts22_en                 spearman_x100 60.45 [47.80, 70.49] n=197 
+2026-12-01 21:11:28,544 INFO eval_new_datasets: diffcse_roberta_D02 paws_labeled_final_test  average_precision_x100 46.49 [45.01, 48.04] n=8000 
+EXIT 0

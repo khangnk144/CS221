@@ -1,0 +1,30 @@
+{
+ "run_id": "A05",
+ "state": "done",
+ "note": "ok",
+ "host": "<host>",
+ "gpu": "<host>-cuda0",
+ "expected_steps": 31252,
+ "global_step": 31252,
+ "best_metric": 0.836851803499009,
+ "best_model_checkpoint": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/out",
+ "train_results.txt": {
+  "epoch": "2.0",
+  "train_runtime": "26295.619",
+  "train_samples_per_second": "1.188"
+ },
+ "eval_results.txt": {
+  "epoch": "2.0",
+  "eval_CR": "87.24",
+  "eval_MPQA": "89.0",
+  "eval_MR": "81.74",
+  "eval_MRPC": "74.95",
+  "eval_SST2": "87.16",
+  "eval_SUBJ": "95.12",
+  "eval_TREC": "80.06",
+  "eval_avg_sts": "0.7926292485441317",
+  "eval_avg_transfer": "85.03857142857143",
+  "eval_sickr_spearman": "0.7484066935892544",
+  "eval_stsb_spearman": "0.836851803499009"
+ }
+}

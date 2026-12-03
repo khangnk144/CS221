@@ -1,0 +1,1 @@
+/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python evaluation.py --model_name_or_path /AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base --pooler cls_before_pooler --task_set transfer --mode test

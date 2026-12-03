@@ -1,0 +1,49 @@
+{
+ "run_id": "D01",
+ "state": "done",
+ "note": "ok",
+ "time_utc": "2026-12-01T07:32:45+00:00",
+ "host": "<host>",
+ "gpu": "rtx5-cuda5",
+ "expected_steps": 31252,
+ "global_step": 31252,
+ "best_metric": 0.8415342266592247,
+ "best_model_checkpoint": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+ "train_results.txt": {
+  "epoch": "2.0",
+  "train_runtime": "20138.2065",
+  "train_samples_per_second": "1.552"
+ },
+ "eval_results.txt": {
+  "epoch": "2.0",
+  "eval_CR": "88.28",
+  "eval_MPQA": "85.69",
+  "eval_MR": "81.08",
+  "eval_MRPC": "75.0",
+  "eval_SST2": "87.39",
+  "eval_SUBJ": "93.58",
+  "eval_TREC": "72.95",
+  "eval_avg_sts": "0.7825842957475819",
+  "eval_avg_transfer": "83.42428571428572",
+  "eval_sickr_spearman": "0.723634364835939",
+  "eval_stsb_spearman": "0.8415342266592247"
+ },
+ "steps_per_sec_incl_eval": 1.552,
+ "steps_per_sec_note": "transformers 4.2.1 reports steps/sec incl. eval under the name train_samples_per_second",
+ "peak_vram_mib": 40463,
+ "peak_vram_files": [
+  "vram_peak.txt"
+ ],
+ "peak_vram_kind": "card-level incl. other users: train.py PID not listed by nvidia-smi (e.g. container PID namespace)",
+ "sts_test": {
+  "STS12": "70.64",
+  "STS13": "81.33",
+  "STS14": "73.73",
+  "STS15": "80.95",
+  "STS16": "80.66",
+  "STSBenchmark": "80.51",
+  "SICKRelatedness": "70.49",
+  "Avg.": "76.90"
+ },
+ "sts_test_avg": "76.90"
+}

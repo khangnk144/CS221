@@ -1,0 +1,136 @@
+{
+  "_doc": "ANA-new-data (2026-12-03): read-only analysis of WHERE and WHY DiffCSE vs SimCSE differ on the new datasets (D11 English: BIOSSES, STS17 en-en, STS22 en, PAWS; D12 Vietnamese ViSTS), using only the saved per-pair cosines (results/<model>.<dataset>.cos.npy) + gold labels; no encoding, CPU only. Read by scripts/analyze_new_data.py. Every model alias maps to the result-file prefix (<results dir>/<model name>) of each language; the script checks that both prefixes of an alias point at the same checkpoint (key.model in the JSON) and that the saved value is reproduced from cos.npy + gold (pair order check).",
+  "out_dir": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-ANA-new-data",
+  "bootstrap": {"resamples": 1000, "seed": 42, "ci": 0.95},
+  "verify_tolerance": 1e-6,
+  "min_bucket_pairs": 10,
+  "en": {
+    "eval_config": "/AIClub_NAS/core_baotg/khang/CS221/code/configs/D11_ours.json",
+    "datasets": ["stsb_test", "biosses", "sts17_en_en", "sts22_en", "paws_labeled_final_test"]
+  },
+  "vi": {
+    "eval_config": "/AIClub_NAS/core_baotg/khang/CS221/code/configs/D12_vists_existing.json",
+    "datasets": ["sts12_vi", "sts13_vi", "sts14_vi", "sts15_vi", "sts16_vi", "stsb_vi", "sickr_vi"],
+    "avg_name": "vists_avg"
+  },
+  "models": {
+    "simcse_bert_pub": {"label": "SimCSE-BERT (public)",
+      "en": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert",
+      "vi": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert"},
+    "diffcse_bert_pub": {"label": "DiffCSE-BERT (public -sts)",
+      "en": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert",
+      "vi": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert"},
+    "simcse_roberta_pub": {"label": "SimCSE-RoBERTa (public)",
+      "en": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public",
+      "vi": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta"},
+    "diffcse_roberta_pub": {"label": "DiffCSE-RoBERTa (public -sts)",
+      "en": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public",
+      "vi": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta"},
+    "simcse_bert_A02": {"label": "SimCSE-BERT (ours A02)",
+      "en": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02",
+      "vi": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02"},
+    "diffcse_bert_A05": {"label": "DiffCSE-BERT (ours A05)",
+      "en": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05",
+      "vi": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05"},
+    "simcse_roberta_D01": {"label": "SimCSE-RoBERTa (ours D01)",
+      "en": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01",
+      "vi": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01"},
+    "diffcse_roberta_D02": {"label": "DiffCSE-RoBERTa (ours D02)",
+      "en": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02",
+      "vi": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02"},
+    "diffcse_bert_trans_pub": {"label": "DiffCSE-BERT (public -trans)",
+      "en": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_public"},
+    "diffcse_roberta_trans_pub": {"label": "DiffCSE-RoBERTa (public -trans)",
+      "en": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_trans_public"},
+    "diffcse_bert_trans_D03": {"label": "DiffCSE-BERT transfer cfg (ours D03)",
+      "en": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_D03"}
+  },
+  "pairs": [
+    {"name": "public_bert", "simcse": "simcse_bert_pub", "diffcse": "diffcse_bert_pub"},
+    {"name": "ours_bert", "simcse": "simcse_bert_A02", "diffcse": "diffcse_bert_A05"},
+    {"name": "public_roberta", "simcse": "simcse_roberta_pub", "diffcse": "diffcse_roberta_pub"},
+    {"name": "ours_roberta", "simcse": "simcse_roberta_D01", "diffcse": "diffcse_roberta_D02"}
+  ],
+  "length": {
+    "_doc": "Bucket = token count (bert-base-uncased tokenizer, incl. [CLS]/[SEP], no truncation) of the LONGER text of the pair. Upper edges inclusive; > last edge = truncated by the 512-token encoder. Training used max_seq_length 32.",
+    "tokenizer": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased",
+    "sts22_dataset": "sts22_en",
+    "sts22_edges": [128, 512],
+    "stsb_dataset": "stsb_test",
+    "train_max_seq_length": 32,
+    "models": ["simcse_bert_pub", "diffcse_bert_pub", "simcse_roberta_pub", "diffcse_roberta_pub",
+               "simcse_bert_A02", "diffcse_bert_A05", "simcse_roberta_D01", "diffcse_roberta_D02"]
+  },
+  "paws": {
+    "dataset": "paws_labeled_final_test",
+    "models": ["simcse_bert_pub", "diffcse_bert_pub", "simcse_roberta_pub", "diffcse_roberta_pub",
+               "simcse_bert_A02", "diffcse_bert_A05", "simcse_roberta_D01", "diffcse_roberta_D02",
+               "diffcse_bert_trans_pub", "diffcse_roberta_trans_pub", "diffcse_bert_trans_D03"]
+  },
+  "overlap": {
+    "_doc": "Token Jaccard = |A n B| / |A u B| over sets of lowercased \\w+ tokens (Python re, Unicode). STS-B test split into equal-count bins (quantiles) of Jaccard.",
+    "dataset": "stsb_test",
+    "n_bins": 3,
+    "gold_edges": [0, 1, 2, 3, 4, 5],
+    "models": ["simcse_bert_pub", "diffcse_bert_pub", "simcse_bert_A02", "diffcse_bert_A05",
+               "simcse_roberta_pub", "diffcse_roberta_pub", "simcse_roberta_D01", "diffcse_roberta_D02"]
+  },
+  "failures": {
+    "_doc": "Failure cases. pct(x) = (average rank - 1) / (n - 1) in [0,1]. STS: err = |pct(cos) - pct(gold)|. PAWS: err = pct(cos) for non-paraphrase (label 0), 1 - pct(cos) for paraphrase. Contrast pairs = the n_contrast pairs with the largest error gap (err_S - err_D, or the reverse); each is flagged meets_thresholds ('right' = err <= right_max AND 'clearly wrong' = err >= wrong_min) and the number of pairs meeting the thresholds is reported. Shared errors: among the top_k_shared DiffCSE errors, SimCSE 'also wrong' = its err >= wrong_min. Tags are automatic heuristics (hypotheses, not verified labels): see tag_rules.",
+    "datasets": ["stsb_test", "biosses", "sts17_en_en", "sts22_en", "paws_labeled_final_test", "stsb_vi", "sickr_vi"],
+    "families": ["public_bert", "ours_bert"],
+    "n_worst": 5,
+    "n_worst_paws_each_label": 3,
+    "n_contrast": 3,
+    "right_max": 0.10,
+    "wrong_min": 0.30,
+    "top_k_shared": 50,
+    "display_max_chars": 300,
+    "tokenizer": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased",
+    "negation_words": {"en": ["not", "no", "never", "none", "nobody", "nothing", "nor", "without", "n't", "cannot"],
+                       "vi": ["không", "chẳng", "chưa", "đừng", "chả"]},
+    "near_duplicate_jaccard": 0.6,
+    "low_overlap_jaccard": 0.2,
+    "multi_piece_word_share": 0.3,
+    "uncased_collision_gain": 0.1,
+    "tag_rules": {
+      "identical_text": "the two texts are identical (after whitespace normalization)",
+      "negation_mismatch": "the two texts differ in which negation words (negation_words) they contain",
+      "number_mismatch": "the sets of numbers in the two texts differ",
+      "near_duplicate_low_gold": "token Jaccard >= near_duplicate_jaccard but gold pct <= 0.33 (PAWS: label 0) -> same words, different meaning (word-order/entity swap)",
+      "same_bag_of_words": "identical token multiset but different text (pure reordering)",
+      "low_overlap_high_gold": "token Jaccard <= low_overlap_jaccard but gold pct >= 0.67 (PAWS: label 1) -> paraphrase with different words",
+      "truncated_512": "longer text > 512 bert-base-uncased tokens (encoder truncates)",
+      "longer_than_train_32": "longer text > 32 bert-base-uncased tokens (training max_seq_length)",
+      "many_split_words": "English only: share of words split into >= 2 WordPieces >= multi_piece_word_share (rare/domain terms)",
+      "uncased_collision": "Vietnamese only: token Jaccard after bert-base-uncased normalization (lowercase + accent strip) exceeds raw Jaccard by >= uncased_collision_gain (distinct words merged)",
+      "cos_too_high / cos_too_low": "direction of the DiffCSE error (pct(cos) above / below pct(gold))"
+    }
+  },
+  "tokenizers": {
+    "_doc": "Unique sentences (both sides) of vi_dataset vs en_dataset. Tokens counted without special tokens. eval_checkpoints: tokenizers actually loaded by the eval runs; the script checks they tokenize the sample identically to the base tokenizer.",
+    "vi_dataset": "stsb_vi",
+    "en_dataset": "stsb_test",
+    "n_examples": 3,
+    "base": {
+      "bert-base-uncased": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased",
+      "roberta-base": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/roberta-base",
+      "bert-base-multilingual-cased": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-multilingual-cased"
+    },
+    "eval_checkpoints": {
+      "bert-base-uncased": [
+        "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+        "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+        "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+        "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped"
+      ],
+      "roberta-base": [
+        "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+        "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+        "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+        "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out"
+      ],
+      "bert-base-multilingual-cased": []
+    }
+  }
+}

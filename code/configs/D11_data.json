@@ -1,0 +1,18 @@
+{
+  "_doc": "D11: 4 bộ tiếng Anh mới, tải thẳng file từ HF Hub ở commit ghim (không qua datasets 1.2.1). Đọc bởi scripts/download_new_en.py. File đích: <dest_root>/<key>/<revision>/<basename của file>, kèm <file>.provenance.json (url, bytes, sha256, số dòng, cột). Revision = sha của nhánh main lúc tải (2026-11-30). License theo dataset card ở revision đó.",
+  "dest_root": "/AIClub_NAS/core_baotg/khang/CS221/data/new_en",
+  "url_template": "https://huggingface.co/datasets/{repo}/resolve/{revision}/{file}",
+  "datasets": {
+    "biosses": {"repo": "mteb/biosses-sts", "revision": "f4f1265a7a4b0c99e6da09859b887bdb1f36d8ed",
+                "file": "test.jsonl.gz", "license": "unknown (dataset card)"},
+    "sts17_en_en": {"repo": "mteb/sts17-crosslingual-sts", "revision": "bb1de64ee6fd9ccd66e0bdbadcafe990f652d887",
+                    "file": "test/en-en.jsonl.gz", "license": "unknown (dataset card)"},
+    "sts22_en": {"repo": "mteb/sts22-crosslingual-sts", "revision": "91d97a5b9d761e285ac3e1b4f239797bbd21c4b8",
+                 "file": "test/en.jsonl.gz",
+                 "license": "unknown (dataset card); card: 'Version 2 ... removing pairs where one of entries contain empty sentences'"},
+    "paws_labeled_final_test": {"repo": "google-research-datasets/paws",
+                                "revision": "161ece9501cf0a11f3e48bd356eaa82de46d6a09",
+                                "file": "labeled_final/test-00000-of-00001.parquet",
+                                "license": "card: 'may be freely used for any purpose', acknowledgement of Google appreciated"}
+  }
+}

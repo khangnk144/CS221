@@ -1,0 +1,38 @@
+{
+  "_doc": "D11: eval trên bộ tiếng Anh mới cho checkpoint công khai. Đọc bởi scripts/eval_new_datasets.py. stsb_test chỉ để kiểm tra script so với SentEval, không phải bộ mới.",
+  "run_id": "D11",
+  "data_config": "/AIClub_NAS/core_baotg/khang/CS221/code/configs/D11_data.json",
+  "batch_size": 64,
+  "max_length": 512,
+  "bootstrap": {"resamples": 1000, "seed": 42, "ci": 0.95},
+  "validation": {
+    "model": "diffcse_bert",
+    "dataset": "stsb_test",
+    "senteval_value": 80.59,
+    "senteval_source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A01-public-sts-test/diffcse_bert.sts.log",
+    "tolerance": 0.1
+  },
+  "datasets": {
+    "stsb_test": {
+      "kind": "sts", "format": "senteval_stsb",
+      "path": "/AIClub_NAS/core_baotg/khang/CS221/data/senteval/STS/STSBenchmark/sts-test.csv",
+      "senteval_reference": {
+        "diffcse_bert": {"value": 80.59, "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A01-public-sts-test/diffcse_bert.sts.log"},
+        "simcse_bert": {"value": 76.85, "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A01-public-sts-test/simcse_bert.sts.log"},
+        "promptbert": {"value": 82.03, "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D06-public-promptbert-sts-test/promptbert.sts.log"}
+      }
+    },
+    "biosses": {"kind": "sts", "format": "hf", "columns": ["sentence1", "sentence2"], "label": "score"},
+    "sts17_en_en": {"kind": "sts", "format": "hf", "columns": ["sentence1", "sentence2"], "label": "score"},
+    "sts22_en": {"kind": "sts", "format": "hf", "columns": ["sentence1", "sentence2"], "label": "score"},
+    "paws_labeled_final_test": {"kind": "pair_classification", "format": "hf", "columns": ["sentence1", "sentence2"], "label": "label"}
+  },
+  "models": {
+    "simcse_bert": {"path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+                    "encoder": "pooler", "pooler": "cls_before_pooler"},
+    "diffcse_bert": {"path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+                     "encoder": "pooler", "pooler": "cls_before_pooler"},
+    "promptbert": {"path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/royokong/unsup-PromptBERT",
+                   "encoder": "prompt", "prompt_config": "/AIClub_NAS/core_baotg/khang/CS221/code/configs/D06.json"}
+  }
+}

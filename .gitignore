@@ -1,0 +1,38 @@
+# Model weights and training state (host them on the Hugging Face Hub, see checkpoints/README.md)
+pytorch_model.bin
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.h5
+checkpoint-*/
+
+# Python / tool caches
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+*.arrow
+/cache/
+/envs/
+/external/
+
+# datasets 1.2.1 loader caches written next to train.py
+code/diffcse/data/text/
+code/diffcse/data/csv/
+code/diffcse/data/._*
+code/promptbert/data/
+experiments/*/code/diffcse/data/text/
+experiments/*/code/diffcse/data/csv/
+
+# Large data that is restored or regenerated locally (see README, section "Data")
+data/download/wiki1m_for_simcse.txt
+data/download/senteval.tar
+data/aug1m/
+data/raw/
+data/vi/work/
+data/vi/wiki1m_vi/
+data/vi/senteval_vi/
+
+# temp files of make_submission.sh / relocate.sh
+*.tmp-make_submission
+*.tmp-relocate

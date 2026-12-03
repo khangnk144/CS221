@@ -1,0 +1,81 @@
+2026-12-03 10:27:52,074 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts
+Some weights of RobertaModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts and are newly initialized: ['roberta.pooler.dense.weight', 'roberta.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-03 10:30:13,501 INFO eval_new_datasets: diffcse_roberta_sts_public x stsb_test: spearman_x100 = 82.38 [80.34, 84.20] (n=1379)
+2026-12-03 10:30:13,592 INFO eval_new_datasets: Kiểm tra script: diffcse_roberta_sts_public x stsb_test = 82.3799 vs SentEval 82.38 (diff -0.0001, ngưỡng 0.10) -> ĐẠT
+2026-12-03 10:30:15,949 INFO eval_new_datasets: Bỏ qua diffcse_roberta_sts_public x stsb_test: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.stsb_test.json đã có cùng khóa
+2026-12-03 10:30:15,968 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts
+Some weights of RobertaModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts and are newly initialized: ['roberta.pooler.dense.weight', 'roberta.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-03 10:30:31,731 INFO eval_new_datasets: diffcse_roberta_sts_public x biosses: spearman_x100 = 66.15 [52.58, 77.23] (n=100)
+2026-12-03 10:30:34,820 INFO eval_new_datasets: diffcse_roberta_sts_public x sts17_en_en: spearman_x100 = 82.21 [76.88, 86.15] (n=250)
+2026-12-03 10:30:37,391 WARNING eval_new_datasets: diffcse_roberta_sts_public x sts22_en: 165/392 câu dài hơn 512 token -> bị cắt (pooler: encode.py cắt cuối; prompt: PromptEncoder cắt câu, giữ template)
+2026-12-03 10:30:48,868 INFO eval_new_datasets: diffcse_roberta_sts_public x sts22_en: spearman_x100 = 60.78 [47.74, 70.91] (n=197)
+2026-12-03 10:31:16,156 INFO eval_new_datasets: diffcse_roberta_sts_public x paws_labeled_final_test: average_precision_x100 = 49.20 [47.58, 50.90] (n=8000)
+2026-12-03 10:31:17,005 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base
+2026-12-03 10:31:41,651 INFO eval_new_datasets: simcse_roberta_public x stsb_test: spearman_x100 = 80.22 [78.01, 82.35] (n=1379)
+2026-12-03 10:31:44,934 INFO eval_new_datasets: simcse_roberta_public x biosses: spearman_x100 = 67.71 [54.95, 78.00] (n=100)
+2026-12-03 10:31:48,366 INFO eval_new_datasets: simcse_roberta_public x sts17_en_en: spearman_x100 = 81.82 [76.50, 85.90] (n=250)
+Token indices sequence length is longer than the specified maximum sequence length for this model (1349 > 512). Running this sequence through the model will result in indexing errors
+2026-12-03 10:31:50,152 WARNING eval_new_datasets: simcse_roberta_public x sts22_en: 165/392 câu dài hơn 512 token -> bị cắt (pooler: encode.py cắt cuối; prompt: PromptEncoder cắt câu, giữ template)
+2026-12-03 10:32:03,123 INFO eval_new_datasets: simcse_roberta_public x sts22_en: spearman_x100 = 60.21 [46.91, 70.56] (n=197)
+2026-12-03 10:32:26,370 INFO eval_new_datasets: simcse_roberta_public x paws_labeled_final_test: average_precision_x100 = 48.22 [46.67, 49.90] (n=8000)
+2026-12-03 10:32:26,993 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-trans
+Some weights of BertModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-trans and are newly initialized: ['bert.pooler.dense.weight', 'bert.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-03 10:33:14,409 INFO eval_new_datasets: diffcse_bert_trans_public x stsb_test: spearman_x100 = 74.92 [72.13, 77.40] (n=1379)
+2026-12-03 10:33:18,532 INFO eval_new_datasets: diffcse_bert_trans_public x biosses: spearman_x100 = 72.16 [60.06, 81.53] (n=100)
+2026-12-03 10:33:21,734 INFO eval_new_datasets: diffcse_bert_trans_public x sts17_en_en: spearman_x100 = 84.26 [79.46, 87.51] (n=250)
+2026-12-03 10:33:24,145 WARNING eval_new_datasets: diffcse_bert_trans_public x sts22_en: 164/392 câu dài hơn 512 token -> bị cắt (pooler: encode.py cắt cuối; prompt: PromptEncoder cắt câu, giữ template)
+2026-12-03 10:33:36,043 INFO eval_new_datasets: diffcse_bert_trans_public x sts22_en: spearman_x100 = 59.36 [47.07, 69.74] (n=197)
+2026-12-03 10:33:59,192 INFO eval_new_datasets: diffcse_bert_trans_public x paws_labeled_final_test: average_precision_x100 = 50.21 [48.65, 51.95] (n=8000)
+2026-12-03 10:33:59,973 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-trans
+Some weights of RobertaModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-trans and are newly initialized: ['roberta.pooler.dense.weight', 'roberta.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-03 10:34:49,749 INFO eval_new_datasets: diffcse_roberta_trans_public x stsb_test: spearman_x100 = 81.09 [78.94, 83.16] (n=1379)
+2026-12-03 10:34:54,149 INFO eval_new_datasets: diffcse_roberta_trans_public x biosses: spearman_x100 = 66.42 [53.19, 76.64] (n=100)
+2026-12-03 10:34:58,077 INFO eval_new_datasets: diffcse_roberta_trans_public x sts17_en_en: spearman_x100 = 83.47 [78.58, 87.02] (n=250)
+2026-12-03 10:35:00,017 WARNING eval_new_datasets: diffcse_roberta_trans_public x sts22_en: 165/392 câu dài hơn 512 token -> bị cắt (pooler: encode.py cắt cuối; prompt: PromptEncoder cắt câu, giữ template)
+2026-12-03 10:35:13,485 INFO eval_new_datasets: diffcse_roberta_trans_public x sts22_en: spearman_x100 = 60.20 [47.43, 70.60] (n=197)
+2026-12-03 10:35:37,274 INFO eval_new_datasets: diffcse_roberta_trans_public x paws_labeled_final_test: average_precision_x100 = 49.36 [47.76, 51.11] (n=8000)
+2026-12-03 10:35:38,084 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-03 10:35:38,088 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-03 10:35:38,093 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-03 10:35:38,098 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-03 10:35:38,102 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-03 10:35:38,103 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out
+Some weights of BertModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out and are newly initialized: ['bert.pooler.dense.weight', 'bert.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-03 10:36:31,104 INFO eval_new_datasets: diffcse_bert_trans_D03 x stsb_test: spearman_x100 = 76.00 [73.28, 78.48] (n=1379)
+2026-12-03 10:36:34,853 INFO eval_new_datasets: diffcse_bert_trans_D03 x biosses: spearman_x100 = 72.22 [60.24, 81.62] (n=100)
+2026-12-03 10:36:39,097 INFO eval_new_datasets: diffcse_bert_trans_D03 x sts17_en_en: spearman_x100 = 84.59 [79.95, 87.89] (n=250)
+Token indices sequence length is longer than the specified maximum sequence length for this model (1325 > 512). Running this sequence through the model will result in indexing errors
+2026-12-03 10:36:41,350 WARNING eval_new_datasets: diffcse_bert_trans_D03 x sts22_en: 164/392 câu dài hơn 512 token -> bị cắt (pooler: encode.py cắt cuối; prompt: PromptEncoder cắt câu, giữ template)
+2026-12-03 10:36:56,104 INFO eval_new_datasets: diffcse_bert_trans_D03 x sts22_en: spearman_x100 = 60.71 [48.56, 71.10] (n=197)
+2026-12-03 10:37:17,425 INFO eval_new_datasets: diffcse_bert_trans_D03 x paws_labeled_final_test: average_precision_x100 = 49.75 [48.19, 51.55] (n=8000)
+2026-12-03 10:37:18,611 INFO eval_new_datasets: diffcse_roberta_sts_public stsb_test                spearman_x100 82.38 [80.34, 84.20] n=1379 
+2026-12-03 10:37:18,611 INFO eval_new_datasets: diffcse_roberta_sts_public biosses                  spearman_x100 66.15 [52.58, 77.23] n=100 
+2026-12-03 10:37:18,611 INFO eval_new_datasets: diffcse_roberta_sts_public sts17_en_en              spearman_x100 82.21 [76.88, 86.15] n=250 
+2026-12-03 10:37:18,611 INFO eval_new_datasets: diffcse_roberta_sts_public sts22_en                 spearman_x100 60.78 [47.74, 70.91] n=197 
+2026-12-03 10:37:18,611 INFO eval_new_datasets: diffcse_roberta_sts_public paws_labeled_final_test  average_precision_x100 49.20 [47.58, 50.90] n=8000 
+2026-12-03 10:37:18,611 INFO eval_new_datasets: simcse_roberta_public stsb_test                spearman_x100 80.22 [78.01, 82.35] n=1379 
+2026-12-03 10:37:18,611 INFO eval_new_datasets: simcse_roberta_public biosses                  spearman_x100 67.71 [54.95, 78.00] n=100 
+2026-12-03 10:37:18,611 INFO eval_new_datasets: simcse_roberta_public sts17_en_en              spearman_x100 81.82 [76.50, 85.90] n=250 
+2026-12-03 10:37:18,611 INFO eval_new_datasets: simcse_roberta_public sts22_en                 spearman_x100 60.21 [46.91, 70.56] n=197 
+2026-12-03 10:37:18,611 INFO eval_new_datasets: simcse_roberta_public paws_labeled_final_test  average_precision_x100 48.22 [46.67, 49.90] n=8000 
+2026-12-03 10:37:18,611 INFO eval_new_datasets: diffcse_bert_trans_public stsb_test                spearman_x100 74.92 [72.13, 77.40] n=1379 
+2026-12-03 10:37:18,611 INFO eval_new_datasets: diffcse_bert_trans_public biosses                  spearman_x100 72.16 [60.06, 81.53] n=100 
+2026-12-03 10:37:18,611 INFO eval_new_datasets: diffcse_bert_trans_public sts17_en_en              spearman_x100 84.26 [79.46, 87.51] n=250 
+2026-12-03 10:37:18,611 INFO eval_new_datasets: diffcse_bert_trans_public sts22_en                 spearman_x100 59.36 [47.07, 69.74] n=197 
+2026-12-03 10:37:18,612 INFO eval_new_datasets: diffcse_bert_trans_public paws_labeled_final_test  average_precision_x100 50.21 [48.65, 51.95] n=8000 
+2026-12-03 10:37:18,612 INFO eval_new_datasets: diffcse_roberta_trans_public stsb_test                spearman_x100 81.09 [78.94, 83.16] n=1379 
+2026-12-03 10:37:18,612 INFO eval_new_datasets: diffcse_roberta_trans_public biosses                  spearman_x100 66.42 [53.19, 76.64] n=100 
+2026-12-03 10:37:18,612 INFO eval_new_datasets: diffcse_roberta_trans_public sts17_en_en              spearman_x100 83.47 [78.58, 87.02] n=250 
+2026-12-03 10:37:18,612 INFO eval_new_datasets: diffcse_roberta_trans_public sts22_en                 spearman_x100 60.20 [47.43, 70.60] n=197 
+2026-12-03 10:37:18,612 INFO eval_new_datasets: diffcse_roberta_trans_public paws_labeled_final_test  average_precision_x100 49.36 [47.76, 51.11] n=8000 
+2026-12-03 10:37:18,612 INFO eval_new_datasets: diffcse_bert_trans_D03 stsb_test                spearman_x100 76.00 [73.28, 78.48] n=1379 
+2026-12-03 10:37:18,612 INFO eval_new_datasets: diffcse_bert_trans_D03 biosses                  spearman_x100 72.22 [60.24, 81.62] n=100 
+2026-12-03 10:37:18,612 INFO eval_new_datasets: diffcse_bert_trans_D03 sts17_en_en              spearman_x100 84.59 [79.95, 87.89] n=250 
+2026-12-03 10:37:18,612 INFO eval_new_datasets: diffcse_bert_trans_D03 sts22_en                 spearman_x100 60.71 [48.56, 71.10] n=197 
+2026-12-03 10:37:18,612 INFO eval_new_datasets: diffcse_bert_trans_D03 paws_labeled_final_test  average_precision_x100 49.75 [48.19, 51.55] n=8000 
+EXIT 0

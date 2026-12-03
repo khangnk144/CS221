@@ -1,0 +1,2 @@
+key	model	pooler	paper_avg
+D01_simcse_roberta	/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out	cls_before_pooler	NA

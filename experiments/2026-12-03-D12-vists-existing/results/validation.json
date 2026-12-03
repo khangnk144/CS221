@@ -1,0 +1,11 @@
+{
+  "model": "diffcse_bert_A05",
+  "dataset": "stsb_test",
+  "senteval_value": 79.68,
+  "senteval_source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/eval_sts_test.log",
+  "tolerance": 0.1,
+  "ours": 79.6814595298127,
+  "diff": 0.0014595298126920397,
+  "passed": true,
+  "utc_time": "2026-12-03T10:31:05+00:00"
+}

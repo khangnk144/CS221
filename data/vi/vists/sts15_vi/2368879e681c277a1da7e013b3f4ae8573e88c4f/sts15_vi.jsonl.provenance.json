@@ -1,0 +1,18 @@
+{
+  "key": "sts15_vi",
+  "repo": "anti-ai/ViSTS",
+  "revision": "2368879e681c277a1da7e013b3f4ae8573e88c4f",
+  "file": "test/sts15/sts15_vi.jsonl",
+  "url": "https://huggingface.co/datasets/anti-ai/ViSTS/resolve/2368879e681c277a1da7e013b3f4ae8573e88c4f/test/sts15/sts15_vi.jsonl",
+  "path": "/AIClub_NAS/core_baotg/khang/CS221/data/vi/vists/sts15_vi/2368879e681c277a1da7e013b3f4ae8573e88c4f/sts15_vi.jsonl",
+  "bytes": 611518,
+  "sha256": "e01b324317377d45784fe24961436f74368576ec27dff5ff64aaf869151f1ebc",
+  "rows": 3000,
+  "columns": [
+    "sentence1",
+    "sentence2",
+    "score"
+  ],
+  "license": "mit (dataset card)",
+  "utc_time": "2026-12-03T10:28:12+00:00"
+}

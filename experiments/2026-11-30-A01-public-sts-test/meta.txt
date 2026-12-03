@@ -1,0 +1,7 @@
+date: 2026-11-30T12:52:26+00:00
+host: <host>  CUDA_VISIBLE_DEVICES=5
+5, Quadro RTX 8000, 39943 MiB, 49152 MiB
+code commit: 02e87182ac41c3b2feef0c4b609f95a0e1866c09 dirty=3
+env: /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python (torch 1.7.1+cu110 transformers 4.2.1)
+senteval data: /AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/data/senteval
+task_set: sts  models_root: /AIClub_NAS/core_baotg/khang/cache/cs221_models

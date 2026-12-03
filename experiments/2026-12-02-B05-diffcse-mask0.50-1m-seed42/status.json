@@ -1,0 +1,38 @@
+{
+ "run_id": "B05",
+ "state": "done",
+ "note": "ok",
+ "time_utc": "2026-12-02T13:44:03+00:00",
+ "host": "<host>",
+ "gpu": "<host>-cuda0",
+ "expected_steps": 31252,
+ "global_step": 31252,
+ "best_metric": 0.8393316247489853,
+ "best_model_checkpoint": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-02-B05-diffcse-mask0.50-1m-seed42/out",
+ "train_results.txt": {
+  "epoch": "2.0",
+  "train_runtime": "24670.2722",
+  "train_samples_per_second": "1.267"
+ },
+ "eval_results.txt": {
+  "epoch": "2.0",
+  "eval_CR": "87.1",
+  "eval_MPQA": "88.82",
+  "eval_MR": "81.62",
+  "eval_MRPC": "74.95",
+  "eval_SST2": "87.5",
+  "eval_SUBJ": "95.02",
+  "eval_TREC": "81.16",
+  "eval_avg_sts": "0.7917077596044046",
+  "eval_avg_transfer": "85.16714285714286",
+  "eval_sickr_spearman": "0.7440838944598241",
+  "eval_stsb_spearman": "0.8393316247489853"
+ },
+ "steps_per_sec_incl_eval": 1.267,
+ "steps_per_sec_note": "transformers 4.2.1 reports steps/sec incl. eval under the name train_samples_per_second",
+ "peak_vram_mib": 10798,
+ "peak_vram_files": [
+  "vram_peak.txt"
+ ],
+ "peak_vram_kind": "own train.py PID (nvidia-smi --query-compute-apps)"
+}

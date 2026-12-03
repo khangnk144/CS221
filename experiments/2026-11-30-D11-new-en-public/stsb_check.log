@@ -1,0 +1,35 @@
+2026-11-30 19:29:25,602 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+2026-11-30 19:29:48,848 INFO eval_new_datasets: simcse_bert x stsb_test: spearman_x100 = 76.85 [74.23, 79.25] (n=1379)
+2026-11-30 19:29:49,587 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts
+Some weights of BertModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts and are newly initialized: ['bert.pooler.dense.weight', 'bert.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+2026-11-30 19:30:24,995 INFO eval_new_datasets: diffcse_bert x stsb_test: spearman_x100 = 80.59 [78.33, 82.67] (n=1379)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+2026-11-30 19:30:39,735 INFO eval_new_datasets: promptbert x stsb_test: spearman_x100 = 82.03 [79.87, 83.94] (n=1379)
+2026-11-30 19:30:39,832 INFO eval_new_datasets: simcse_bert    stsb_test                spearman_x100 76.85 [74.23, 79.25] n=1379 SentEval 76.85 (+0.00)
+2026-11-30 19:30:39,832 INFO eval_new_datasets: diffcse_bert   stsb_test                spearman_x100 80.59 [78.33, 82.67] n=1379 SentEval 80.59 (+0.00)
+2026-11-30 19:30:39,832 INFO eval_new_datasets: promptbert     stsb_test                spearman_x100 82.03 [79.87, 83.94] n=1379 SentEval 82.03 (-0.00)
+exit=0

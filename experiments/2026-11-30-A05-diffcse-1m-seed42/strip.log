@@ -1,0 +1,7 @@
+Some weights of BertModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped.tmp-1717200 and are newly initialized: ['bert.pooler.dense.weight', 'bert.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+strip: config _name_or_path giữ nguyên = '/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/out'
+strip: chép file tokenizer ['vocab.txt', 'tokenizer_config.json', 'special_tokens_map.json']; không có ở nguồn (tùy chọn): ['vocab.json', 'merges.txt', 'tokenizer.json', 'added_tokens.json']
+strip: giữ 198/519 tensor, 436 MB -> /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped.tmp-1717200
+CHECK {"encoder": 108891648, "automodel": 109482240}
+strip: xong -> /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped

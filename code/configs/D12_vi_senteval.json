@@ -1,0 +1,17 @@
+{
+  "_doc": "D12: bản SentEval riêng cho huấn luyện tiếng Việt (không chạy): bản sao toàn bộ data/senteval, chỉ thay STS/STSBenchmark/sts-{train,dev,test}.csv bằng STS-B tiếng Việt (doanhieung/vi-stsbenchmark, nay đổi tên doanhieung/stsbenchmark-sts-vi, cột split = train/dev/test), đúng định dạng SentEval (7 cột tab: genre, file, year, sid, score, câu 1, câu 2; không header). Chọn checkpoint dùng dev; train/test chỉ để STSBenchmarkEval nạp được (SentEval tính nhưng không log, trainer không dùng). train.py đọc bản này qua --senteval_data_dir <out_dir> (thư mục chứa downstream/). Đọc bởi scripts/make_vi_senteval.py.",
+  "source": {
+    "repo": "doanhieung/stsbenchmark-sts-vi",
+    "repo_requested_as": "doanhieung/vi-stsbenchmark",
+    "revision": "ee617880bd2dcf4fcea27f7161a9580449f8bf05",
+    "file": "stsbenchmark-sts-vi.tsv",
+    "url": "https://huggingface.co/datasets/doanhieung/stsbenchmark-sts-vi/resolve/ee617880bd2dcf4fcea27f7161a9580449f8bf05/stsbenchmark-sts-vi.tsv",
+    "license": "not stated on the dataset card (README has no license field); English STS-B: see data/senteval/STS/STSBenchmark/LICENSE.txt",
+    "dest": "/AIClub_NAS/core_baotg/khang/CS221/data/vi/vi-stsbenchmark/ee617880bd2dcf4fcea27f7161a9580449f8bf05/stsbenchmark-sts-vi.tsv",
+    "columns": ["split", "genre", "dataset", "year", "sid", "score", "sentence1", "sentence2"]
+  },
+  "senteval_src": "/AIClub_NAS/core_baotg/khang/CS221/data/senteval",
+  "out_dir": "/AIClub_NAS/core_baotg/khang/CS221/data/vi/senteval_vi/v1",
+  "splits": {"train": "sts-train.csv", "dev": "sts-dev.csv", "test": "sts-test.csv"},
+  "expected_rows": {"train": 5749, "dev": 1500, "test": 1379}
+}

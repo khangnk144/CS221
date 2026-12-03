@@ -1,0 +1,239 @@
+{
+  "dataset": "stsb_test",
+  "n_pairs": 1379,
+  "definition": "Token Jaccard = |A n B| / |A u B| over sets of lowercased \\w+ tokens (Python re, Unicode). STS-B test split into equal-count bins (quantiles) of Jaccard.",
+  "jaccard_edges": [
+    0.0,
+    0.3333333333333333,
+    0.5,
+    1.0
+  ],
+  "models": [
+    "simcse_bert_pub",
+    "diffcse_bert_pub",
+    "simcse_bert_A02",
+    "diffcse_bert_A05",
+    "simcse_roberta_pub",
+    "diffcse_roberta_pub",
+    "simcse_roberta_D01",
+    "diffcse_roberta_D02"
+  ],
+  "bins": [
+    {
+      "bucket": "bin0 [0.000, 0.333]",
+      "n_pairs": 447,
+      "gold_mean": 1.6216577181208056,
+      "spearman": {
+        "simcse_bert_pub": 76.45260910898249,
+        "diffcse_bert_pub": 79.54672121561796,
+        "simcse_bert_A02": 78.77767784888933,
+        "diffcse_bert_A05": 79.3597873817117,
+        "simcse_roberta_pub": 79.97096802338307,
+        "diffcse_roberta_pub": 80.41413059437004,
+        "simcse_roberta_D01": 77.93427875312962,
+        "diffcse_roberta_D02": 76.9265005293787
+      },
+      "pair_diffs": [
+        {
+          "pair": "public_bert",
+          "diff": 3.094112106635478,
+          "ci_low": -0.0880845812708385,
+          "ci_high": 6.081471000282142,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.029,
+          "nan_reps": 0
+        },
+        {
+          "pair": "ours_bert",
+          "diff": 0.582109532822372,
+          "ci_low": -0.9706828570925333,
+          "ci_high": 2.007491949755581,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.213,
+          "nan_reps": 0
+        },
+        {
+          "pair": "public_roberta",
+          "diff": 0.44316257098697065,
+          "ci_low": -1.7907610454219518,
+          "ci_high": 2.6148991215252257,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.346,
+          "nan_reps": 0
+        },
+        {
+          "pair": "ours_roberta",
+          "diff": -1.0077782237509183,
+          "ci_low": -3.390383219821305,
+          "ci_high": 1.3168062718518638,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.794,
+          "nan_reps": 0
+        }
+      ],
+      "jaccard_mean": 0.21603077579070631,
+      "spearman_jaccard_gold": 33.07449894725902
+    },
+    {
+      "bucket": "bin1 [0.333, 0.500]",
+      "n_pairs": 458,
+      "gold_mean": 2.581006550218341,
+      "spearman": {
+        "simcse_bert_pub": 62.74913268259831,
+        "diffcse_bert_pub": 67.45730051644851,
+        "simcse_bert_A02": 67.63105310091636,
+        "diffcse_bert_A05": 66.67205865970934,
+        "simcse_roberta_pub": 68.77963504520596,
+        "diffcse_roberta_pub": 72.5602531340556,
+        "simcse_roberta_D01": 70.93856234568892,
+        "diffcse_roberta_D02": 67.68675048842925
+      },
+      "pair_diffs": [
+        {
+          "pair": "public_bert",
+          "diff": 4.708167833850204,
+          "ci_low": 1.076933654971314,
+          "ci_high": 8.116142737432481,
+          "excludes_zero": true,
+          "frac_reps_diff_le_0": 0.004,
+          "nan_reps": 0
+        },
+        {
+          "pair": "ours_bert",
+          "diff": -0.9589944412070253,
+          "ci_low": -3.4712295752515465,
+          "ci_high": 1.4103210171946685,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.801,
+          "nan_reps": 0
+        },
+        {
+          "pair": "public_roberta",
+          "diff": 3.7806180888496357,
+          "ci_low": 1.3677348512465721,
+          "ci_high": 6.49138305136559,
+          "excludes_zero": true,
+          "frac_reps_diff_le_0": 0.002,
+          "nan_reps": 0
+        },
+        {
+          "pair": "ours_roberta",
+          "diff": -3.2518118572596677,
+          "ci_low": -5.614375923462219,
+          "ci_high": -0.8854011127533655,
+          "excludes_zero": true,
+          "frac_reps_diff_le_0": 0.998,
+          "nan_reps": 0
+        }
+      ],
+      "jaccard_mean": 0.3918405486414083,
+      "spearman_jaccard_gold": 16.827419840742667
+    },
+    {
+      "bucket": "bin2 [0.500, 1.000]",
+      "n_pairs": 474,
+      "gold_mean": 3.563997890295359,
+      "spearman": {
+        "simcse_bert_pub": 60.621122185348156,
+        "diffcse_bert_pub": 68.77381236020892,
+        "simcse_bert_A02": 65.30220297086025,
+        "diffcse_bert_A05": 65.34858950200646,
+        "simcse_roberta_pub": 69.41113796145206,
+        "diffcse_roberta_pub": 72.95711171291256,
+        "simcse_roberta_D01": 69.24359899550777,
+        "diffcse_roberta_D02": 68.15099315403894
+      },
+      "pair_diffs": [
+        {
+          "pair": "public_bert",
+          "diff": 8.152690174860766,
+          "ci_low": 4.943645084456702,
+          "ci_high": 11.625328102866483,
+          "excludes_zero": true,
+          "frac_reps_diff_le_0": 0.0,
+          "nan_reps": 0
+        },
+        {
+          "pair": "ours_bert",
+          "diff": 0.046386531146211496,
+          "ci_low": -2.4326409990707645,
+          "ci_high": 2.4966586467728087,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.467,
+          "nan_reps": 0
+        },
+        {
+          "pair": "public_roberta",
+          "diff": 3.545973751460508,
+          "ci_low": 1.2589119577098964,
+          "ci_high": 5.946612052204761,
+          "excludes_zero": true,
+          "frac_reps_diff_le_0": 0.002,
+          "nan_reps": 0
+        },
+        {
+          "pair": "ours_roberta",
+          "diff": -1.0926058414688242,
+          "ci_low": -3.5887584525957013,
+          "ci_high": 1.4235852055301257,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.802,
+          "nan_reps": 0
+        }
+      ],
+      "jaccard_mean": 0.6151378689499155,
+      "spearman_jaccard_gold": 30.502179751427054
+    }
+  ],
+  "spearman_jaccard_gold_all": 56.48493262405997,
+  "all_pairs_spearman": {
+    "simcse_bert_pub": 76.85349386294106,
+    "diffcse_bert_pub": 80.59050018252253,
+    "simcse_bert_A02": 80.03148085275906,
+    "diffcse_bert_A05": 79.6814595298127,
+    "simcse_roberta_pub": 80.21804817374966,
+    "diffcse_roberta_pub": 82.37988363367688,
+    "simcse_roberta_D01": 80.51407412620061,
+    "diffcse_roberta_D02": 79.17566359943316
+  },
+  "gold_bins": [
+    "[0, 1)",
+    "[1, 2)",
+    "[2, 3)",
+    "[3, 4)",
+    "[4, 5]"
+  ],
+  "crosstab_bin_x_gold": [
+    [
+      163,
+      96,
+      92,
+      73,
+      23
+    ],
+    [
+      66,
+      67,
+      107,
+      125,
+      93
+    ],
+    [
+      14,
+      35,
+      66,
+      137,
+      222
+    ]
+  ],
+  "key": {
+    "config_sha256": "f0a355c74c07090942d52659fea6daf673b11380669cdf1b402c91a26ea8d180",
+    "script_sha256": "55498f7f50c8dc0ec94039941af1c32a4b22b2dafef4663ab46e74d966ab54f5"
+  },
+  "config": "/AIClub_NAS/core_baotg/khang/CS221/code/configs/analysis_new_data.json",
+  "code": {
+    "commit": "78af262c5e08b180615d59589baa1f535c1d7f32",
+    "dirty": false
+  },
+  "utc_time": "2026-12-03T11:52:32+00:00"
+}

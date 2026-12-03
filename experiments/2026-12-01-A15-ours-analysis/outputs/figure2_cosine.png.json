@@ -1,0 +1,23 @@
+{
+  "figure": {
+    "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-A15-ours-analysis/outputs/figure2_cosine.png",
+    "sha256": "894c2600713a3ae31c6845e8d71524b6f7bd3f113f032195911cd8b78914356b"
+  },
+  "panels": {
+    "SimCSE": {
+      "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-A15-ours-analysis/outputs/cosine_simcse_bert_A02.json",
+      "sha256": "12c7a29c3badef8748c75aa6094dfcec29512f367ab105603f6692f20012820f"
+    },
+    "DiffCSE": {
+      "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-A15-ours-analysis/outputs/cosine_diffcse_bert_A05.json",
+      "sha256": "77b284c2ba6a6ef8c41873f9efdd6de77944ac5818cfaec6ab4d7f4be4ec047d"
+    }
+  },
+  "definition": "cosine between the two sentences of each STS-B test pair (1379 pairs), L2-normalised vectors, grouped by floor(gold score) into 0-1, 1-2, 2-3, 3-4, 4-5 (score 5 goes to 4-5); density = Gaussian KDE with Scott bandwidth",
+  "script": "/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/scripts/plot_cosine_dist.py",
+  "utc_time": "2026-12-01T15:38:50+00:00",
+  "code": {
+    "commit": "e4a4c2a551ab31f97ba484b264630f2bfc893721",
+    "dirty": false
+  }
+}

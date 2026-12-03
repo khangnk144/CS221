@@ -1,0 +1,38 @@
+{
+ "run_id": "B07",
+ "state": "done",
+ "note": "training + completion checks PASS; status.json rewritten 2026-12-01 with the fixed run_one.sh status() \u2014 the pinned driver copy had a transient IndentationError in its status block (copied 16:55 from a working tree mid-edit), so the queue marked the run lost",
+ "time_utc": "2026-12-01T01:49:43+00:00",
+ "host": "<host>",
+ "gpu": "rtx5-cuda5",
+ "expected_steps": 31252,
+ "global_step": 31252,
+ "best_metric": 0.8220186793835081,
+ "best_model_checkpoint": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-B07-simcse-nobatchnorm-1m-seed42/out",
+ "train_results.txt": {
+  "epoch": "2.0",
+  "train_runtime": "29497.586",
+  "train_samples_per_second": "1.059"
+ },
+ "eval_results.txt": {
+  "epoch": "2.0",
+  "eval_CR": "86.87",
+  "eval_MPQA": "88.27",
+  "eval_MR": "81.01",
+  "eval_MRPC": "73.94",
+  "eval_SST2": "86.47",
+  "eval_SUBJ": "94.9",
+  "eval_TREC": "81.27",
+  "eval_avg_sts": "0.7857057497581942",
+  "eval_avg_transfer": "84.67571428571429",
+  "eval_sickr_spearman": "0.7493928201328802",
+  "eval_stsb_spearman": "0.8220186793835081"
+ },
+ "steps_per_sec_incl_eval": 1.059,
+ "steps_per_sec_note": "transformers 4.2.1 reports steps/sec incl. eval under the name train_samples_per_second",
+ "peak_vram_mib": 47261,
+ "peak_vram_files": [
+  "vram_peak.txt"
+ ],
+ "peak_vram_kind": "card-level incl. other users: train.py PID not listed by nvidia-smi (e.g. container PID namespace)"
+}

@@ -1,0 +1,3 @@
+
+### 2026-11-30T19:13:53+00:00 /workingspace_aiclub/WorkingSpace/Personal/core_baotg/khang/envs/paperkit-env/bin/python plot_cosine_dist.py plot --panels SimCSE=/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/cosine_simcse_bert.json DiffCSE=/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/cosine_diffcse_bert.json --out /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/figure2_cosine.png
+Figure 2 -> /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/figure2_cosine.png

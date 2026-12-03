@@ -1,0 +1,409 @@
+{
+  "corpus": 2758,
+  "positive_pairs": 97,
+  "queries": 194,
+  "identical_positive_pairs": 0,
+  "recall": {
+    "ks": [
+      1,
+      5,
+      10
+    ],
+    "hits": [
+      144,
+      178,
+      184
+    ],
+    "total": 194,
+    "percent": [
+      74.23,
+      91.75,
+      94.85
+    ],
+    "excluded": "text",
+    "hit": "text",
+    "corpus": "all"
+  },
+  "recall_row_level": {
+    "ks": [
+      1,
+      5,
+      10
+    ],
+    "hits": [
+      119,
+      173,
+      181
+    ],
+    "total": 194,
+    "percent": [
+      61.34,
+      89.18,
+      93.3
+    ],
+    "excluded": "row",
+    "hit": "row",
+    "corpus": "all"
+  },
+  "other_definitions": {
+    "194 truy vấn, không loại truy vấn, trúng theo dòng, kho giữ câu lặp": {
+      "ks": [
+        1,
+        5,
+        10
+      ],
+      "hits": [
+        0,
+        168,
+        181
+      ],
+      "total": 194,
+      "percent": [
+        0.0,
+        86.6,
+        93.3
+      ],
+      "excluded": "none",
+      "hit": "row",
+      "corpus": "all"
+    },
+    "194 truy vấn, không loại truy vấn, trúng theo dòng, kho bỏ câu lặp": {
+      "ks": [
+        1,
+        5,
+        10
+      ],
+      "hits": [
+        0,
+        178,
+        189
+      ],
+      "total": 194,
+      "percent": [
+        0.0,
+        91.75,
+        97.42
+      ],
+      "excluded": "none",
+      "hit": "row",
+      "corpus": "unique"
+    },
+    "194 truy vấn, không loại truy vấn, trúng theo chữ, kho giữ câu lặp": {
+      "ks": [
+        1,
+        5,
+        10
+      ],
+      "hits": [
+        0,
+        171,
+        182
+      ],
+      "total": 194,
+      "percent": [
+        0.0,
+        88.14,
+        93.81
+      ],
+      "excluded": "none",
+      "hit": "text",
+      "corpus": "all"
+    },
+    "194 truy vấn, không loại truy vấn, trúng theo chữ, kho bỏ câu lặp": {
+      "ks": [
+        1,
+        5,
+        10
+      ],
+      "hits": [
+        0,
+        178,
+        189
+      ],
+      "total": 194,
+      "percent": [
+        0.0,
+        91.75,
+        97.42
+      ],
+      "excluded": "none",
+      "hit": "text",
+      "corpus": "unique"
+    },
+    "194 truy vấn, loại dòng truy vấn, trúng theo dòng, kho bỏ câu lặp": {
+      "ks": [
+        1,
+        5,
+        10
+      ],
+      "hits": [
+        144,
+        180,
+        190
+      ],
+      "total": 194,
+      "percent": [
+        74.23,
+        92.78,
+        97.94
+      ],
+      "excluded": "row",
+      "hit": "row",
+      "corpus": "unique"
+    },
+    "194 truy vấn, loại dòng truy vấn, trúng theo chữ, kho giữ câu lặp": {
+      "ks": [
+        1,
+        5,
+        10
+      ],
+      "hits": [
+        130,
+        175,
+        182
+      ],
+      "total": 194,
+      "percent": [
+        67.01,
+        90.21,
+        93.81
+      ],
+      "excluded": "row",
+      "hit": "text",
+      "corpus": "all"
+    },
+    "194 truy vấn, loại dòng truy vấn, trúng theo chữ, kho bỏ câu lặp": {
+      "ks": [
+        1,
+        5,
+        10
+      ],
+      "hits": [
+        144,
+        180,
+        190
+      ],
+      "total": 194,
+      "percent": [
+        74.23,
+        92.78,
+        97.94
+      ],
+      "excluded": "row",
+      "hit": "text",
+      "corpus": "unique"
+    },
+    "194 truy vấn, loại câu truy vấn, trúng theo dòng, kho giữ câu lặp": {
+      "ks": [
+        1,
+        5,
+        10
+      ],
+      "hits": [
+        132,
+        176,
+        182
+      ],
+      "total": 194,
+      "percent": [
+        68.04,
+        90.72,
+        93.81
+      ],
+      "excluded": "text",
+      "hit": "row",
+      "corpus": "all"
+    },
+    "194 truy vấn, loại câu truy vấn, trúng theo dòng, kho bỏ câu lặp": {
+      "ks": [
+        1,
+        5,
+        10
+      ],
+      "hits": [
+        144,
+        180,
+        190
+      ],
+      "total": 194,
+      "percent": [
+        74.23,
+        92.78,
+        97.94
+      ],
+      "excluded": "text",
+      "hit": "row",
+      "corpus": "unique"
+    },
+    "194 truy vấn, loại câu truy vấn, trúng theo chữ, kho bỏ câu lặp": {
+      "ks": [
+        1,
+        5,
+        10
+      ],
+      "hits": [
+        144,
+        180,
+        190
+      ],
+      "total": 194,
+      "percent": [
+        74.23,
+        92.78,
+        97.94
+      ],
+      "excluded": "text",
+      "hit": "text",
+      "corpus": "unique"
+    },
+    "97 truy vấn, câu đầu tìm câu sau, định nghĩa chính": {
+      "ks": [
+        1,
+        5,
+        10
+      ],
+      "hits": [
+        72,
+        90,
+        92
+      ],
+      "total": 97,
+      "percent": [
+        74.23,
+        92.78,
+        94.85
+      ],
+      "excluded": "text",
+      "hit": "text",
+      "corpus": "all"
+    },
+    "97 truy vấn, câu sau tìm câu đầu, định nghĩa chính": {
+      "ks": [
+        1,
+        5,
+        10
+      ],
+      "hits": [
+        72,
+        88,
+        92
+      ],
+      "total": 97,
+      "percent": [
+        74.23,
+        90.72,
+        94.85
+      ],
+      "excluded": "text",
+      "hit": "text",
+      "corpus": "all"
+    }
+  },
+  "examples": [
+    {
+      "query": "you can do it, too.",
+      "in_corpus": true,
+      "top": [
+        {
+          "text": "you can use it , too .",
+          "cosine": 0.9300141775368775
+        },
+        {
+          "text": "yes , you can do it .",
+          "cosine": 0.8877594751389193
+        },
+        {
+          "text": "can you do it ?",
+          "cosine": 0.8439207994407636
+        }
+      ]
+    },
+    {
+      "query": "this is not a problem.",
+      "in_corpus": false,
+      "top": [
+        {
+          "text": "this is a big problem .",
+          "cosine": 0.8904510025670158
+        },
+        {
+          "text": "this is a difficult one .",
+          "cosine": 0.8377199646124673
+        },
+        {
+          "text": "this is a problem that the professor has to deal with .",
+          "cosine": 0.8162141559607996
+        }
+      ]
+    },
+    {
+      "query": "i think that is not a bad idea.",
+      "in_corpus": false,
+      "top": [
+        {
+          "text": "i do not think it 's a good idea .",
+          "cosine": 0.9049668792682456
+        },
+        {
+          "text": "it is not a good idea .",
+          "cosine": 0.8923366267024098
+        },
+        {
+          "text": "i think it 's a bad idea .",
+          "cosine": 0.883334838008261
+        }
+      ]
+    }
+  ],
+  "provenance": {
+    "script": "/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/scripts/analysis_retrieval.py",
+    "utc_time": "2026-11-30T19:12:41+00:00",
+    "code": {
+      "commit": "2a58525af53394598cb96b5ec577fa0644a5eaf9",
+      "dirty": false
+    },
+    "definition": {
+      "main": "corpus = all 2758 STS-B test rows (duplicates kept); queries = both sentences of every pair with gold score == positive_score (194 for 97 pairs); for each query every row whose text equals the query text is excluded; hit@k = any row whose text equals the other sentence's text is in the top-k by cosine. Chosen from the paper text (Sec. 6.2), NOT blind: this variant's number had already been seen among the Kaggle script's alternative definitions.",
+      "row_level": "disclosed alternative: same corpus and queries; only the query's own row is excluded; hit@k = the exact row of the other sentence is in the top-k. Dominated by duplicate sentences and ~1e-13 cosine ties, hence hardware dependent.",
+      "other_definitions": "explored after the public-checkpoint numbers were seen; reference only, not used for pass",
+      "examples": "Table 9: top-3 distinct texts (case- and space-insensitive) by cosine over the 2758 rows, the query's own text excluded"
+    },
+    "vectors": {
+      "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/bert_first_last_avg_first_last_149ac5e362b5.npy",
+      "sha256": "690533f0bd52b32ac36b41e891ec7a6fba5eb5d1e1883a525a43f6f865e21fd3"
+    },
+    "vectors_meta": {
+      "key": {
+        "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased",
+        "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+        "pooler": "avg_first_last",
+        "input": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/sentences.txt",
+        "input_sha256": "7e705a1b243ddb645f882fdf811ba58084328dc03db54f74a71203b7385ce333"
+      },
+      "shape": [
+        2761,
+        768
+      ],
+      "dtype": "float32",
+      "utc_time": "2026-11-30T19:12:39+00:00",
+      "code": {
+        "commit": "2a58525af53394598cb96b5ec577fa0644a5eaf9",
+        "dirty": false
+      },
+      "torch": "1.7.1+cu110",
+      "transformers": "4.2.1",
+      "device": "Tesla P40",
+      "cuda_visible_devices": "4"
+    },
+    "inputs": {
+      "sts_test": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/data/senteval/STS/STSBenchmark/sts-test.csv",
+        "sha256": "22ef3e10603b6655d7c7978c8eee26e7d5291dd5a71c5531b934fb025c108cbf"
+      },
+      "config": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/config_A15_public.json",
+        "sha256": "19044529096b7c187de8db8b3574c70139d6cbf134a335d583ce1727224a00b4"
+      }
+    }
+  }
+}

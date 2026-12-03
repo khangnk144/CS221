@@ -1,0 +1,22 @@
+{
+ "repo": "doanhieung/stsbenchmark-sts-vi",
+ "repo_requested_as": "doanhieung/vi-stsbenchmark",
+ "revision": "ee617880bd2dcf4fcea27f7161a9580449f8bf05",
+ "file": "stsbenchmark-sts-vi.tsv",
+ "url": "https://huggingface.co/datasets/doanhieung/stsbenchmark-sts-vi/resolve/ee617880bd2dcf4fcea27f7161a9580449f8bf05/stsbenchmark-sts-vi.tsv",
+ "license": "not stated on the dataset card (README has no license field); English STS-B: see data/senteval/STS/STSBenchmark/LICENSE.txt",
+ "dest": "/AIClub_NAS/core_baotg/khang/CS221/data/vi/vi-stsbenchmark/ee617880bd2dcf4fcea27f7161a9580449f8bf05/stsbenchmark-sts-vi.tsv",
+ "columns": [
+  "split",
+  "genre",
+  "dataset",
+  "year",
+  "sid",
+  "score",
+  "sentence1",
+  "sentence2"
+ ],
+ "bytes": 1845888,
+ "sha256": "3e6332616006bc8c825e0559705a22ce5468c5e1dc74ffb0307ac7b0d19720ed",
+ "utc_time": "2026-12-03T10:35:00+00:00"
+}

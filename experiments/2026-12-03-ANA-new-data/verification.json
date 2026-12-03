@@ -1,0 +1,1786 @@
+{
+  "key": {
+    "config_sha256": "f0a355c74c07090942d52659fea6daf673b11380669cdf1b402c91a26ea8d180",
+    "script_sha256": "55498f7f50c8dc0ec94039941af1c32a4b22b2dafef4663ab46e74d966ab54f5"
+  },
+  "rows": [
+    {
+      "model": "simcse_bert_pub",
+      "dataset": "stsb_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.stsb_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.stsb_test.cos.npy",
+      "cos_sha256": "50b4d873e7952cd3ce89b19027e6a449b4992a1c88b530cbb9a85c59fe5b813e",
+      "json_sha256": "4abd476841974e2c4db1a74c28d5177a1d2c6d8309cc99a7cb99f9fb2c744ae0",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+      "saved_value": 76.85349386294106,
+      "recomputed": 76.85349386294106,
+      "diff": 0.0,
+      "saved_ci": [
+        74.22962114667195,
+        79.24578862445046
+      ]
+    },
+    {
+      "model": "diffcse_bert_pub",
+      "dataset": "stsb_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.stsb_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.stsb_test.cos.npy",
+      "cos_sha256": "1c71ae45250f7c3ca4fd74958d0a60e152daaecaa6b234a6841e61bb440ff2a0",
+      "json_sha256": "56359767fa0f605d53abde3d8d25de96cf7f7fb7e38960f480750699e9affcac",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+      "saved_value": 80.59050018252253,
+      "recomputed": 80.59050018252253,
+      "diff": 0.0,
+      "saved_ci": [
+        78.32598669984439,
+        82.66727365378665
+      ]
+    },
+    {
+      "model": "simcse_roberta_pub",
+      "dataset": "stsb_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public.stsb_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public.stsb_test.cos.npy",
+      "cos_sha256": "aba8570bc4a790c1cf89eeac4b5e33a1b1b2beda01cf7fd0010c6a676078e933",
+      "json_sha256": "f704e9036c5ac895e390555ad3e90c8bf3d6c00b9fe759610723be96aa9373f5",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+      "saved_value": 80.21804817374966,
+      "recomputed": 80.21804817374966,
+      "diff": 0.0,
+      "saved_ci": [
+        78.01459141310454,
+        82.34868122649569
+      ]
+    },
+    {
+      "model": "diffcse_roberta_pub",
+      "dataset": "stsb_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.stsb_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.stsb_test.cos.npy",
+      "cos_sha256": "c1a773657e374dcbab8889b243472dc3bffded5d649f2dd9d59e78fb124fc563",
+      "json_sha256": "e9f4e4c893d6456ad1982f40fc8a9cfb70862822be31caad6ea719e315104aa8",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+      "saved_value": 82.37988363367688,
+      "recomputed": 82.37988363367688,
+      "diff": 0.0,
+      "saved_ci": [
+        80.3420363500342,
+        84.19542200167487
+      ]
+    },
+    {
+      "model": "simcse_bert_A02",
+      "dataset": "stsb_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.stsb_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.stsb_test.cos.npy",
+      "cos_sha256": "4c1498ed4d50102c080799629fab628e1f177aef12d4a68ec14a94d510d43cfb",
+      "json_sha256": "d4e9d611f1d75436bd543e218cc3804a01aac1cd44e98d5c9a20a8667ee89d46",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+      "saved_value": 80.03148085275906,
+      "recomputed": 80.03148085275906,
+      "diff": 0.0,
+      "saved_ci": [
+        77.61736729740585,
+        82.14682462068434
+      ]
+    },
+    {
+      "model": "diffcse_bert_A05",
+      "dataset": "stsb_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.stsb_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.stsb_test.cos.npy",
+      "cos_sha256": "422b9638f623b9f577cc7869d8cc82490df47bb8a85c43031cce922d2376d9dc",
+      "json_sha256": "7fbc287033d94015fa751b1269f35e4233fb475b7b627984d829b09075413803",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+      "saved_value": 79.6814595298127,
+      "recomputed": 79.6814595298127,
+      "diff": 0.0,
+      "saved_ci": [
+        77.31149299441034,
+        81.82972469288575
+      ]
+    },
+    {
+      "model": "simcse_roberta_D01",
+      "dataset": "stsb_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.stsb_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.stsb_test.cos.npy",
+      "cos_sha256": "36fce052391327002bcf73f762143faa1b39005ba3239f2424c3bd471bb7cb16",
+      "json_sha256": "ac0f0d871547e84a20a5408b25fe49b4bfafbd2b0de4740234c59347d232a4d2",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+      "saved_value": 80.51407412620061,
+      "recomputed": 80.51407412620061,
+      "diff": 0.0,
+      "saved_ci": [
+        78.28186300327773,
+        82.60265805045836
+      ]
+    },
+    {
+      "model": "diffcse_roberta_D02",
+      "dataset": "stsb_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02.stsb_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02.stsb_test.cos.npy",
+      "cos_sha256": "d00c05c2d1a71fc37ddc166de0a9ce0243175deb79a750756bc13f4dbdca6519",
+      "json_sha256": "fff07a572ff622e850a981760c62ce1551c37a2b456b717594f333b5dbb24c98",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+      "saved_value": 79.17566359943316,
+      "recomputed": 79.17566359943316,
+      "diff": 0.0,
+      "saved_ci": [
+        76.8390978820615,
+        81.23548037706607
+      ]
+    },
+    {
+      "model": "diffcse_bert_trans_pub",
+      "dataset": "stsb_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_public.stsb_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_public.stsb_test.cos.npy",
+      "cos_sha256": "a255598d6189e3225dfd7a517a1afaf103d3363d38fba87906c897dc51cfedde",
+      "json_sha256": "882c5772b292202bde163992bf8b90a5b969f641e9f33165553676853516028f",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-trans",
+      "saved_value": 74.91707602920758,
+      "recomputed": 74.91707602920758,
+      "diff": 0.0,
+      "saved_ci": [
+        72.13480659372959,
+        77.39758634079782
+      ]
+    },
+    {
+      "model": "diffcse_roberta_trans_pub",
+      "dataset": "stsb_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_trans_public.stsb_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_trans_public.stsb_test.cos.npy",
+      "cos_sha256": "f64bc54f7e59951b8793524d882ad8e14a5e8d01b7291e5a534a3912c5f83342",
+      "json_sha256": "669ae47a2fe008de88d4a25a7bec41be81bf4e451e1f6118a010df5cc86f7bf6",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-trans",
+      "saved_value": 81.08828089949246,
+      "recomputed": 81.08828089949246,
+      "diff": 0.0,
+      "saved_ci": [
+        78.94302918733995,
+        83.1600053803059
+      ]
+    },
+    {
+      "model": "diffcse_bert_trans_D03",
+      "dataset": "stsb_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_D03.stsb_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_D03.stsb_test.cos.npy",
+      "cos_sha256": "466088cfb5359c38c5324b25fd66ce1163e2f7e430399b6e0daa3a8f5958b6e2",
+      "json_sha256": "9cfc13c839da39c36ab75ef5e7243dc957a826ca08b7f436adbd53e240b56ec2",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out",
+      "saved_value": 75.99656194747023,
+      "recomputed": 75.99656194747023,
+      "diff": 0.0,
+      "saved_ci": [
+        73.27716509317752,
+        78.47681758680955
+      ]
+    },
+    {
+      "model": "simcse_bert_pub",
+      "dataset": "biosses",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.biosses.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.biosses.cos.npy",
+      "cos_sha256": "b3cfcc36faf9c7ac22839c9e60b6541b8a559d82b1da304ce8164f86cf13fe57",
+      "json_sha256": "b5da0ee4fe25694e92b1f3826f542804f77147c7d82721d6e1fa3cbafeabd193",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+      "saved_value": 70.67510435610076,
+      "recomputed": 70.67510435610076,
+      "diff": 0.0,
+      "saved_ci": [
+        58.88572647216344,
+        79.85689677344364
+      ]
+    },
+    {
+      "model": "diffcse_bert_pub",
+      "dataset": "biosses",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.biosses.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.biosses.cos.npy",
+      "cos_sha256": "e3e262c8f51e02a5db37daf69e871996a30cda2216efd15ab69ff6f17fb72ac7",
+      "json_sha256": "16215b961e820343afeacc8a265e96829f04823fdf692c591a6e715ded697965",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+      "saved_value": 75.82522170501827,
+      "recomputed": 75.82522170501827,
+      "diff": 0.0,
+      "saved_ci": [
+        65.22314617487379,
+        83.74057704700641
+      ]
+    },
+    {
+      "model": "simcse_roberta_pub",
+      "dataset": "biosses",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public.biosses.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public.biosses.cos.npy",
+      "cos_sha256": "96a880ac4ed502713645e80d2ff07e33cc1a2a69c69828828b13c395e70159b2",
+      "json_sha256": "3256cd0c2f96a706ed55f1ef8c45db1619faae0a374f9e2d8de69fede905ab82",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+      "saved_value": 67.71359109287948,
+      "recomputed": 67.71359109287948,
+      "diff": 0.0,
+      "saved_ci": [
+        54.947864227140755,
+        78.00336110211418
+      ]
+    },
+    {
+      "model": "diffcse_roberta_pub",
+      "dataset": "biosses",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.biosses.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.biosses.cos.npy",
+      "cos_sha256": "669ec8a369b01f754dcd311ef3f724cff55521c825fd76422139347ee4ebb350",
+      "json_sha256": "3be9dbb11ee2b1ef1f69bfab5d013ba846854a72306378969d21e453234d50f5",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+      "saved_value": 66.15210973033486,
+      "recomputed": 66.15210973033486,
+      "diff": 0.0,
+      "saved_ci": [
+        52.58498666730937,
+        77.22595774089932
+      ]
+    },
+    {
+      "model": "simcse_bert_A02",
+      "dataset": "biosses",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.biosses.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.biosses.cos.npy",
+      "cos_sha256": "7c6daba6f58af959eca8d7ffea97dfaec9b932307567ec1eb070721c69b70b0a",
+      "json_sha256": "2431130931b596d6800d2e4c0a6b0de534f3219097e78e46fdbf2ee77c414dd1",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+      "saved_value": 73.98180620756972,
+      "recomputed": 73.98180620756972,
+      "diff": 0.0,
+      "saved_ci": [
+        62.61841310957134,
+        82.57845439183377
+      ]
+    },
+    {
+      "model": "diffcse_bert_A05",
+      "dataset": "biosses",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.biosses.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.biosses.cos.npy",
+      "cos_sha256": "132d86dd392736e2b2196d4eff24018aadf0df502ef77f4bcb8a78b0fe21d9e1",
+      "json_sha256": "998f38feac227a44ceda3ddf3976eb6d32e83d6dc5cc45710eff22be4a85d536",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+      "saved_value": 75.11195244064601,
+      "recomputed": 75.11195244064601,
+      "diff": 0.0,
+      "saved_ci": [
+        64.60201265493214,
+        83.29293788279294
+      ]
+    },
+    {
+      "model": "simcse_roberta_D01",
+      "dataset": "biosses",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.biosses.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.biosses.cos.npy",
+      "cos_sha256": "7d02e2ffe6ed564df4e3c8f9bcfd7271faeb5ada2d5ca32eb855d9a55b403e46",
+      "json_sha256": "221cf0103ff1828ecdc0d1d17f206e5fb65f3f0537e5382cf65a5dd1a95719ad",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+      "saved_value": 71.86187838550389,
+      "recomputed": 71.86187838550389,
+      "diff": 0.0,
+      "saved_ci": [
+        60.17524224264592,
+        80.77211585466739
+      ]
+    },
+    {
+      "model": "diffcse_roberta_D02",
+      "dataset": "biosses",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02.biosses.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02.biosses.cos.npy",
+      "cos_sha256": "f74dd322967cb2159a2f73f8223e1981b3ab55d3cd16d3790d4bb6a53f5a0dd6",
+      "json_sha256": "933b456fda0bbb15d53a59478a94097ae4b09e13a094197ec1acdb9973a35b2c",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+      "saved_value": 66.95273038265807,
+      "recomputed": 66.95273038265807,
+      "diff": 0.0,
+      "saved_ci": [
+        53.744754395389215,
+        77.39097293601401
+      ]
+    },
+    {
+      "model": "diffcse_bert_trans_pub",
+      "dataset": "biosses",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_public.biosses.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_public.biosses.cos.npy",
+      "cos_sha256": "d842cebe58759b045e0825cf7514b4500ca7d329b1c6eb1d75e992fbcece4d13",
+      "json_sha256": "283a348f8de7ae820f7aef4c8de51e5bdfc97373afd05281a1359c87558213fd",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-trans",
+      "saved_value": 72.1552585643462,
+      "recomputed": 72.1552585643462,
+      "diff": 0.0,
+      "saved_ci": [
+        60.059363361780775,
+        81.52902934405707
+      ]
+    },
+    {
+      "model": "diffcse_roberta_trans_pub",
+      "dataset": "biosses",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_trans_public.biosses.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_trans_public.biosses.cos.npy",
+      "cos_sha256": "dc39c40d91bb439ac8431480cdc795ace4ab4d9bed370065c1fb754e59f0c8d7",
+      "json_sha256": "6f887b00736f892d003285574f3cb16f788c572e582d1085b56451278bc91c64",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-trans",
+      "saved_value": 66.41898328110926,
+      "recomputed": 66.41898328110926,
+      "diff": 0.0,
+      "saved_ci": [
+        53.19290402966744,
+        76.64182841288029
+      ]
+    },
+    {
+      "model": "diffcse_bert_trans_D03",
+      "dataset": "biosses",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_D03.biosses.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_D03.biosses.cos.npy",
+      "cos_sha256": "166e6cd77257627c96013e0fbd8f2cb4163385e20e75c8ec9367eaf528d59d5e",
+      "json_sha256": "9d1d68f4b820fde4fac41039c6b9ba0ecb97e356e3c15e8487e40094d11946cf",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out",
+      "saved_value": 72.2191154410552,
+      "recomputed": 72.2191154410552,
+      "diff": 0.0,
+      "saved_ci": [
+        60.243824983406654,
+        81.61748023651379
+      ]
+    },
+    {
+      "model": "simcse_bert_pub",
+      "dataset": "sts17_en_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.sts17_en_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.sts17_en_en.cos.npy",
+      "cos_sha256": "7a38ce5aa7c14c3c6259d3951684a029c6477eddacdb179133b6288e919b8aac",
+      "json_sha256": "5136a5809cd99d24a23dc486130403191723f5e10e2e4f06cecdfb97ffbc6e8f",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+      "saved_value": 83.89866031497866,
+      "recomputed": 83.89866031497866,
+      "diff": 0.0,
+      "saved_ci": [
+        79.36007731715578,
+        87.38819378026504
+      ]
+    },
+    {
+      "model": "diffcse_bert_pub",
+      "dataset": "sts17_en_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.sts17_en_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.sts17_en_en.cos.npy",
+      "cos_sha256": "931665fb634f0e530e5e117a531659578a2311d5fa93843517ce7a7e96962acc",
+      "json_sha256": "f3b94225086462bad63e4393c581148926dbcdcce7ce23d696715e7e7668b5c7",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+      "saved_value": 86.25743287133352,
+      "recomputed": 86.25743287133352,
+      "diff": 0.0,
+      "saved_ci": [
+        82.07766631818718,
+        89.43217872874365
+      ]
+    },
+    {
+      "model": "simcse_roberta_pub",
+      "dataset": "sts17_en_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public.sts17_en_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public.sts17_en_en.cos.npy",
+      "cos_sha256": "4fdefc4602455cec70cf9bb031ef2786eb957b068a0c665dbc0852dfdbc509ef",
+      "json_sha256": "93c558c19a41578ef5dd9ae5fd6004dc81226171b80bf5b30b8359bb78a07786",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+      "saved_value": 81.81680703401744,
+      "recomputed": 81.81680703401744,
+      "diff": 0.0,
+      "saved_ci": [
+        76.49702629834387,
+        85.90262695623036
+      ]
+    },
+    {
+      "model": "diffcse_roberta_pub",
+      "dataset": "sts17_en_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.sts17_en_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.sts17_en_en.cos.npy",
+      "cos_sha256": "46cfdcecdab7ee85f75ff95cb1d07f5b7f60f177449b024d050471ac2d5e77e3",
+      "json_sha256": "c7600115069bac248b86b24ee9f5b0c155f5d99c6aceb403b1f0ed5de3f27817",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+      "saved_value": 82.21265860231335,
+      "recomputed": 82.21265860231335,
+      "diff": 0.0,
+      "saved_ci": [
+        76.88370772742836,
+        86.14893827131762
+      ]
+    },
+    {
+      "model": "simcse_bert_A02",
+      "dataset": "sts17_en_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.sts17_en_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.sts17_en_en.cos.npy",
+      "cos_sha256": "dd03e4527db72163b8146a9c85379d5cfc13ca47725a3876c4197b27317b4d8c",
+      "json_sha256": "84d9aedd583a751876d74825f82bbdc18533b6f6088c84fb5a165a65c26aa107",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+      "saved_value": 86.00745979417016,
+      "recomputed": 86.00745979417016,
+      "diff": 0.0,
+      "saved_ci": [
+        81.7522959794423,
+        89.09405347592106
+      ]
+    },
+    {
+      "model": "diffcse_bert_A05",
+      "dataset": "sts17_en_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.sts17_en_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.sts17_en_en.cos.npy",
+      "cos_sha256": "d154b06223b2003e76333ea0e26850f1858e212c2895c8f5804548b458281f40",
+      "json_sha256": "38eb3e89a69d585803fb1a1f69ef644324ea3f488bac9089fdf12e7152b68905",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+      "saved_value": 85.48310445885022,
+      "recomputed": 85.48310445885022,
+      "diff": 0.0,
+      "saved_ci": [
+        80.78825972381199,
+        88.86579014495562
+      ]
+    },
+    {
+      "model": "simcse_roberta_D01",
+      "dataset": "sts17_en_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.sts17_en_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.sts17_en_en.cos.npy",
+      "cos_sha256": "9f4eb7beba3fb4b6b4eb3e8bae1df7f9a9ca997c452f859072d67970ed37f143",
+      "json_sha256": "48bf8fc557911ccb12357d6d5b61baa04f50d7d3bbb15140d2d1d2827da5ad7f",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+      "saved_value": 81.6996814049052,
+      "recomputed": 81.6996814049052,
+      "diff": 0.0,
+      "saved_ci": [
+        76.44876954060915,
+        85.64968234163018
+      ]
+    },
+    {
+      "model": "diffcse_roberta_D02",
+      "dataset": "sts17_en_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02.sts17_en_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02.sts17_en_en.cos.npy",
+      "cos_sha256": "4d6d043c884ad9fc168f95ab6d1c26a2579d3faae48d68076a69615fa3e591d3",
+      "json_sha256": "348a53276d49cb1526576876ac9bd261874027f84119638a6e3b870322390dbb",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+      "saved_value": 82.59340338615206,
+      "recomputed": 82.59340338615206,
+      "diff": 0.0,
+      "saved_ci": [
+        77.82960766733648,
+        86.44199702345566
+      ]
+    },
+    {
+      "model": "diffcse_bert_trans_pub",
+      "dataset": "sts17_en_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_public.sts17_en_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_public.sts17_en_en.cos.npy",
+      "cos_sha256": "cbe21c76799a01a3e8ccdf923f8f2d6469b204c100a97fb49ce074c3af48e93e",
+      "json_sha256": "5c9fbcba73fcfcdc7a5e47868831ffe43b527d8a3d1ab39378679b860d522a2c",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-trans",
+      "saved_value": 84.257802012647,
+      "recomputed": 84.257802012647,
+      "diff": 0.0,
+      "saved_ci": [
+        79.45529007985361,
+        87.50593051055574
+      ]
+    },
+    {
+      "model": "diffcse_roberta_trans_pub",
+      "dataset": "sts17_en_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_trans_public.sts17_en_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_trans_public.sts17_en_en.cos.npy",
+      "cos_sha256": "76382540a35d077c9b2d54029d99eeea0a22b8a88bc0ed7ecad7fe9631420968",
+      "json_sha256": "7452027d5fbe344ba36abfa8f96cfb1fd1fb46c4901fc513dc6c7f1ef4d7e184",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-trans",
+      "saved_value": 83.46863589329226,
+      "recomputed": 83.46863589329226,
+      "diff": 0.0,
+      "saved_ci": [
+        78.5840933407268,
+        87.0182086716013
+      ]
+    },
+    {
+      "model": "diffcse_bert_trans_D03",
+      "dataset": "sts17_en_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_D03.sts17_en_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_D03.sts17_en_en.cos.npy",
+      "cos_sha256": "4e8a41a321f82e66ed9ac5cddd11084125d372d9eea2d7746e8d7529e9b61724",
+      "json_sha256": "fd25db29e254c8d48f46c52f31cf5fb00e303dae50f170f325101f5347ad0345",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out",
+      "saved_value": 84.59084318449746,
+      "recomputed": 84.59084318449746,
+      "diff": 0.0,
+      "saved_ci": [
+        79.95300487072643,
+        87.89367795774373
+      ]
+    },
+    {
+      "model": "simcse_bert_pub",
+      "dataset": "sts22_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.sts22_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.sts22_en.cos.npy",
+      "cos_sha256": "6f3e5d47c2a817be93abee604c898440ee58f4ac66099163d21fd839d88d00e2",
+      "json_sha256": "b4355e85722a4d156041828c3f9dfe8e90e9d4a212816d9c22f13852c430dc9a",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+      "saved_value": 59.738401284214945,
+      "recomputed": 59.738401284214945,
+      "diff": 0.0,
+      "saved_ci": [
+        47.21421569823878,
+        70.03073008872732
+      ]
+    },
+    {
+      "model": "diffcse_bert_pub",
+      "dataset": "sts22_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.sts22_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.sts22_en.cos.npy",
+      "cos_sha256": "0bbf243a37c9f827e94d90f6a90b39c9d482cb6dc62e1c2cbce4284fd1e46c7d",
+      "json_sha256": "0eaa86dde47e509311050e4f5b0da5999ad9a66098afd37016c72bb9e0a4b134",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+      "saved_value": 61.84159043582845,
+      "recomputed": 61.84159043582845,
+      "diff": 0.0,
+      "saved_ci": [
+        49.56808642385375,
+        72.15662019155742
+      ]
+    },
+    {
+      "model": "simcse_roberta_pub",
+      "dataset": "sts22_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public.sts22_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public.sts22_en.cos.npy",
+      "cos_sha256": "d8661e9d5935084219e9a7caf194ecc758cdea63017d32096bed60079abe6e72",
+      "json_sha256": "6816b927a707140615fe012385fdf36e4d7ed277a3972a4f0c3de823c6498adb",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+      "saved_value": 60.20759428239821,
+      "recomputed": 60.20759428239821,
+      "diff": 0.0,
+      "saved_ci": [
+        46.905455787076846,
+        70.5645518747591
+      ]
+    },
+    {
+      "model": "diffcse_roberta_pub",
+      "dataset": "sts22_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.sts22_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.sts22_en.cos.npy",
+      "cos_sha256": "d5978f4fe3a5db76b412338bc628b014f2f905e9c489c9a15ca57e1013fbce4d",
+      "json_sha256": "151e5c04edfa1efe12ab94f51788add13ef39fda6f67812601158787e81e8ea0",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+      "saved_value": 60.78161305363611,
+      "recomputed": 60.78161305363611,
+      "diff": 0.0,
+      "saved_ci": [
+        47.74149593607323,
+        70.91113945961848
+      ]
+    },
+    {
+      "model": "simcse_bert_A02",
+      "dataset": "sts22_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.sts22_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.sts22_en.cos.npy",
+      "cos_sha256": "fd48406106acc591cfc57727e1206393b14c16da2c6b72e8d4ee93e355a3e8f2",
+      "json_sha256": "a34ed4602b09ba8d2badde7f74bf9bbdd7e95614945014e5a89674099efc21c6",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+      "saved_value": 61.86592499028758,
+      "recomputed": 61.86592499028758,
+      "diff": 0.0,
+      "saved_ci": [
+        49.78232640051692,
+        72.03573633059442
+      ]
+    },
+    {
+      "model": "diffcse_bert_A05",
+      "dataset": "sts22_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.sts22_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.sts22_en.cos.npy",
+      "cos_sha256": "cf9dfa38a154e3a14b5054e216d41664d6aa2780ba0e85e1b01c4080683bdf6a",
+      "json_sha256": "fb18d2b76b6166da28758167ba8f01ce8083e922faf27ba2b3269821b5d0d862",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+      "saved_value": 61.34073810090742,
+      "recomputed": 61.34073810090742,
+      "diff": 0.0,
+      "saved_ci": [
+        49.114980226043734,
+        71.47341008610523
+      ]
+    },
+    {
+      "model": "simcse_roberta_D01",
+      "dataset": "sts22_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.sts22_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.sts22_en.cos.npy",
+      "cos_sha256": "1b20c6f45e25191a34b8cb3bd171cd7d8abe3f924c54b6dc899156385a732d27",
+      "json_sha256": "1a89a35c2f807618667672040237d1a70e8b70b2d33e307825a9c6229ba4b41f",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+      "saved_value": 61.20669458520788,
+      "recomputed": 61.20669458520788,
+      "diff": 0.0,
+      "saved_ci": [
+        48.83288131923287,
+        71.30615620183508
+      ]
+    },
+    {
+      "model": "diffcse_roberta_D02",
+      "dataset": "sts22_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02.sts22_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02.sts22_en.cos.npy",
+      "cos_sha256": "8d9f937dc0310f2b532b6ebd4c01c6ed69a3c85a706741cd748ecbf3b738b634",
+      "json_sha256": "d48fc1562d3c11489b159aa7cb64796367ff78d8c376a703afadcc3dee6b3e73",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+      "saved_value": 60.45077705404982,
+      "recomputed": 60.45077705404982,
+      "diff": 0.0,
+      "saved_ci": [
+        47.80160352185566,
+        70.4899659898213
+      ]
+    },
+    {
+      "model": "diffcse_bert_trans_pub",
+      "dataset": "sts22_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_public.sts22_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_public.sts22_en.cos.npy",
+      "cos_sha256": "b3b5cb40fcb94e66ed8224d955a2cbb36b6c455efd35bf913ad5f25028980684",
+      "json_sha256": "b66f7e542c399322df6291956fd0de5bfead084ee687046e8971faea2daa151b",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-trans",
+      "saved_value": 59.36198886156141,
+      "recomputed": 59.36198886156141,
+      "diff": 0.0,
+      "saved_ci": [
+        47.06862447482587,
+        69.74320886658741
+      ]
+    },
+    {
+      "model": "diffcse_roberta_trans_pub",
+      "dataset": "sts22_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_trans_public.sts22_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_trans_public.sts22_en.cos.npy",
+      "cos_sha256": "5aa4a4b160c71f2c9c7a4e6c3e750d30e026d1e975b7b39c204099065c4310f7",
+      "json_sha256": "c66fc23278ddc1c07d351665fcde10fb25341b9c5421ed4d0b80e67b4ef03580",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-trans",
+      "saved_value": 60.20279248068219,
+      "recomputed": 60.20279248068219,
+      "diff": 0.0,
+      "saved_ci": [
+        47.42827938813857,
+        70.59955775262257
+      ]
+    },
+    {
+      "model": "diffcse_bert_trans_D03",
+      "dataset": "sts22_en",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_D03.sts22_en.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_D03.sts22_en.cos.npy",
+      "cos_sha256": "91473c0a5d3fae6252cb88f3c700d80f5d5c3799bb3224f3a0f139c41d4fd166",
+      "json_sha256": "6540072ca1429ed593dfe411e1818ee944271e16a7ebe839bed0318e615cab5d",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out",
+      "saved_value": 60.71479476196075,
+      "recomputed": 60.71479476196075,
+      "diff": 0.0,
+      "saved_ci": [
+        48.55719901832488,
+        71.09509271495602
+      ]
+    },
+    {
+      "model": "simcse_bert_pub",
+      "dataset": "paws_labeled_final_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.paws_labeled_final_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.paws_labeled_final_test.cos.npy",
+      "cos_sha256": "9bd3a216ec49caec25e6550ce5ec0b564a60e07a03478994d1574e879923e8c3",
+      "json_sha256": "784d37456cd8b8ea13c576589ee6375cfe122771ab0e45aa31be7fdd06a2fb4e",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+      "saved_value": 52.52346349094049,
+      "recomputed": 52.52346349094049,
+      "diff": 0.0,
+      "saved_ci": [
+        50.83128805156701,
+        54.361697324161405
+      ]
+    },
+    {
+      "model": "diffcse_bert_pub",
+      "dataset": "paws_labeled_final_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.paws_labeled_final_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.paws_labeled_final_test.cos.npy",
+      "cos_sha256": "05405d8caf171dc606aff7688c22940ad7b79748585e5a79843a9ad65a1069f6",
+      "json_sha256": "aa43a402d611be72c1fdaceec688c4f1720bc54bb096b0860d2358b950b46a25",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+      "saved_value": 50.84354222257065,
+      "recomputed": 50.84354222257065,
+      "diff": 0.0,
+      "saved_ci": [
+        49.27589284318455,
+        52.70122593012591
+      ]
+    },
+    {
+      "model": "simcse_roberta_pub",
+      "dataset": "paws_labeled_final_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public.paws_labeled_final_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public.paws_labeled_final_test.cos.npy",
+      "cos_sha256": "d12add62aee29ac5a4c3c8cce8996a23a36deeded6b4825aa3ef1ca48d57fcf5",
+      "json_sha256": "4ddf8cc79a3e6a58582c6e4cfcfa96c80643fc0e7da33ac2588e0581bcf01d4d",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+      "saved_value": 48.22360045326267,
+      "recomputed": 48.22360045326267,
+      "diff": 0.0,
+      "saved_ci": [
+        46.672253230041036,
+        49.89791649378359
+      ]
+    },
+    {
+      "model": "diffcse_roberta_pub",
+      "dataset": "paws_labeled_final_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.paws_labeled_final_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.paws_labeled_final_test.cos.npy",
+      "cos_sha256": "44235277647ea12271783497be5f52d1074e357cb076e8fffd12af938a3f9766",
+      "json_sha256": "9f3485627dc5e8b48af2d339840d287a2552f2aaf40a028e4ca376a6400e2df7",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+      "saved_value": 49.2042298670099,
+      "recomputed": 49.2042298670099,
+      "diff": 0.0,
+      "saved_ci": [
+        47.57842893680024,
+        50.90352180183322
+      ]
+    },
+    {
+      "model": "simcse_bert_A02",
+      "dataset": "paws_labeled_final_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.paws_labeled_final_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.paws_labeled_final_test.cos.npy",
+      "cos_sha256": "535e80bfc3477d6bc302ac5ce8b4f6c788329af37c0740399263ddd611167268",
+      "json_sha256": "923221ec9d6ff40924ec9db2e66d78104af32da066cf5dfb88714f24e7a991e3",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+      "saved_value": 48.40001642252284,
+      "recomputed": 48.40001642252284,
+      "diff": 0.0,
+      "saved_ci": [
+        46.84589487785073,
+        50.121457755591635
+      ]
+    },
+    {
+      "model": "diffcse_bert_A05",
+      "dataset": "paws_labeled_final_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.paws_labeled_final_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.paws_labeled_final_test.cos.npy",
+      "cos_sha256": "500a944ec1e7482034d643bcf113821ce082b2505e2060b5d5a95340d1f19621",
+      "json_sha256": "2df228110418d873e9dc1572bc233033ea98d581dcf06ea82ae5551ea4a6a314",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+      "saved_value": 49.2848162207245,
+      "recomputed": 49.2848162207245,
+      "diff": 0.0,
+      "saved_ci": [
+        47.75138970128847,
+        51.06692441223276
+      ]
+    },
+    {
+      "model": "simcse_roberta_D01",
+      "dataset": "paws_labeled_final_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.paws_labeled_final_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.paws_labeled_final_test.cos.npy",
+      "cos_sha256": "5c12428376eeb85c9548e70aa1b3f2ffd74fb8898fd27856620ba53fc6976d44",
+      "json_sha256": "757a180c2554b8753f1926bc34d0434e500d0b11fc3f84adaf2caad30ba7a8c2",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+      "saved_value": 50.21406978444969,
+      "recomputed": 50.21406978444969,
+      "diff": 0.0,
+      "saved_ci": [
+        48.628625570947385,
+        51.92157328629562
+      ]
+    },
+    {
+      "model": "diffcse_roberta_D02",
+      "dataset": "paws_labeled_final_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02.paws_labeled_final_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02.paws_labeled_final_test.cos.npy",
+      "cos_sha256": "cd9044131f4e2cf440fbaae192e92abbb0f5463c53bb5dd5d7749c72b4d0aef6",
+      "json_sha256": "d5dac02c4b2f018bc0e4dc1fcf3c1d72e618f0a80ab852a1e1749d34528ada78",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+      "saved_value": 46.49320355871518,
+      "recomputed": 46.49320355871518,
+      "diff": 0.0,
+      "saved_ci": [
+        45.00909596919253,
+        48.03837748504721
+      ]
+    },
+    {
+      "model": "diffcse_bert_trans_pub",
+      "dataset": "paws_labeled_final_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_public.paws_labeled_final_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_public.paws_labeled_final_test.cos.npy",
+      "cos_sha256": "d2487d9bed3877641f700ef659357d372491333bf3c5d73499c4f957e3c92bca",
+      "json_sha256": "b4f53ac6a8eae949264c326531c69c4aeb8cc9ca0a76467eb665f94e69ef65f3",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-trans",
+      "saved_value": 50.212590774169705,
+      "recomputed": 50.212590774169705,
+      "diff": 0.0,
+      "saved_ci": [
+        48.65214541109589,
+        51.95277252716774
+      ]
+    },
+    {
+      "model": "diffcse_roberta_trans_pub",
+      "dataset": "paws_labeled_final_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_trans_public.paws_labeled_final_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_trans_public.paws_labeled_final_test.cos.npy",
+      "cos_sha256": "474fd423fdef5c70d599a0c86d847365748dbadeaca6d2302d299b469382b76d",
+      "json_sha256": "3b1ed31f654430ca8c922324d23356b7430c4e2b91b3ecd27c0dd9373f3c94a5",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-trans",
+      "saved_value": 49.35713698309363,
+      "recomputed": 49.35713698309363,
+      "diff": 0.0,
+      "saved_ci": [
+        47.760220171582986,
+        51.11432079414371
+      ]
+    },
+    {
+      "model": "diffcse_bert_trans_D03",
+      "dataset": "paws_labeled_final_test",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_D03.paws_labeled_final_test.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_D03.paws_labeled_final_test.cos.npy",
+      "cos_sha256": "e94a7dcd6fd0c76bfbaae4cf88d9d1e1e9613d0b056c9f02d16fec424113d0af",
+      "json_sha256": "150d75dc993a0be5d1d5cbdfe494aec53e9a788942aa4d323655f8ffb049b77e",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out",
+      "saved_value": 49.746195827959795,
+      "recomputed": 49.746195827959795,
+      "diff": 0.0,
+      "saved_ci": [
+        48.18883996197493,
+        51.5481302628013
+      ]
+    },
+    {
+      "model": "simcse_bert_pub",
+      "dataset": "sts12_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts12_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts12_vi.cos.npy",
+      "cos_sha256": "ff67796ad08dcf009985ab3a0c7b80aca10a4d726f86ded9c92d4628b528871c",
+      "json_sha256": "71776622a5ee52d18c91cff5ce5db8808f956d6a04b53a7a65421166881c02ca",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+      "saved_value": 55.89599905717966,
+      "recomputed": 55.89599905717966,
+      "diff": 0.0,
+      "saved_ci": [
+        53.27634786047489,
+        58.43970203695182
+      ]
+    },
+    {
+      "model": "diffcse_bert_pub",
+      "dataset": "sts12_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.sts12_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.sts12_vi.cos.npy",
+      "cos_sha256": "1026235517d4917fff70ebea858c17db38007feb9daac5ba5f06252c0551c94b",
+      "json_sha256": "8e3f5b0d90e5ab0dee1c5ebf797304f5fc8bf340bb72443aad961ce5f23850be",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+      "saved_value": 54.395448765840335,
+      "recomputed": 54.395448765840335,
+      "diff": 0.0,
+      "saved_ci": [
+        51.56516315744214,
+        56.96615098459878
+      ]
+    },
+    {
+      "model": "simcse_roberta_pub",
+      "dataset": "sts12_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.sts12_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.sts12_vi.cos.npy",
+      "cos_sha256": "150b70279414bb4359b97bbadee12154aa13004a4892e9200b7eb00d92b26b50",
+      "json_sha256": "68651b407af34fbeca8d990678add69881f4192ae426def2d1adb9c6ed19503d",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+      "saved_value": 51.066617351784025,
+      "recomputed": 51.066617351784025,
+      "diff": 0.0,
+      "saved_ci": [
+        48.14930747367793,
+        53.81995733502536
+      ]
+    },
+    {
+      "model": "diffcse_roberta_pub",
+      "dataset": "sts12_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.sts12_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.sts12_vi.cos.npy",
+      "cos_sha256": "b3411cb4e53ab26c644ce37e3262d22fd4c72b161104a721da53230e4a44fa39",
+      "json_sha256": "17aeb5775d1859afbd3c1bb6690bd7901cfafc5191894e524309a2f433bc5d84",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+      "saved_value": 54.19823816813242,
+      "recomputed": 54.19823816813242,
+      "diff": 0.0,
+      "saved_ci": [
+        51.41823408153642,
+        56.674428317436636
+      ]
+    },
+    {
+      "model": "simcse_bert_A02",
+      "dataset": "sts12_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.sts12_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.sts12_vi.cos.npy",
+      "cos_sha256": "220862b15630c300368e48f8cb2801a7726e480052d44144190fa8740e812cc4",
+      "json_sha256": "0f9bfc9381fe85a9bccf0765bd0bd7ee7e9dba1ea5c82b5fa18d27f061b0110a",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+      "saved_value": 54.05969491523034,
+      "recomputed": 54.05969491523034,
+      "diff": 0.0,
+      "saved_ci": [
+        51.20647000876864,
+        56.607487823586595
+      ]
+    },
+    {
+      "model": "diffcse_bert_A05",
+      "dataset": "sts12_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.sts12_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.sts12_vi.cos.npy",
+      "cos_sha256": "a2197e46e22546b6be9bb48c88101c84a1ff9f5dcd01788e4fdeb759e968df37",
+      "json_sha256": "649aba738f27bb82143fa781497e36017484fab5b3c63078d480ba22b6779849",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+      "saved_value": 52.98160207877351,
+      "recomputed": 52.98160207877351,
+      "diff": 0.0,
+      "saved_ci": [
+        50.07029723122357,
+        55.63478808255523
+      ]
+    },
+    {
+      "model": "simcse_roberta_D01",
+      "dataset": "sts12_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.sts12_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.sts12_vi.cos.npy",
+      "cos_sha256": "3ca46e6a556b19239145ff032b6ab9d742715409ee0b912a7fb6de0a458a487b",
+      "json_sha256": "b918c7fc950f22b6e19bdafc58f629bf5390870f55eb6e6cab2b975c4bbe30f2",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+      "saved_value": 49.10550336792215,
+      "recomputed": 49.10550336792215,
+      "diff": 0.0,
+      "saved_ci": [
+        46.16507893634888,
+        51.806115945233906
+      ]
+    },
+    {
+      "model": "diffcse_roberta_D02",
+      "dataset": "sts12_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.sts12_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.sts12_vi.cos.npy",
+      "cos_sha256": "2eb4eb47594a091e10260e4bce3774aeda77573066223d327243fd19df74fcf2",
+      "json_sha256": "fead48022fbebf3b379140e168bfd9dba9b15787061839758066818b2a79e0ce",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+      "saved_value": 50.08967114218815,
+      "recomputed": 50.08967114218815,
+      "diff": 0.0,
+      "saved_ci": [
+        47.16589848678203,
+        52.74192508738518
+      ]
+    },
+    {
+      "model": "simcse_bert_pub",
+      "dataset": "sts13_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts13_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts13_vi.cos.npy",
+      "cos_sha256": "e8e971631f04edeeb1fd2e14f7a3e4de06ab60c0a9f59e1cf1b61e51d51f59bc",
+      "json_sha256": "9b13d2ee6ae2d2123b58d6fc533a618c993e508ffd8d8ce7fc4cfe1bb68492b6",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+      "saved_value": 41.65899959368607,
+      "recomputed": 41.65899959368607,
+      "diff": 0.0,
+      "saved_ci": [
+        37.11168835593954,
+        45.721418366278925
+      ]
+    },
+    {
+      "model": "diffcse_bert_pub",
+      "dataset": "sts13_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.sts13_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.sts13_vi.cos.npy",
+      "cos_sha256": "e9c002342a35a3baabd10d3f4539684b35ca6d6cc60d77cebf799549e821145d",
+      "json_sha256": "2b5ea2cfb3edb43f9729ec8a561f78024eca166fb390182729327cb610cdefc8",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+      "saved_value": 42.743846467104746,
+      "recomputed": 42.743846467104746,
+      "diff": 0.0,
+      "saved_ci": [
+        38.175652630637295,
+        46.83833355423135
+      ]
+    },
+    {
+      "model": "simcse_roberta_pub",
+      "dataset": "sts13_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.sts13_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.sts13_vi.cos.npy",
+      "cos_sha256": "0614ba7a541af0c9e197bec3222af24666c99500017cca4a1acaaabee86446c1",
+      "json_sha256": "9c8fc2defb797b14c524f8371193e4e10808a492a36c6e4eaaed29a9906227e0",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+      "saved_value": 47.06160308567044,
+      "recomputed": 47.06160308567044,
+      "diff": 0.0,
+      "saved_ci": [
+        42.78701396953759,
+        50.97169751090703
+      ]
+    },
+    {
+      "model": "diffcse_roberta_pub",
+      "dataset": "sts13_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.sts13_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.sts13_vi.cos.npy",
+      "cos_sha256": "5b02be810d519adc756f051ef1b696ed13aba5b2c53aac1b70008060c30fe5f9",
+      "json_sha256": "a10663bbaae6f9fa0c18dff86702959a92c4c535069f939a98e4b3b1242a6b68",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+      "saved_value": 48.388096634111285,
+      "recomputed": 48.388096634111285,
+      "diff": 0.0,
+      "saved_ci": [
+        44.54429925836153,
+        52.34276552239762
+      ]
+    },
+    {
+      "model": "simcse_bert_A02",
+      "dataset": "sts13_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.sts13_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.sts13_vi.cos.npy",
+      "cos_sha256": "09889ec99bb80a65adc3a1f9c4d2ebfb3475c81116de0c207da3935fcc5a6f16",
+      "json_sha256": "aa895253cb26385cbbf0eae7425a3318fa244155c9ad893b0552dbbe19f93114",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+      "saved_value": 41.99092232718767,
+      "recomputed": 41.99092232718767,
+      "diff": 0.0,
+      "saved_ci": [
+        37.40934511169342,
+        46.101929882321414
+      ]
+    },
+    {
+      "model": "diffcse_bert_A05",
+      "dataset": "sts13_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.sts13_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.sts13_vi.cos.npy",
+      "cos_sha256": "844d41d0a8c586dc59e60a6750d12872b7aff2ffc3a072f9ccf66d8ba235c76c",
+      "json_sha256": "201298f4c652e216d566a60c1eb0e2c5396d1c9b339e8ec28944bf7675492461",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+      "saved_value": 39.194798026411014,
+      "recomputed": 39.194798026411014,
+      "diff": 0.0,
+      "saved_ci": [
+        34.58652467557136,
+        43.44599242550144
+      ]
+    },
+    {
+      "model": "simcse_roberta_D01",
+      "dataset": "sts13_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.sts13_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.sts13_vi.cos.npy",
+      "cos_sha256": "97e8025d2877b78ff2b29422439b2607e94cdad9074f64946361d65d8a97cc59",
+      "json_sha256": "daa13e9f0ef0f04bd7b539493de65b8c26fff28f7b18764b06ce6d62185fcd8d",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+      "saved_value": 45.90006571460308,
+      "recomputed": 45.90006571460308,
+      "diff": 0.0,
+      "saved_ci": [
+        41.99410149018342,
+        50.05809897559496
+      ]
+    },
+    {
+      "model": "diffcse_roberta_D02",
+      "dataset": "sts13_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.sts13_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.sts13_vi.cos.npy",
+      "cos_sha256": "15fdda97c966e6bbc40030a5ada79ff99fac67b447f43e19f42597507283c8cf",
+      "json_sha256": "7adbb81d7fef8bf2f436b99770ab5e11716b64b44768335c84ea20f97717f7c4",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+      "saved_value": 44.87164391484701,
+      "recomputed": 44.87164391484701,
+      "diff": 0.0,
+      "saved_ci": [
+        40.702113187828076,
+        48.91703387320445
+      ]
+    },
+    {
+      "model": "simcse_bert_pub",
+      "dataset": "sts14_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts14_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts14_vi.cos.npy",
+      "cos_sha256": "98d6a3ac91c2ea148fd7b223a8020ff5212a672de6e130fed9de6319301967da",
+      "json_sha256": "8a988303e82eeabaa5bca4de5db9b25d7bdd2dd14c70b74018c6fe65d3a254ec",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+      "saved_value": 44.95620468293796,
+      "recomputed": 44.95620468293796,
+      "diff": 0.0,
+      "saved_ci": [
+        42.13964675697309,
+        47.6718889240266
+      ]
+    },
+    {
+      "model": "diffcse_bert_pub",
+      "dataset": "sts14_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.sts14_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.sts14_vi.cos.npy",
+      "cos_sha256": "117068cfa92d507c3ae4892196776250d3157e82b7280edc6b685d9d779f9061",
+      "json_sha256": "0ecd666e326a9435d6317dd66250e1e3b0143bcf33b20c3fc254fb30154c849f",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+      "saved_value": 46.36769993195562,
+      "recomputed": 46.36769993195562,
+      "diff": 0.0,
+      "saved_ci": [
+        43.704556567044676,
+        49.01029023055189
+      ]
+    },
+    {
+      "model": "simcse_roberta_pub",
+      "dataset": "sts14_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.sts14_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.sts14_vi.cos.npy",
+      "cos_sha256": "b11a7e542813aebcbc1d3001dfe0d483c970674f5a454a8b66f4da363a4c7ad4",
+      "json_sha256": "3921be5ff6bfb4c698ac4f7821faa8be1e47ad48d230878c67c0fe141bdee25f",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+      "saved_value": 41.870907423558705,
+      "recomputed": 41.870907423558705,
+      "diff": 0.0,
+      "saved_ci": [
+        39.097042443953235,
+        44.59774656631777
+      ]
+    },
+    {
+      "model": "diffcse_roberta_pub",
+      "dataset": "sts14_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.sts14_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.sts14_vi.cos.npy",
+      "cos_sha256": "8e6a2eb1b8de106f6f31765d33cfe33cd56a4312cc46986711259a68e167246c",
+      "json_sha256": "7741b08161ef3ac4389470b23861eecceb205b666c863e3ef282f47a125915fc",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+      "saved_value": 45.69291117302646,
+      "recomputed": 45.69291117302646,
+      "diff": 0.0,
+      "saved_ci": [
+        42.918431820941784,
+        48.21842681414257
+      ]
+    },
+    {
+      "model": "simcse_bert_A02",
+      "dataset": "sts14_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.sts14_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.sts14_vi.cos.npy",
+      "cos_sha256": "22ca3e709671216e6ef99607a50551907013872247970d3136568ddb8823ff08",
+      "json_sha256": "522bf0417542410a4f8bbd6e340d19c810b1405cffc4c633bc6443c4bdf191fb",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+      "saved_value": 44.494086782837286,
+      "recomputed": 44.494086782837286,
+      "diff": 0.0,
+      "saved_ci": [
+        41.69046876424918,
+        47.18707884392565
+      ]
+    },
+    {
+      "model": "diffcse_bert_A05",
+      "dataset": "sts14_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.sts14_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.sts14_vi.cos.npy",
+      "cos_sha256": "3db45fdf7d35a74b65ba485eab93a5c16817653e95c97c227e5f8c000f032db4",
+      "json_sha256": "f59afb8cb633d395a3faf4fb16025aa15831f0fe40e0e3b681a8de2d661b2ebd",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+      "saved_value": 42.96983262434257,
+      "recomputed": 42.96983262434257,
+      "diff": 0.0,
+      "saved_ci": [
+        40.15913852193879,
+        45.64407683897394
+      ]
+    },
+    {
+      "model": "simcse_roberta_D01",
+      "dataset": "sts14_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.sts14_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.sts14_vi.cos.npy",
+      "cos_sha256": "474cd73f8b5a6a2e730f0f9311c846fe0f94cae80edb0d7b7cad772206104406",
+      "json_sha256": "cc4868f46e7468252bbd17ffb949c2ffb4b729f9117a73fb7c181cb73a77bbf6",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+      "saved_value": 42.90914525505059,
+      "recomputed": 42.90914525505059,
+      "diff": 0.0,
+      "saved_ci": [
+        40.16096473568651,
+        45.64085436817569
+      ]
+    },
+    {
+      "model": "diffcse_roberta_D02",
+      "dataset": "sts14_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.sts14_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.sts14_vi.cos.npy",
+      "cos_sha256": "18bff2d6ab428049149f0006ea513eebafa3f676d1a76184fb3633ba23f3b74a",
+      "json_sha256": "614dd78c5668ef15ee60a577bdcc1053d750e503ada11ae0e092f5d364c45645",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+      "saved_value": 46.626617340261156,
+      "recomputed": 46.626617340261156,
+      "diff": 0.0,
+      "saved_ci": [
+        43.95218883136309,
+        49.333330114426786
+      ]
+    },
+    {
+      "model": "simcse_bert_pub",
+      "dataset": "sts15_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts15_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts15_vi.cos.npy",
+      "cos_sha256": "9cf13c7e256128065dd42faebcfb5bc0b0d41489c41d97b8f9191a7f10b18d81",
+      "json_sha256": "1650707a1022019336b83b0ee58bc5673968ccdf0397568d4486249138800ad5",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+      "saved_value": 58.087109217534696,
+      "recomputed": 58.087109217534696,
+      "diff": 0.0,
+      "saved_ci": [
+        55.694169517097535,
+        60.350165579377766
+      ]
+    },
+    {
+      "model": "diffcse_bert_pub",
+      "dataset": "sts15_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.sts15_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.sts15_vi.cos.npy",
+      "cos_sha256": "ccd3d20edf879b5af5bd36d8e711244c8fe7f1547954cf45c61a0f8025fd4f23",
+      "json_sha256": "45ceee6121dce9f064a90833367a9bd029ed443013f79aebb5b185c0026caca0",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+      "saved_value": 59.046921332209266,
+      "recomputed": 59.046921332209266,
+      "diff": 0.0,
+      "saved_ci": [
+        56.66812026212344,
+        61.50678930488115
+      ]
+    },
+    {
+      "model": "simcse_roberta_pub",
+      "dataset": "sts15_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.sts15_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.sts15_vi.cos.npy",
+      "cos_sha256": "37159dfc69fa45fb08511cde8c146ea989e0c4b4455ddd2931c0314d8ce8dd1f",
+      "json_sha256": "0d48b6114f66c1f562624fec4ce7082b2a85345f40af5ae82ac10dfffa3d3f4f",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+      "saved_value": 50.94365731093545,
+      "recomputed": 50.94365731093545,
+      "diff": 0.0,
+      "saved_ci": [
+        48.05590511097037,
+        53.695826964338025
+      ]
+    },
+    {
+      "model": "diffcse_roberta_pub",
+      "dataset": "sts15_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.sts15_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.sts15_vi.cos.npy",
+      "cos_sha256": "47944fe32b51d8df7b08eb02495613e2b25e46a8b7acf22acabce94bd06dcac4",
+      "json_sha256": "8a9a2bf6246e49a55118a96bbe24660013f5599ed9789c105f3d7fa6a89e4138",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+      "saved_value": 50.57022230331955,
+      "recomputed": 50.57022230331955,
+      "diff": 0.0,
+      "saved_ci": [
+        47.71382450625694,
+        53.361621627553625
+      ]
+    },
+    {
+      "model": "simcse_bert_A02",
+      "dataset": "sts15_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.sts15_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.sts15_vi.cos.npy",
+      "cos_sha256": "a774cd75c4d45be687e923efca2f7252f638d08f9eca45c0843d5d291ce7635c",
+      "json_sha256": "104864abe7a05480b335dc4ce2cbb6671267853de87e4c42d7b45166308fa5e5",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+      "saved_value": 58.730251942252366,
+      "recomputed": 58.730251942252366,
+      "diff": 0.0,
+      "saved_ci": [
+        56.261037707698556,
+        61.15058181451668
+      ]
+    },
+    {
+      "model": "diffcse_bert_A05",
+      "dataset": "sts15_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.sts15_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.sts15_vi.cos.npy",
+      "cos_sha256": "cff0f93625e42f77fcce67cfa557753ae485dde9684c861aae5482e602d4ddd4",
+      "json_sha256": "7eed1b07756b5386db1de180698d7699254d0c2d10d27520a0df02424f832296",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+      "saved_value": 56.54828350304,
+      "recomputed": 56.54828350304,
+      "diff": 0.0,
+      "saved_ci": [
+        54.09951052453665,
+        59.13221459470233
+      ]
+    },
+    {
+      "model": "simcse_roberta_D01",
+      "dataset": "sts15_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.sts15_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.sts15_vi.cos.npy",
+      "cos_sha256": "4a384dae8fcdc17a5f6e314dc455f04f74c1fff80e58799273b57f398dc51e2a",
+      "json_sha256": "1b41525a463fe152b33a6d5a58fc69e7fb6b81afb9b2beb4f233ce7feffe3420",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+      "saved_value": 50.39086791550324,
+      "recomputed": 50.39086791550324,
+      "diff": 0.0,
+      "saved_ci": [
+        47.56639846726695,
+        53.2318175206502
+      ]
+    },
+    {
+      "model": "diffcse_roberta_D02",
+      "dataset": "sts15_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.sts15_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.sts15_vi.cos.npy",
+      "cos_sha256": "6253c40be1298ee92bf8ccff2f9b298732c65f05732eb947311d069bb4562240",
+      "json_sha256": "34c59de5be2fbcf25f9d752a0ba6aa9bda6f2c9c3d0f8cc373c289c883d2da2f",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+      "saved_value": 51.911020516468774,
+      "recomputed": 51.911020516468774,
+      "diff": 0.0,
+      "saved_ci": [
+        49.022373323515616,
+        54.61434988624639
+      ]
+    },
+    {
+      "model": "simcse_bert_pub",
+      "dataset": "sts16_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts16_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts16_vi.cos.npy",
+      "cos_sha256": "56fb1e096c9152383b66ab0c364d509a4c68985ac86f264fd1b3a9ace42d2600",
+      "json_sha256": "60323de405d500cd28f8616a9af3dba99f40af38565de6283c25b764162b494b",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+      "saved_value": 57.14478414164073,
+      "recomputed": 57.14478414164073,
+      "diff": 0.0,
+      "saved_ci": [
+        52.891808368771095,
+        61.20209566918771
+      ]
+    },
+    {
+      "model": "diffcse_bert_pub",
+      "dataset": "sts16_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.sts16_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.sts16_vi.cos.npy",
+      "cos_sha256": "29c87876f06eed8007ffdb7bc6d1e5d09fe4e9cce011bd8a6e0bf589be4c2871",
+      "json_sha256": "188300385ea833fe6242129a93bfc4232e9cb54b57d9cfe76e5a42c8068a0bb4",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+      "saved_value": 57.397594293458376,
+      "recomputed": 57.397594293458376,
+      "diff": 0.0,
+      "saved_ci": [
+        53.32993364206814,
+        61.48196713781616
+      ]
+    },
+    {
+      "model": "simcse_roberta_pub",
+      "dataset": "sts16_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.sts16_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.sts16_vi.cos.npy",
+      "cos_sha256": "f2070363ebf126ef12b2842f80119a9f0f9081efec243c3964dcd7a0513e8aa2",
+      "json_sha256": "e5157f52b1206ab63d567cd38edb9fe4c5922b36b73cbdbd0146780060134ebb",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+      "saved_value": 55.188387790302706,
+      "recomputed": 55.188387790302706,
+      "diff": 0.0,
+      "saved_ci": [
+        50.89677042413272,
+        59.2211045533563
+      ]
+    },
+    {
+      "model": "diffcse_roberta_pub",
+      "dataset": "sts16_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.sts16_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.sts16_vi.cos.npy",
+      "cos_sha256": "9594c6592bd1c5281298c19958039d7e5babcc2325c8e274b0457d4db3533abf",
+      "json_sha256": "e3e0a53213d8e2d4c42fe38a6c3060fc2edc2cfead766acb873f8e770367d9b9",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+      "saved_value": 56.64313356792656,
+      "recomputed": 56.64313356792656,
+      "diff": 0.0,
+      "saved_ci": [
+        52.37549512123506,
+        60.78938458847638
+      ]
+    },
+    {
+      "model": "simcse_bert_A02",
+      "dataset": "sts16_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.sts16_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.sts16_vi.cos.npy",
+      "cos_sha256": "11a20f75c3ac01d359003c8f28cfa792982a1947fc26e9b894f0c90b7951fbb0",
+      "json_sha256": "41ce44c2707d32fd4fcf9c2972c7d7982ae8c841b0d1a1e2f4db0acdb0560f25",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+      "saved_value": 57.025479726213256,
+      "recomputed": 57.025479726213256,
+      "diff": 0.0,
+      "saved_ci": [
+        52.82983421089571,
+        61.054014925369216
+      ]
+    },
+    {
+      "model": "diffcse_bert_A05",
+      "dataset": "sts16_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.sts16_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.sts16_vi.cos.npy",
+      "cos_sha256": "b5fae35dd25a59209b77ea77e57ff57cee5d85509ccb8eb138a2cd03d0bc8d2c",
+      "json_sha256": "549fbaaa09f62ffb2523044bf9bf68f2504abd8816ff22e4bbc6d0102dd37d18",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+      "saved_value": 55.88521418318864,
+      "recomputed": 55.88521418318864,
+      "diff": 0.0,
+      "saved_ci": [
+        51.572007126959484,
+        60.00927839111815
+      ]
+    },
+    {
+      "model": "simcse_roberta_D01",
+      "dataset": "sts16_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.sts16_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.sts16_vi.cos.npy",
+      "cos_sha256": "e06fff40908c9877a76c72f8a1d2bb9c27e6dd8da8b8ee76903d90317971f92e",
+      "json_sha256": "a694bb4f0b602adeb11f4c7c6e144a3b296e0ca8e334685103f757e8730fb593",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+      "saved_value": 55.12986992860854,
+      "recomputed": 55.12986992860854,
+      "diff": 0.0,
+      "saved_ci": [
+        50.916699216845025,
+        59.274788637344834
+      ]
+    },
+    {
+      "model": "diffcse_roberta_D02",
+      "dataset": "sts16_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.sts16_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.sts16_vi.cos.npy",
+      "cos_sha256": "c29614c0b3e7f92cc238a6cc0f58a063115e9ab5686ba784ccae2cab6637bac1",
+      "json_sha256": "e0e618265e37c0016049b1f28c8ee76f9ffa0d031ef4798c400f3b8d9f411320",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+      "saved_value": 55.76672189645756,
+      "recomputed": 55.76672189645756,
+      "diff": 0.0,
+      "saved_ci": [
+        51.519702294497854,
+        59.88402382324526
+      ]
+    },
+    {
+      "model": "simcse_bert_pub",
+      "dataset": "stsb_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.stsb_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.stsb_vi.cos.npy",
+      "cos_sha256": "1413f45976a2573139936447fe55ba8ec49dca35622dd8dade551a2cd7685b6b",
+      "json_sha256": "46ff2673b79000eb58661aeacb0513215611b332971521ac9df2ff6e6375ebc8",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+      "saved_value": 55.02581519327933,
+      "recomputed": 55.02581519327933,
+      "diff": 0.0,
+      "saved_ci": [
+        51.06888843542482,
+        59.12001630430357
+      ]
+    },
+    {
+      "model": "diffcse_bert_pub",
+      "dataset": "stsb_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.stsb_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.stsb_vi.cos.npy",
+      "cos_sha256": "2027f6560dcc92cbc4c59de399c96bbf5d8479588440e9e451794856ba6e6f22",
+      "json_sha256": "ac884acad8820f366dfbda9a7be8d4fa62b6be960266354c93b420d140672cdb",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+      "saved_value": 55.679095486716726,
+      "recomputed": 55.679095486716726,
+      "diff": 0.0,
+      "saved_ci": [
+        51.4507213567717,
+        59.708625307014756
+      ]
+    },
+    {
+      "model": "simcse_roberta_pub",
+      "dataset": "stsb_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.stsb_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.stsb_vi.cos.npy",
+      "cos_sha256": "3cf3054da8fec0776870083cfba461f4034837f268bef84e584ba369bdb5e1e4",
+      "json_sha256": "93df58e754b644f9e9b3ebf533bf62d41ceb9b43d84f525023d2b42045cec76a",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+      "saved_value": 48.3345698514393,
+      "recomputed": 48.3345698514393,
+      "diff": 0.0,
+      "saved_ci": [
+        44.03747399274168,
+        52.33571344415849
+      ]
+    },
+    {
+      "model": "diffcse_roberta_pub",
+      "dataset": "stsb_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.stsb_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.stsb_vi.cos.npy",
+      "cos_sha256": "9a01550b5a93786501ea03e2215654ea1a78ebe8a82cff79bf881a567d511be1",
+      "json_sha256": "6a8af3bb5e844bfb3259558d3aca953384b5a3a0782f14fdc4a06e5ae1f8ad3b",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+      "saved_value": 51.30288392677686,
+      "recomputed": 51.30288392677686,
+      "diff": 0.0,
+      "saved_ci": [
+        47.061012256001185,
+        55.31605036693411
+      ]
+    },
+    {
+      "model": "simcse_bert_A02",
+      "dataset": "stsb_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.stsb_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.stsb_vi.cos.npy",
+      "cos_sha256": "5c2c443edafe8226836359ca89d6e8bbef4cff1ddaf20160e16150c8763fbb49",
+      "json_sha256": "4dcf5f3fc53977ac9c63d6cc8482da2ecfb4b9bfbf0579aa597e8647a047533f",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+      "saved_value": 55.54494462824091,
+      "recomputed": 55.54494462824091,
+      "diff": 0.0,
+      "saved_ci": [
+        51.293439420528834,
+        59.4794185239055
+      ]
+    },
+    {
+      "model": "diffcse_bert_A05",
+      "dataset": "stsb_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.stsb_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.stsb_vi.cos.npy",
+      "cos_sha256": "b9d1fbfa9de31329f951b28bbd674cceefd9adcab5d654973c763618a234dafb",
+      "json_sha256": "d6a6f395bef9f953c6a89cf96706d23797c991a4213267b9c2329c733d8eb8e2",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+      "saved_value": 53.732266007143195,
+      "recomputed": 53.732266007143195,
+      "diff": 0.0,
+      "saved_ci": [
+        49.48131622447231,
+        57.95303726469046
+      ]
+    },
+    {
+      "model": "simcse_roberta_D01",
+      "dataset": "stsb_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.stsb_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.stsb_vi.cos.npy",
+      "cos_sha256": "a4e24d4e92bcae2a50bbcfdc0eb1885e8ca4b43a48cc79bd0dfb240ba710586b",
+      "json_sha256": "7ba1be1e96da565314b33353b8be07300e327529b5f3b91b96a6169a5a2ec8b8",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+      "saved_value": 47.36416619959717,
+      "recomputed": 47.36416619959717,
+      "diff": 0.0,
+      "saved_ci": [
+        43.01027440360778,
+        51.7427091483995
+      ]
+    },
+    {
+      "model": "diffcse_roberta_D02",
+      "dataset": "stsb_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.stsb_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.stsb_vi.cos.npy",
+      "cos_sha256": "6ad94393f46ec364acd0aac28df258ace540e4a09ce2bd1e22a3ec3d22d9ca69",
+      "json_sha256": "8203de5596275393934c47fbcfa6cf0833acc861e6779edda2b283f8e6fabde9",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+      "saved_value": 50.267977762105396,
+      "recomputed": 50.267977762105396,
+      "diff": 0.0,
+      "saved_ci": [
+        45.97931524809771,
+        54.55877083240227
+      ]
+    },
+    {
+      "model": "simcse_bert_pub",
+      "dataset": "sickr_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sickr_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sickr_vi.cos.npy",
+      "cos_sha256": "6e1906f0a911649819da0d06c33684d5cb3b6f233a055bf9b3d272ff3d555979",
+      "json_sha256": "0a0046533517268db5ec6d0a7994906be7e357c0bd5cb6c8dd6d008af432b9e9",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+      "saved_value": 57.397677804713545,
+      "recomputed": 57.397677804713545,
+      "diff": 0.0,
+      "saved_ci": [
+        55.96958277120387,
+        58.66647553595797
+      ]
+    },
+    {
+      "model": "diffcse_bert_pub",
+      "dataset": "sickr_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.sickr_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert.sickr_vi.cos.npy",
+      "cos_sha256": "44a1925df4744f76cc32d35fc2b423ad186c0bed98c3dd7f9588376d8e15893a",
+      "json_sha256": "7b8269eef925f7ccd5feb74e2636921d1e9a26fc43d1ac39091c3d387cbd3953",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+      "saved_value": 59.293085022340364,
+      "recomputed": 59.293085022340364,
+      "diff": 0.0,
+      "saved_ci": [
+        57.94978008449922,
+        60.50796192878278
+      ]
+    },
+    {
+      "model": "simcse_roberta_pub",
+      "dataset": "sickr_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.sickr_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta.sickr_vi.cos.npy",
+      "cos_sha256": "4b94579ff55156a5ef5a1b3e7338d3827ff2034fff168240004341767e22c205",
+      "json_sha256": "4501a64692e887b7a752aed29e89c5f4838ba5253336b1bb5749b31bb8778399",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+      "saved_value": 50.018843074835594,
+      "recomputed": 50.018843074835594,
+      "diff": 0.0,
+      "saved_ci": [
+        48.511007659140674,
+        51.42810447239454
+      ]
+    },
+    {
+      "model": "diffcse_roberta_pub",
+      "dataset": "sickr_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.sickr_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta.sickr_vi.cos.npy",
+      "cos_sha256": "644c3370fe7e7e38464c4bd0fcca21d979f9fd81eb673503e89bea0a4f8652a8",
+      "json_sha256": "ee45915cf2f236f83b1a71f10286cc194751676ab9a7219dba5754b7098d8d68",
+      "model_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+      "saved_value": 50.39735092789602,
+      "recomputed": 50.39735092789602,
+      "diff": 0.0,
+      "saved_ci": [
+        48.950124846194974,
+        51.83375853574283
+      ]
+    },
+    {
+      "model": "simcse_bert_A02",
+      "dataset": "sickr_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.sickr_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert_A02.sickr_vi.cos.npy",
+      "cos_sha256": "e06cdd60c6cc386f6999606870a8b0bc51a99d6f9481483f27b0eaa04ad855e8",
+      "json_sha256": "e88282f85041133df0d7ccd3f0d4cd18d74d5df83c2ce19ddbb4b68b05cd1318",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+      "saved_value": 58.82694192240754,
+      "recomputed": 58.82694192240754,
+      "diff": 0.0,
+      "saved_ci": [
+        57.45389403870485,
+        60.04825927519585
+      ]
+    },
+    {
+      "model": "diffcse_bert_A05",
+      "dataset": "sickr_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.sickr_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_bert_A05.sickr_vi.cos.npy",
+      "cos_sha256": "3461ac7880a73a5d27029682c808bfc092a15de068013abd6c737aa098a93817",
+      "json_sha256": "a51ea66a6d22c072d7681595bf34c5b4ea3dce62d2d2b7a7eb013285fac0607c",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+      "saved_value": 58.2716355296165,
+      "recomputed": 58.2716355296165,
+      "diff": 0.0,
+      "saved_ci": [
+        56.89089462088698,
+        59.47711283457072
+      ]
+    },
+    {
+      "model": "simcse_roberta_D01",
+      "dataset": "sickr_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.sickr_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_roberta_D01.sickr_vi.cos.npy",
+      "cos_sha256": "692a226eb53e50509658033b9903a0eaadc398d5859e506f96cc73e2d1c58fd8",
+      "json_sha256": "362303a5497c6d2c1b83ab9d670fcfa322b3fde19935ad7e0e9f49626d31de70",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+      "saved_value": 47.89874505182537,
+      "recomputed": 47.89874505182537,
+      "diff": 0.0,
+      "saved_ci": [
+        46.40519857845012,
+        49.333754962840935
+      ]
+    },
+    {
+      "model": "diffcse_roberta_D02",
+      "dataset": "sickr_vi",
+      "json": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.sickr_vi.json",
+      "cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/diffcse_roberta_D02.sickr_vi.cos.npy",
+      "cos_sha256": "c1382e4af0f4cfc95a1397330f5417ec1b95111dc37d73fcc85792bcf6747d3e",
+      "json_sha256": "ae6dbd5fdd2ffb957ce15548638131cfb8eb05da6f7250695bb4628ebb9c6e72",
+      "model_path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+      "saved_value": 49.64050794593734,
+      "recomputed": 49.64050794593734,
+      "diff": 0.0,
+      "saved_ci": [
+        48.204633333874575,
+        51.109648556028404
+      ]
+    }
+  ],
+  "missing": [],
+  "utc_time": "2026-12-03T11:49:15+00:00"
+}

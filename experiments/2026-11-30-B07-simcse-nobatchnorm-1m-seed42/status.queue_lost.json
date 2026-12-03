@@ -1,0 +1,7 @@
+{
+ "run_id": "B07",
+ "state": "lost",
+ "note": "lost: no status.json, screen alive=False, last log write 3 min ago, 2 misses in a row",
+ "slot": "rtx5",
+ "time_utc": "2026-12-01T01:37:03+00:00"
+}

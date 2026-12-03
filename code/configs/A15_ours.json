@@ -1,0 +1,107 @@
+{
+ "_doc": "A15 on our 1M seed-42 checkpoints (A02 SimCSE w/ BN, A05 DiffCSE); same definitions as A15_public.json. A15 (paper Tables 9, 10, 11 and Figure 2) on public checkpoints, eval only. Read by scripts/run_analysis.py, analysis_retrieval.py, analysis_align_uniform.py, plot_cosine_dist.py. Definitions: see the docstrings of those scripts.",
+ "run_id": "A15-ours",
+ "sts_test": "/AIClub_NAS/core_baotg/khang/CS221/data/senteval/STS/STSBenchmark/sts-test.csv",
+ "plot_python": "/workingspace_aiclub/WorkingSpace/Personal/core_baotg/khang/envs/paperkit-env/bin/python",
+ "table9_queries": [
+  "you can do it, too.",
+  "this is not a problem.",
+  "i think that is not a bad idea."
+ ],
+ "retrieval": {
+  "positive_score": 5.0,
+  "ks": [
+   1,
+   5,
+   10
+  ]
+ },
+ "align_uniform": {
+  "align_min_score_exclusive": 4.0,
+  "align_alt_score": 5.0,
+  "uniformity_t": 2.0
+ },
+ "figure2_rows": [
+  "SimCSE",
+  "DiffCSE"
+ ],
+ "models": [
+  {
+   "name": "simcse_bert_A02",
+   "paper_row": "SimCSE",
+   "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+   "pooler": "cls_before_pooler"
+  },
+  {
+   "name": "diffcse_bert_A05",
+   "paper_row": "DiffCSE",
+   "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+   "pooler": "cls_before_pooler"
+  }
+ ],
+ "paper": {
+  "_source": "diffCSE.pdf (NAACL 2022) Tables 9, 10, 11; checked against the paper text. Table 9 uses the STS-B tokenisation (\"don 't\").",
+  "table9": {
+   "SimCSE": [
+    [
+     "you can use it, too.",
+     "can you do it?",
+     "yes, you can do it."
+    ],
+    [
+     "this is a big problem.",
+     "you have a problem.",
+     "i don 't see why that should be a problem."
+    ],
+    [
+     "i do not think it's a good idea.",
+     "it's not a good idea .",
+     "it is not a good idea ."
+    ]
+   ],
+   "DiffCSE": [
+    [
+     "yes, you can do it.",
+     "you can use it, too.",
+     "can you do it?"
+    ],
+    [
+     "i don 't see why this could be a problem.",
+     "i don 't see why that should be a problem.",
+     "this is a big problem."
+    ],
+    [
+     "i do not think it's a good idea .",
+     "it is not a good idea.",
+     "but it is not a good idea."
+    ]
+   ]
+  },
+  "table10": {
+   "SimCSE": [
+    77.84,
+    92.78,
+    95.88
+   ],
+   "DiffCSE": [
+    78.87,
+    95.36,
+    97.42
+   ]
+  },
+  "table11": {
+   "Avg. BERT": {
+    "alignment": 0.172,
+    "uniformity": -1.468
+   },
+   "SimCSE": {
+    "alignment": 0.177,
+    "uniformity": -2.313
+   },
+   "DiffCSE": {
+    "alignment": 0.097,
+    "uniformity": -1.438
+   }
+  }
+ }
+}

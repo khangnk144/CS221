@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/scripts/eval_new_datasets.py", line 276, in <module>
+    main()
+  File "/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/scripts/eval_new_datasets.py", line 262, in main
+    if not check_validation(config, data_config, out_dir):
+  File "/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/scripts/eval_new_datasets.py", line 198, in check_validation
+    evaluate_model(check["model"], [check["dataset"]], config, data_config, out_dir)
+  File "/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/scripts/eval_new_datasets.py", line 150, in evaluate_model
+    model_cfg = config["models"][model_name]
+KeyError: 'diffcse_bert'
+EXIT 1

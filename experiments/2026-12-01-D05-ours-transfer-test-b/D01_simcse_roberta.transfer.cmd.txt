@@ -1,0 +1,1 @@
+/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python evaluation.py --model_name_or_path /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out --pooler cls_before_pooler --task_set transfer --mode test

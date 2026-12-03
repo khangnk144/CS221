@@ -1,0 +1,69 @@
+{
+  "alignment": 0.17155188071256816,
+  "alignment_score5": 0.16089579253830208,
+  "uniformity": -1.4680556305952772,
+  "positive_pairs": 231,
+  "positive_pairs_score5": 97,
+  "uniformity_sentences": 2758,
+  "other_definitions": {
+    "alignment, cặp điểm > 4, không bình phương": 0.39867213939044166,
+    "alignment, cặp điểm 5, không bình phương": 0.38490346768143147,
+    "alignment, cặp điểm >= 4, bình phương": 0.1861819117057006,
+    "uniformity, gồm cả cặp (x, x)": -1.4668450558638708,
+    "uniformity, kho bỏ câu lặp": -1.4740770073053886,
+    "uniformity, chỉ câu đầu": -1.4726884389454922,
+    "uniformity, chỉ câu sau": -1.4644454286806583,
+    "uniformity, trung bình của câu đầu và câu sau": -1.4685669338130753
+  },
+  "provenance": {
+    "script": "/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/scripts/analysis_align_uniform.py",
+    "utc_time": "2026-11-30T19:12:45+00:00",
+    "code": {
+      "commit": "2a58525af53394598cb96b5ec577fa0644a5eaf9",
+      "dirty": false
+    },
+    "definition": {
+      "alignment": "mean over STS-B test pairs with gold score > align_min_score_exclusive (4) of ||f(x)-f(x+)||^2, f L2-normalised (Gao et al. 2021 footnote 3, followed by DiffCSE Sec. 6.3)",
+      "alignment_score5": "disclosed alternative: same, on pairs with gold score == align_alt_score (5) (alternative definition)",
+      "uniformity": "log mean exp(-t ||f(x)-f(y)||^2), t = uniformity_t (2), over all pairs of distinct rows of the 2758 STS-B test sentences (self-pairs excluded), f L2-normalised",
+      "other_definitions": "explored after the public-checkpoint numbers were seen; reference only, not used for pass"
+    },
+    "vectors": {
+      "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/bert_first_last_avg_first_last_149ac5e362b5.npy",
+      "sha256": "690533f0bd52b32ac36b41e891ec7a6fba5eb5d1e1883a525a43f6f865e21fd3"
+    },
+    "vectors_meta": {
+      "key": {
+        "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased",
+        "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+        "pooler": "avg_first_last",
+        "input": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/sentences.txt",
+        "input_sha256": "7e705a1b243ddb645f882fdf811ba58084328dc03db54f74a71203b7385ce333"
+      },
+      "shape": [
+        2761,
+        768
+      ],
+      "dtype": "float32",
+      "utc_time": "2026-11-30T19:12:39+00:00",
+      "code": {
+        "commit": "2a58525af53394598cb96b5ec577fa0644a5eaf9",
+        "dirty": false
+      },
+      "torch": "1.7.1+cu110",
+      "transformers": "4.2.1",
+      "device": "Tesla P40",
+      "cuda_visible_devices": "4"
+    },
+    "inputs": {
+      "sts_test": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/data/senteval/STS/STSBenchmark/sts-test.csv",
+        "sha256": "22ef3e10603b6655d7c7978c8eee26e7d5291dd5a71c5531b934fb025c108cbf"
+      },
+      "config": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/config_A15_public.json",
+        "sha256": "19044529096b7c187de8db8b3574c70139d6cbf134a335d583ce1727224a00b4"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+[eval] diffcse_bert_trans (/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-trans, cls_before_pooler) start 2026-11-30T13:26:29+00:00
+[eval] diffcse_bert_trans done; table:
++-------+-------+-------+-------+-------+-------+-------+-------+
+|   MR  |   CR  |  SUBJ |  MPQA |  SST2 |  TREC |  MRPC |  Avg. |
++-------+-------+-------+-------+-------+-------+-------+-------+
+| 82.69 | 87.23 | 95.23 | 89.28 | 86.60 | 90.40 | 76.58 | 86.86 |
++-------+-------+-------+-------+-------+-------+-------+-------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-trans {"MR": "82.69", "CR": "87.23", "SUBJ": "95.23", "MPQA": "89.28", "SST2": "86.60", "TREC": "90.40", "MRPC": "76.58", "Avg.": "86.86"}
+[eval] diffcse_roberta_trans (/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-trans, cls_before_pooler) start 2026-11-30T16:21:07+00:00
+[eval] diffcse_roberta_trans done; table:
++-------+-------+-------+-------+-------+-------+-------+-------+
+|   MR  |   CR  |  SUBJ |  MPQA |  SST2 |  TREC |  MRPC |  Avg. |
++-------+-------+-------+-------+-------+-------+-------+-------+
+| 82.82 | 88.61 | 94.32 | 87.71 | 88.63 | 90.40 | 76.81 | 87.04 |
++-------+-------+-------+-------+-------+-------+-------+-------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-trans {"MR": "82.82", "CR": "88.61", "SUBJ": "94.32", "MPQA": "87.71", "SST2": "88.63", "TREC": "90.40", "MRPC": "76.81", "Avg.": "87.04"}
+[eval] finished 2026-11-30T19:04:47+00:00

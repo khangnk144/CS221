@@ -1,0 +1,5 @@
+2026-12-03 10:35:00,056 INFO make_vi_senteval: download https://huggingface.co/datasets/doanhieung/stsbenchmark-sts-vi/resolve/ee617880bd2dcf4fcea27f7161a9580449f8bf05/stsbenchmark-sts-vi.tsv -> /AIClub_NAS/core_baotg/khang/CS221/data/vi/vi-stsbenchmark/ee617880bd2dcf4fcea27f7161a9580449f8bf05/stsbenchmark-sts-vi.tsv
+2026-12-03 10:35:07,658 INFO make_vi_senteval: train: 5749 rows -> sts-train.csv (NFC changed 0 sentences)
+2026-12-03 10:35:07,741 INFO make_vi_senteval: dev: 1500 rows -> sts-dev.csv (NFC changed 0 sentences)
+2026-12-03 10:35:07,810 INFO make_vi_senteval: test: 1379 rows -> sts-test.csv (NFC changed 0 sentences)
+2026-12-03 10:35:07,984 INFO make_vi_senteval: done: /AIClub_NAS/core_baotg/khang/CS221/data/vi/senteval_vi/v1/downstream (train.py --senteval_data_dir /AIClub_NAS/core_baotg/khang/CS221/data/vi/senteval_vi/v1)

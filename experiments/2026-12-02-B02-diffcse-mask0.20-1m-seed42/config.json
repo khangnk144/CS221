@@ -1,0 +1,48 @@
+{
+ "run_id": "B02",
+ "spec": {
+  "method": "DiffCSE",
+  "tables": "7",
+  "changes": {
+   "masking_ratio": "0.20"
+  }
+ },
+ "args": {
+  "model_name_or_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased",
+  "generator_name": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/distilbert-base-uncased",
+  "train_file": "/AIClub_NAS/core_baotg/khang/CS221/data/download/wiki1m_for_simcse.txt",
+  "num_train_epochs": "2",
+  "per_device_train_batch_size": "64",
+  "learning_rate": "7e-6",
+  "max_seq_length": "32",
+  "evaluation_strategy": "steps",
+  "eval_steps": "125",
+  "metric_for_best_model": "stsb_spearman",
+  "load_best_model_at_end": null,
+  "pooler_type": "cls",
+  "mlp_only_train": null,
+  "temp": "0.05",
+  "batchnorm": null,
+  "lambda_weight": "0.005",
+  "masking_ratio": "0.20",
+  "fp16": null,
+  "seed": "42",
+  "do_train": null,
+  "do_eval": null,
+  "overwrite_output_dir": null,
+  "logging_first_step": null
+ },
+ "commit": "b4ba202fd4090d2d8bce1e566fd63c55e5e03d92",
+ "slot": "rtx2",
+ "train_file_provenance": {
+  "path": "/AIClub_NAS/core_baotg/khang/CS221/data/download/wiki1m_for_simcse.txt",
+  "sha256": "7b1825863a99aa76479b0456f7c210539dfaeeb69598b41fb4de4f524dd5a706",
+  "rows_splitlines": 1000001,
+  "bytes": 120038621,
+  "measured_utc": "2026-11-30T15:04:54+00:00"
+ },
+ "env": "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse",
+ "env_freeze": "/AIClub_NAS/core_baotg/khang/CS221/setup/requirements-cs221-diffcse.freeze.txt",
+ "driver": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-02-B02-diffcse-mask0.20-1m-seed42/run_one.sh",
+ "prepared_utc": "2026-12-02T02:20:10+00:00"
+}

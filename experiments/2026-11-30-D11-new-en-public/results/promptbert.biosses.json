@@ -1,0 +1,51 @@
+{
+  "key": {
+    "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/royokong/unsup-PromptBERT",
+    "revision": "28293905ecad4140f96be6495c1415ab8fffe907",
+    "encoder": {
+      "encoder": "prompt",
+      "template": "*cls*_This_sentence_of_\"*sent_0*\"_means*mask*.*sep+*",
+      "prompt_config": "/AIClub_NAS/core_baotg/khang/CS221/code/configs/D06.json"
+    },
+    "data": {
+      "path": "/AIClub_NAS/core_baotg/khang/CS221/data/new_en/biosses/f4f1265a7a4b0c99e6da09859b887bdb1f36d8ed/test.jsonl.gz",
+      "sha256": "9d79adb7aa22373883c057ed84e22d787399acfe05f5c8ea63494830002f956a",
+      "rows": 100
+    },
+    "kind": "sts",
+    "bootstrap": {
+      "resamples": 1000,
+      "seed": 42,
+      "ci": 0.95
+    },
+    "max_length": 512,
+    "code_sha256": {
+      "eval_new_datasets.py": "fbea9ae46ed2e3815945bc8d4f5c1b8bdeb99db27ca4ed31f9e255456dead849",
+      "encode.py": "dfb63f86b503208ed8b6d9b6e262ed4873b2b1587427d4c96a0735bdec7b7a55",
+      "prompt_encoder.py": "ebe0929217162efe8f5bd8723a99ee057b2b9c5f5a8782425fb4660b02feca71"
+    }
+  },
+  "model_name": "promptbert",
+  "dataset": "biosses",
+  "kind": "sts",
+  "metric": "spearman_x100",
+  "n_pairs": 100,
+  "n_unique_sentences": 182,
+  "n_sentences_over_max_length": 0,
+  "n_truncated_by_prompt_encoder": 0,
+  "value": 78.9355335394388,
+  "ci_low": 69.63655017840733,
+  "ci_high": 85.5018793194204,
+  "bootstrap_std": 4.165755986949593,
+  "utc_time": "2026-11-30T19:36:07+00:00",
+  "code": {
+    "commit": "3d0d2853902c2b9da71cec917b85a7c74c58ee2f",
+    "dirty": false
+  },
+  "host": "<host>",
+  "device": "Tesla P40",
+  "cuda_visible_devices": "4",
+  "torch": "1.7.1+cu110",
+  "transformers": "4.2.1",
+  "python": "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python"
+}

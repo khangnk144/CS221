@@ -1,0 +1,17 @@
+[eval] simcse_bert (/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased, cls_before_pooler) start 2026-11-30T13:26:29+00:00
+[eval] simcse_bert done; table:
++-------+-------+-------+-------+-------+-------+-------+-------+
+|   MR  |   CR  |  SUBJ |  MPQA |  SST2 |  TREC |  MRPC |  Avg. |
++-------+-------+-------+-------+-------+-------+-------+-------+
+| 81.18 | 86.46 | 94.43 | 88.87 | 85.50 | 89.80 | 74.49 | 85.82 |
++-------+-------+-------+-------+-------+-------+-------+-------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased {"MR": "81.18", "CR": "86.46", "SUBJ": "94.43", "MPQA": "88.87", "SST2": "85.50", "TREC": "89.80", "MRPC": "74.49", "Avg.": "85.82"}
+[eval] simcse_roberta (/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base, cls_before_pooler) start 2026-11-30T16:05:32+00:00
+[eval] simcse_roberta done; table:
++-------+-------+-------+-------+-------+-------+-------+-------+
+|   MR  |   CR  |  SUBJ |  MPQA |  SST2 |  TREC |  MRPC |  Avg. |
++-------+-------+-------+-------+-------+-------+-------+-------+
+| 81.04 | 87.74 | 93.28 | 86.94 | 86.60 | 84.60 | 73.68 | 84.84 |
++-------+-------+-------+-------+-------+-------+-------+-------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base {"MR": "81.04", "CR": "87.74", "SUBJ": "93.28", "MPQA": "86.94", "SST2": "86.60", "TREC": "84.60", "MRPC": "73.68", "Avg.": "84.84"}
+[eval] finished 2026-11-30T18:41:49+00:00

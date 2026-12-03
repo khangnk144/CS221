@@ -1,0 +1,81 @@
+[build] python 3.9.25 -> /AIClub_NAS/core_baotg/khang/envs/uv-python
+Downloading cpython-3.9.25-linux-x86_64-gnu (download) (27.0MiB)
+ Downloaded cpython-3.9.25-linux-x86_64-gnu (download)
+Installed Python 3.9.25 in 30.42s
+ + cpython-3.9.25-linux-x86_64-gnu
+warning: Failed to install executable for cpython-3.9.25-linux-x86_64-gnu
+  Caused by: Executable already exists at `/root/.local/bin/python3.9` but is not managed by uv; use `--force` to replace it
+Using CPython 3.9.25
+Creating virtual environment with seed packages at: /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse
+ + packaging==26.3
+ + pip==26.0.1
+ + setuptools==82.0.1
+ + wheel==0.48.0
+Activate with: source /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/activate
+[build] locked requirements (no deps resolution, exactly the lock)
+Using Python 3.9.25 environment at: /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse
+Resolved 32 packages in 1.45s
+Downloading pandas (8.9MiB)
+Downloading tokenizers (2.8MiB)
+Downloading scipy (24.6MiB)
+Downloading numpy (14.2MiB)
+Downloading pyarrow (19.8MiB)
+Downloading torch (1.1GiB)
+ Downloaded tokenizers
+ Downloaded numpy
+Downloading scikit-learn (22.7MiB)
+ Downloaded pyarrow
+ Downloaded pandas
+ Downloaded scipy
+ Downloaded scikit-learn
+ Downloaded torch
+Prepared 24 packages in 2m 14s
+Uninstalled 1 package in 1.59s
+Installed 31 packages in 4m 34s
+ + certifi==2026.11.20
+ + charset-normalizer==3.5.2
+ + click==8.1.8
+ + datasets==1.2.1
+ + dill==0.3.3
+ + filelock==3.19.1
+ + idna==3.20
+ + joblib==1.5.3
+ + multiprocess==0.70.11.1
+ + numpy==1.19.5
+ + pandas==1.1.5
+ + prettytable==2.1.0
+ + pyarrow==3.0.0
+ + python-dateutil==3.0.0
+ + pytz==2026.6
+ + regex==2026.1.15
+ + requests==2.32.5
+ + sacremoses==0.1.1
+ + scikit-learn==0.24.0
+ + scipy==1.5.4
+ - setuptools==82.0.1
+ + setuptools==59.8.0
+ + six==1.17.0
+ + threadpoolctl==3.7.0
+ + tokenizers==0.9.4
+ + torch==1.7.1+cu110
+ + tqdm==4.49.0
+ + typing-extensions==4.16.0
+ + tzdata==2026.6
+ + urllib3==1.26.20
+ + wcwidth==0.9.5
+ + xxhash==4.1.0
+[build] bundled transformers-4.2.1 (built from a temp copy; external/ stays read-only)
+Using Python 3.9.25 environment at: /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse
+Resolved 1 package in 19.30s
+   Building transformers @ file:///tmp/tmp.gM6CZ3ojBE/transformers-4.2.1
+      Built transformers @ file:///tmp/tmp.gM6CZ3ojBE/transformers-4.2.1
+Prepared 1 package in 4.19s
+Installed 1 package in 4.61s
+ + transformers==4.2.1 (from file:///tmp/tmp.gM6CZ3ojBE/transformers-4.2.1)
+[build] check
+torch 1.7.1+cu110 cuda 11.0 available True
+transformers 4.2.1 datasets 1.2.1 numpy 1.19.5
+gpu 0 Quadro RTX 8000 (7, 5)
+fp16 matmul ok True
+Using Python 3.9.25 environment at: /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse
+[build] done: /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse

@@ -1,0 +1,2 @@
+### 2026-12-03T11:49:08+00:00 host=<host> CUDA_VISIBLE_DEVICES='' commit=78af262c5e08b180615d59589baa1f535c1d7f32 dirty=False
+cmd: cd /AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/scripts && /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python analyze_new_data.py --config /AIClub_NAS/core_baotg/khang/CS221/code/configs/analysis_new_data.json

@@ -1,0 +1,67 @@
+2026-12-01 15:39:36,446 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:39:36,539 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped
+Some weights of BertModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped and are newly initialized: ['bert.pooler.dense.weight', 'bert.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-01 15:39:56,693 INFO eval_new_datasets: diffcse_bert_A05 x stsb_test: spearman_x100 = 79.68 [77.31, 81.83] (n=1379)
+2026-12-01 15:39:56,778 INFO eval_new_datasets: Kiểm tra script: diffcse_bert_A05 x stsb_test = 79.6815 vs SentEval 79.68 (diff +0.0015, ngưỡng 0.10) -> ĐẠT
+2026-12-01 15:39:58,409 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:39:58,426 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:39:58,432 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:39:58,438 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:39:58,449 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:39:58,451 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out
+Some weights of BertModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out and are newly initialized: ['bert.pooler.dense.weight', 'bert.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-01 15:40:13,816 INFO eval_new_datasets: simcse_bert_A02 x stsb_test: spearman_x100 = 80.03 [77.62, 82.15] (n=1379)
+2026-12-01 15:40:16,851 INFO eval_new_datasets: simcse_bert_A02 x biosses: spearman_x100 = 73.98 [62.62, 82.58] (n=100)
+2026-12-01 15:40:19,764 INFO eval_new_datasets: simcse_bert_A02 x sts17_en_en: spearman_x100 = 86.01 [81.75, 89.09] (n=250)
+Token indices sequence length is longer than the specified maximum sequence length for this model (1325 > 512). Running this sequence through the model will result in indexing errors
+2026-12-01 15:40:21,814 WARNING eval_new_datasets: simcse_bert_A02 x sts22_en: 164/392 câu dài hơn 512 token -> bị cắt (pooler: encode.py cắt cuối; prompt: PromptEncoder cắt câu, giữ template)
+2026-12-01 15:40:32,882 INFO eval_new_datasets: simcse_bert_A02 x sts22_en: spearman_x100 = 61.87 [49.78, 72.04] (n=197)
+2026-12-01 15:40:48,960 INFO eval_new_datasets: simcse_bert_A02 x paws_labeled_final_test: average_precision_x100 = 48.40 [46.85, 50.12] (n=8000)
+2026-12-01 15:40:49,571 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:40:49,578 INFO eval_new_datasets: Bỏ qua diffcse_bert_A05 x stsb_test: /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.stsb_test.json đã có cùng khóa
+2026-12-01 15:40:49,581 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:40:49,584 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:40:49,587 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:40:49,597 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:40:49,598 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped
+Some weights of BertModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped and are newly initialized: ['bert.pooler.dense.weight', 'bert.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-01 15:40:58,705 INFO eval_new_datasets: diffcse_bert_A05 x biosses: spearman_x100 = 75.11 [64.60, 83.29] (n=100)
+2026-12-01 15:41:01,327 INFO eval_new_datasets: diffcse_bert_A05 x sts17_en_en: spearman_x100 = 85.48 [80.79, 88.87] (n=250)
+Token indices sequence length is longer than the specified maximum sequence length for this model (1325 > 512). Running this sequence through the model will result in indexing errors
+2026-12-01 15:41:03,326 WARNING eval_new_datasets: diffcse_bert_A05 x sts22_en: 164/392 câu dài hơn 512 token -> bị cắt (pooler: encode.py cắt cuối; prompt: PromptEncoder cắt câu, giữ template)
+2026-12-01 15:41:15,709 INFO eval_new_datasets: diffcse_bert_A05 x sts22_en: spearman_x100 = 61.34 [49.11, 71.47] (n=197)
+2026-12-01 15:41:35,637 INFO eval_new_datasets: diffcse_bert_A05 x paws_labeled_final_test: average_precision_x100 = 49.28 [47.75, 51.07] (n=8000)
+2026-12-01 15:41:38,104 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:41:38,131 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:41:38,161 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:41:38,181 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:41:38,205 WARNING encode: Không có /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out/REVISION: khóa cache vector và meta ghi revision = null
+2026-12-01 15:41:38,208 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out
+Some weights of RobertaModel were not initialized from the model checkpoint at /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out and are newly initialized: ['roberta.pooler.dense.weight', 'roberta.pooler.dense.bias']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+2026-12-01 15:42:24,369 INFO eval_new_datasets: simcse_roberta_D01 x stsb_test: spearman_x100 = 80.51 [78.28, 82.60] (n=1379)
+2026-12-01 15:42:27,618 INFO eval_new_datasets: simcse_roberta_D01 x biosses: spearman_x100 = 71.86 [60.18, 80.77] (n=100)
+2026-12-01 15:42:30,654 INFO eval_new_datasets: simcse_roberta_D01 x sts17_en_en: spearman_x100 = 81.70 [76.45, 85.65] (n=250)
+Token indices sequence length is longer than the specified maximum sequence length for this model (1349 > 512). Running this sequence through the model will result in indexing errors
+2026-12-01 15:42:32,612 WARNING eval_new_datasets: simcse_roberta_D01 x sts22_en: 165/392 câu dài hơn 512 token -> bị cắt (pooler: encode.py cắt cuối; prompt: PromptEncoder cắt câu, giữ template)
+2026-12-01 15:42:43,840 INFO eval_new_datasets: simcse_roberta_D01 x sts22_en: spearman_x100 = 61.21 [48.83, 71.31] (n=197)
+2026-12-01 15:43:09,469 INFO eval_new_datasets: simcse_roberta_D01 x paws_labeled_final_test: average_precision_x100 = 50.21 [48.63, 51.92] (n=8000)
+2026-12-01 15:43:09,719 INFO eval_new_datasets: simcse_bert_A02 stsb_test                spearman_x100 80.03 [77.62, 82.15] n=1379 
+2026-12-01 15:43:09,719 INFO eval_new_datasets: simcse_bert_A02 biosses                  spearman_x100 73.98 [62.62, 82.58] n=100 
+2026-12-01 15:43:09,719 INFO eval_new_datasets: simcse_bert_A02 sts17_en_en              spearman_x100 86.01 [81.75, 89.09] n=250 
+2026-12-01 15:43:09,719 INFO eval_new_datasets: simcse_bert_A02 sts22_en                 spearman_x100 61.87 [49.78, 72.04] n=197 
+2026-12-01 15:43:09,719 INFO eval_new_datasets: simcse_bert_A02 paws_labeled_final_test  average_precision_x100 48.40 [46.85, 50.12] n=8000 
+2026-12-01 15:43:09,719 INFO eval_new_datasets: diffcse_bert_A05 stsb_test                spearman_x100 79.68 [77.31, 81.83] n=1379 
+2026-12-01 15:43:09,719 INFO eval_new_datasets: diffcse_bert_A05 biosses                  spearman_x100 75.11 [64.60, 83.29] n=100 
+2026-12-01 15:43:09,719 INFO eval_new_datasets: diffcse_bert_A05 sts17_en_en              spearman_x100 85.48 [80.79, 88.87] n=250 
+2026-12-01 15:43:09,719 INFO eval_new_datasets: diffcse_bert_A05 sts22_en                 spearman_x100 61.34 [49.11, 71.47] n=197 
+2026-12-01 15:43:09,719 INFO eval_new_datasets: diffcse_bert_A05 paws_labeled_final_test  average_precision_x100 49.28 [47.75, 51.07] n=8000 
+2026-12-01 15:43:09,719 INFO eval_new_datasets: simcse_roberta_D01 stsb_test                spearman_x100 80.51 [78.28, 82.60] n=1379 
+2026-12-01 15:43:09,719 INFO eval_new_datasets: simcse_roberta_D01 biosses                  spearman_x100 71.86 [60.18, 80.77] n=100 
+2026-12-01 15:43:09,720 INFO eval_new_datasets: simcse_roberta_D01 sts17_en_en              spearman_x100 81.70 [76.45, 85.65] n=250 
+2026-12-01 15:43:09,720 INFO eval_new_datasets: simcse_roberta_D01 sts22_en                 spearman_x100 61.21 [48.83, 71.31] n=197 
+2026-12-01 15:43:09,720 INFO eval_new_datasets: simcse_roberta_D01 paws_labeled_final_test  average_precision_x100 50.21 [48.63, 51.92] n=8000 
+EXIT 0

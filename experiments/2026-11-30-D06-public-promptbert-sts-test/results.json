@@ -1,0 +1,43 @@
+{
+  "run_id": "D06",
+  "metric": "Spearman x100 (SentEval 'all' cho STS12-16, test cho STS-B/SICK)",
+  "ours": {
+    "STS12": 71.98,
+    "STS13": 84.66,
+    "STS14": 77.13,
+    "STS15": 84.52,
+    "STS16": 81.1,
+    "STSBenchmark": 82.03,
+    "SICKRelatedness": 70.64,
+    "Avg.": 78.87
+  },
+  "ours_avg_of_printed": 78.8657,
+  "reference": {
+    "_source": "README.md c\u1ee7a kongds/Prompt-BERT @ 690ba6ef3a1d954c24d9a992ff8e339816866a05, d\u00f2ng royokong/unsup-PromptBERT (mean \u00b1 std qua nhi\u1ec1u seed train; s\u1ed1 gi\u1ed1ng h\u1ec7t t\u1eeb commit fbc6f60 khi link c\u00f2n l\u00e0 Google Drive)",
+    "tasks": {
+      "STS12": 71.56,
+      "STS13": 84.58,
+      "STS14": 76.98,
+      "STS15": 84.47,
+      "STS16": 80.6,
+      "STSBenchmark": 81.6,
+      "SICKRelatedness": 69.87
+    },
+    "avg": 78.54,
+    "avg_std_over_seeds": 0.15,
+    "pass_tolerance": 0.3
+  },
+  "diff_per_task": {
+    "STS12": 0.42,
+    "STS13": 0.08,
+    "STS14": 0.15,
+    "STS15": 0.05,
+    "STS16": 0.5,
+    "STSBenchmark": 0.43,
+    "SICKRelatedness": 0.77
+  },
+  "diff_avg": 0.3257,
+  "passed": false,
+  "log": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D06-public-promptbert-sts-test/promptbert.sts.log",
+  "utc_end": "2026-11-30T19:27:25+00:00"
+}

@@ -1,0 +1,3 @@
+key	model	pooler	paper_avg
+D03_diffcse_bert_trans	/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out	cls_before_pooler	86.86
+A02_simcse_bert	/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out	cls_before_pooler	NA

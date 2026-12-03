@@ -1,0 +1,7 @@
+date: 2026-11-30T13:23:20+00:00
+host: <host>  CUDA_VISIBLE_DEVICES=0
+0, Tesla P40, 7125 MiB, 23040 MiB
+code commit: e9453f35d9d6746abaefdcae069d8708a5d07736 dirty=2
+env: /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python (torch 1.7.1+cu110 transformers 4.2.1)
+senteval data: /AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/data/senteval
+task_set: transfer  models_root: /AIClub_NAS/core_baotg/khang/cache/cs221_models

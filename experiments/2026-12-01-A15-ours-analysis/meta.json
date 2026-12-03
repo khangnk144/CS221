@@ -1,0 +1,25 @@
+{
+  "utc_time": "2026-12-01T15:36:32+00:00",
+  "host": "<host>",
+  "command": [
+    "run_analysis.py",
+    "--config",
+    "/AIClub_NAS/core_baotg/khang/CS221/code/configs/A15_ours.json",
+    "--out-dir",
+    "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-A15-ours-analysis"
+  ],
+  "code": {
+    "commit": "922ece01cbab9c61bd14e008203ae83701087580",
+    "dirty": false
+  },
+  "python": "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python",
+  "torch": "1.7.1+cu110",
+  "transformers": "4.2.1",
+  "config": {
+    "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-A15-ours-analysis/config_A15_ours.json",
+    "sha256": "f9cea044da22d7b1079b097420543358a64db9d5d5cd63b1f9d67a97d9d6d651"
+  },
+  "cuda_visible_devices": "0",
+  "cuda_device_order": "PCI_BUS_ID",
+  "gpu": "0, Tesla P40, 10241 MiB, 23040 MiB"
+}

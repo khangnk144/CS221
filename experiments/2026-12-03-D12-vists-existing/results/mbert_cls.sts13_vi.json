@@ -1,0 +1,51 @@
+{
+  "key": {
+    "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-multilingual-cased",
+    "revision": "3f076fdb1ab68d5b2880cb87a0886f315b8146f8",
+    "encoder": {
+      "encoder": "pooler",
+      "pooler": "cls_before_pooler",
+      "truncation_max_length": 512
+    },
+    "data": {
+      "path": "/AIClub_NAS/core_baotg/khang/CS221/data/vi/vists/sts13_vi/2368879e681c277a1da7e013b3f4ae8573e88c4f/sts13_vi.jsonl",
+      "sha256": "2261497ba03d29718f1360fad8a9a0fbde7bb9303dff7d2bd168e7b920c1726d",
+      "rows": 1500
+    },
+    "kind": "sts",
+    "bootstrap": {
+      "resamples": 1000,
+      "seed": 42,
+      "ci": 0.95
+    },
+    "max_length": 512,
+    "code_sha256": {
+      "eval_new_datasets.py": "fbea9ae46ed2e3815945bc8d4f5c1b8bdeb99db27ca4ed31f9e255456dead849",
+      "encode.py": "dfb63f86b503208ed8b6d9b6e262ed4873b2b1587427d4c96a0735bdec7b7a55",
+      "prompt_encoder.py": "ebe0929217162efe8f5bd8723a99ee057b2b9c5f5a8782425fb4660b02feca71"
+    }
+  },
+  "model_name": "mbert_cls",
+  "dataset": "sts13_vi",
+  "kind": "sts",
+  "metric": "spearman_x100",
+  "n_pairs": 1500,
+  "n_unique_sentences": 2626,
+  "n_sentences_over_max_length": 0,
+  "n_truncated_by_prompt_encoder": null,
+  "value": 36.61431690535781,
+  "ci_low": 32.69252647099988,
+  "ci_high": 40.76156299512568,
+  "bootstrap_std": 2.0925232179204394,
+  "utc_time": "2026-12-03T10:52:14+00:00",
+  "code": {
+    "commit": "2b2e37b7da61f03bf793e3a2a6bc6ad20afe4961",
+    "dirty": true
+  },
+  "host": "<host>",
+  "device": "Tesla P40",
+  "cuda_visible_devices": "4",
+  "torch": "1.7.1+cu110",
+  "transformers": "4.2.1",
+  "python": "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python"
+}

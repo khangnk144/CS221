@@ -1,0 +1,18 @@
+{
+  "key": "sickr_vi",
+  "repo": "anti-ai/ViSTS",
+  "revision": "2368879e681c277a1da7e013b3f4ae8573e88c4f",
+  "file": "test/sickr_sts/sickr_sts_vi.jsonl",
+  "url": "https://huggingface.co/datasets/anti-ai/ViSTS/resolve/2368879e681c277a1da7e013b3f4ae8573e88c4f/test/sickr_sts/sickr_sts_vi.jsonl",
+  "path": "/AIClub_NAS/core_baotg/khang/CS221/data/vi/vists/sickr_vi/2368879e681c277a1da7e013b3f4ae8573e88c4f/sickr_sts_vi.jsonl",
+  "bytes": 1782625,
+  "sha256": "0b51895e1f31aa075a08970c5283edb41f203f067a625a520d0939a655088ea8",
+  "rows": 9927,
+  "columns": [
+    "sentence1",
+    "sentence2",
+    "score"
+  ],
+  "license": "mit (dataset card)",
+  "utc_time": "2026-12-03T10:28:15+00:00"
+}

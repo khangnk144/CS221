@@ -1,0 +1,1 @@
+/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python evaluation.py --model_name_or_path /AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased --pooler avg_first_last --task_set sts --mode test

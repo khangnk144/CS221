@@ -1,0 +1,51 @@
+{
+  "key": {
+    "model": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+    "revision": null,
+    "encoder": {
+      "encoder": "pooler",
+      "pooler": "cls_before_pooler",
+      "truncation_max_length": 512
+    },
+    "data": {
+      "path": "/AIClub_NAS/core_baotg/khang/CS221/data/vi/vists/sts12_vi/2368879e681c277a1da7e013b3f4ae8573e88c4f/sts12_vi.jsonl",
+      "sha256": "229f5d4bc0ffb988ae111d032333ee1bb859048a108fe8ea3f75a2006b2e129a",
+      "rows": 3108
+    },
+    "kind": "sts",
+    "bootstrap": {
+      "resamples": 1000,
+      "seed": 42,
+      "ci": 0.95
+    },
+    "max_length": 512,
+    "code_sha256": {
+      "eval_new_datasets.py": "fbea9ae46ed2e3815945bc8d4f5c1b8bdeb99db27ca4ed31f9e255456dead849",
+      "encode.py": "dfb63f86b503208ed8b6d9b6e262ed4873b2b1587427d4c96a0735bdec7b7a55",
+      "prompt_encoder.py": "ebe0929217162efe8f5bd8723a99ee057b2b9c5f5a8782425fb4660b02feca71"
+    }
+  },
+  "model_name": "diffcse_bert_A05",
+  "dataset": "sts12_vi",
+  "kind": "sts",
+  "metric": "spearman_x100",
+  "n_pairs": 3108,
+  "n_unique_sentences": 4765,
+  "n_sentences_over_max_length": 0,
+  "n_truncated_by_prompt_encoder": null,
+  "value": 52.98160207877351,
+  "ci_low": 50.07029723122357,
+  "ci_high": 55.63478808255523,
+  "bootstrap_std": 1.3917469677143794,
+  "utc_time": "2026-12-03T10:45:51+00:00",
+  "code": {
+    "commit": "2b2e37b7da61f03bf793e3a2a6bc6ad20afe4961",
+    "dirty": true
+  },
+  "host": "<host>",
+  "device": "Tesla P40",
+  "cuda_visible_devices": "4",
+  "torch": "1.7.1+cu110",
+  "transformers": "4.2.1",
+  "python": "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python"
+}

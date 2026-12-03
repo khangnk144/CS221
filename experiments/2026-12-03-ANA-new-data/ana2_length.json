@@ -1,0 +1,311 @@
+{
+  "definition": "Bucket = token count (bert-base-uncased tokenizer, incl. [CLS]/[SEP], no truncation) of the LONGER text of the pair. Upper edges inclusive; > last edge = truncated by the 512-token encoder. Training used max_seq_length 32.",
+  "tokenizer": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased",
+  "tokenizer_class": "BertTokenizerFast",
+  "train_max_seq_length": 32,
+  "sts22": {
+    "dataset": "sts22_en",
+    "n_pairs": 197,
+    "length_distribution": {
+      "longer_min": 50,
+      "longer_median": 591.0,
+      "longer_max": 9402,
+      "pairs_longer_le_train_max": 0,
+      "pairs_any_side_over_512": 112,
+      "sentences_over_512": 164,
+      "n_sentence_slots": 394
+    },
+    "models": [
+      "simcse_bert_pub",
+      "diffcse_bert_pub",
+      "simcse_roberta_pub",
+      "diffcse_roberta_pub",
+      "simcse_bert_A02",
+      "diffcse_bert_A05",
+      "simcse_roberta_D01",
+      "diffcse_roberta_D02"
+    ],
+    "buckets": [
+      {
+        "bucket": "1-128",
+        "n_pairs": 5,
+        "gold_mean": 2.4,
+        "spearman": {},
+        "pair_diffs": [],
+        "longer_len_median": 107.0
+      },
+      {
+        "bucket": "129-512",
+        "n_pairs": 80,
+        "gold_mean": 2.8625,
+        "spearman": {
+          "simcse_bert_pub": 56.094554916094694,
+          "diffcse_bert_pub": 60.05944736261918,
+          "simcse_roberta_pub": 62.21164054374826,
+          "diffcse_roberta_pub": 60.66657151849324,
+          "simcse_bert_A02": 59.83146604694403,
+          "diffcse_bert_A05": 59.463474466750974,
+          "simcse_roberta_D01": 61.204310056553126,
+          "diffcse_roberta_D02": 60.7285229629702
+        },
+        "pair_diffs": [
+          {
+            "pair": "public_bert",
+            "diff": 3.9648924465244875,
+            "ci_low": 0.06192755830930305,
+            "ci_high": 7.9499177360242035,
+            "excludes_zero": true,
+            "frac_reps_diff_le_0": 0.023,
+            "nan_reps": 0
+          },
+          {
+            "pair": "ours_bert",
+            "diff": -0.3679915801930562,
+            "ci_low": -3.1196155501499896,
+            "ci_high": 2.24515377385796,
+            "excludes_zero": false,
+            "frac_reps_diff_le_0": 0.596,
+            "nan_reps": 0
+          },
+          {
+            "pair": "public_roberta",
+            "diff": -1.5450690252550174,
+            "ci_low": -5.879300758466206,
+            "ci_high": 2.470649492537919,
+            "excludes_zero": false,
+            "frac_reps_diff_le_0": 0.777,
+            "nan_reps": 0
+          },
+          {
+            "pair": "ours_roberta",
+            "diff": -0.47578709358292315,
+            "ci_low": -3.535764532943635,
+            "ci_high": 2.7269327829639924,
+            "excludes_zero": false,
+            "frac_reps_diff_le_0": 0.591,
+            "nan_reps": 0
+          }
+        ],
+        "longer_len_median": 381.5
+      },
+      {
+        "bucket": ">512 (truncated)",
+        "n_pairs": 112,
+        "gold_mean": 2.5297619047624997,
+        "spearman": {
+          "simcse_bert_pub": 58.885077092828034,
+          "diffcse_bert_pub": 61.28354171967663,
+          "simcse_roberta_pub": 56.57764330165187,
+          "diffcse_roberta_pub": 58.18761378183023,
+          "simcse_bert_A02": 60.842459941031755,
+          "diffcse_bert_A05": 60.45546894880096,
+          "simcse_roberta_D01": 58.84198036869323,
+          "diffcse_roberta_D02": 58.179698056989146
+        },
+        "pair_diffs": [
+          {
+            "pair": "public_bert",
+            "diff": 2.398464626848593,
+            "ci_low": -0.8043824169576442,
+            "ci_high": 5.855262151531799,
+            "excludes_zero": false,
+            "frac_reps_diff_le_0": 0.069,
+            "nan_reps": 0
+          },
+          {
+            "pair": "ours_bert",
+            "diff": -0.3869909922307926,
+            "ci_low": -2.7981008008746904,
+            "ci_high": 1.4794222550192233,
+            "excludes_zero": false,
+            "frac_reps_diff_le_0": 0.611,
+            "nan_reps": 0
+          },
+          {
+            "pair": "public_roberta",
+            "diff": 1.6099704801783616,
+            "ci_low": -0.9102328905408326,
+            "ci_high": 4.746395500113426,
+            "excludes_zero": false,
+            "frac_reps_diff_le_0": 0.129,
+            "nan_reps": 0
+          },
+          {
+            "pair": "ours_roberta",
+            "diff": -0.6622823117040824,
+            "ci_low": -2.9182567561358885,
+            "ci_high": 1.508549582613828,
+            "excludes_zero": false,
+            "frac_reps_diff_le_0": 0.711,
+            "nan_reps": 0
+          }
+        ],
+        "longer_len_median": 879.5
+      }
+    ],
+    "all_pairs_spearman": {
+      "simcse_bert_pub": 59.738401284214945,
+      "diffcse_bert_pub": 61.84159043582845,
+      "simcse_roberta_pub": 60.20759428239821,
+      "diffcse_roberta_pub": 60.78161305363611,
+      "simcse_bert_A02": 61.86592499028758,
+      "diffcse_bert_A05": 61.34073810090742,
+      "simcse_roberta_D01": 61.20669458520788,
+      "diffcse_roberta_D02": 60.45077705404982
+    }
+  },
+  "stsb": {
+    "dataset": "stsb_test",
+    "n_pairs": 1379,
+    "length_distribution": {
+      "longer_min": 5,
+      "longer_median": 13.0,
+      "longer_max": 46,
+      "pairs_longer_le_train_max": 1299,
+      "pairs_any_side_over_512": 0,
+      "sentences_over_512": 0,
+      "n_sentence_slots": 2758,
+      "median_split": 13.0
+    },
+    "models": [
+      "simcse_bert_pub",
+      "diffcse_bert_pub",
+      "simcse_roberta_pub",
+      "diffcse_roberta_pub",
+      "simcse_bert_A02",
+      "diffcse_bert_A05",
+      "simcse_roberta_D01",
+      "diffcse_roberta_D02"
+    ],
+    "buckets": [
+      {
+        "bucket": "short (<= 13)",
+        "n_pairs": 783,
+        "gold_mean": 2.529234993614304,
+        "spearman": {
+          "simcse_bert_pub": 80.635594935936,
+          "diffcse_bert_pub": 84.36094317375729,
+          "simcse_roberta_pub": 84.32543891898364,
+          "diffcse_roberta_pub": 85.87114634695624,
+          "simcse_bert_A02": 83.746173202443,
+          "diffcse_bert_A05": 83.5184265195479,
+          "simcse_roberta_D01": 84.56751622810482,
+          "diffcse_roberta_D02": 83.06897507294661
+        },
+        "pair_diffs": [
+          {
+            "pair": "public_bert",
+            "diff": 3.7253482378212937,
+            "ci_low": 2.2930405003980976,
+            "ci_high": 5.177965782926,
+            "excludes_zero": true,
+            "frac_reps_diff_le_0": 0.0,
+            "nan_reps": 0
+          },
+          {
+            "pair": "ours_bert",
+            "diff": -0.22774668289510203,
+            "ci_low": -1.1656071331663502,
+            "ci_high": 0.641768451202894,
+            "excludes_zero": false,
+            "frac_reps_diff_le_0": 0.715,
+            "nan_reps": 0
+          },
+          {
+            "pair": "public_roberta",
+            "diff": 1.5457074279726015,
+            "ci_low": 0.5120582999896294,
+            "ci_high": 2.698923758507524,
+            "excludes_zero": true,
+            "frac_reps_diff_le_0": 0.002,
+            "nan_reps": 0
+          },
+          {
+            "pair": "ours_roberta",
+            "diff": -1.4985411551582075,
+            "ci_low": -2.6826379020483606,
+            "ci_high": -0.40176219513083483,
+            "excludes_zero": true,
+            "frac_reps_diff_le_0": 0.995,
+            "nan_reps": 0
+          }
+        ],
+        "longer_len_median": 11.0
+      },
+      {
+        "bucket": "long (> 13)",
+        "n_pairs": 596,
+        "gold_mean": 2.711285234899329,
+        "spearman": {
+          "simcse_bert_pub": 70.71921805316852,
+          "diffcse_bert_pub": 74.0688214198189,
+          "simcse_roberta_pub": 73.17975426936391,
+          "diffcse_roberta_pub": 76.65920409595314,
+          "simcse_bert_A02": 73.57986683659537,
+          "diffcse_bert_A05": 73.30038111418975,
+          "simcse_roberta_D01": 73.58374310444529,
+          "diffcse_roberta_D02": 72.57001109368102
+        },
+        "pair_diffs": [
+          {
+            "pair": "public_bert",
+            "diff": 3.349603366650385,
+            "ci_low": 0.8237309648779655,
+            "ci_high": 5.961832202474098,
+            "excludes_zero": true,
+            "frac_reps_diff_le_0": 0.004,
+            "nan_reps": 0
+          },
+          {
+            "pair": "ours_bert",
+            "diff": -0.2794857224056244,
+            "ci_low": -1.8389818749492504,
+            "ci_high": 1.2706992058140263,
+            "excludes_zero": false,
+            "frac_reps_diff_le_0": 0.628,
+            "nan_reps": 0
+          },
+          {
+            "pair": "public_roberta",
+            "diff": 3.4794498265892315,
+            "ci_low": 1.5850262330546672,
+            "ci_high": 5.439827456305506,
+            "excludes_zero": true,
+            "frac_reps_diff_le_0": 0.0,
+            "nan_reps": 0
+          },
+          {
+            "pair": "ours_roberta",
+            "diff": -1.0137320107642722,
+            "ci_low": -2.7687880048151596,
+            "ci_high": 0.6582205020713927,
+            "excludes_zero": false,
+            "frac_reps_diff_le_0": 0.879,
+            "nan_reps": 0
+          }
+        ],
+        "longer_len_median": 19.0
+      }
+    ],
+    "all_pairs_spearman": {
+      "simcse_bert_pub": 76.85349386294106,
+      "diffcse_bert_pub": 80.59050018252253,
+      "simcse_roberta_pub": 80.21804817374966,
+      "diffcse_roberta_pub": 82.37988363367688,
+      "simcse_bert_A02": 80.03148085275906,
+      "diffcse_bert_A05": 79.6814595298127,
+      "simcse_roberta_D01": 80.51407412620061,
+      "diffcse_roberta_D02": 79.17566359943316
+    }
+  },
+  "key": {
+    "config_sha256": "f0a355c74c07090942d52659fea6daf673b11380669cdf1b402c91a26ea8d180",
+    "script_sha256": "55498f7f50c8dc0ec94039941af1c32a4b22b2dafef4663ab46e74d966ab54f5"
+  },
+  "config": "/AIClub_NAS/core_baotg/khang/CS221/code/configs/analysis_new_data.json",
+  "code": {
+    "commit": "78af262c5e08b180615d59589baa1f535c1d7f32",
+    "dirty": false
+  },
+  "utc_time": "2026-12-03T11:52:09+00:00"
+}

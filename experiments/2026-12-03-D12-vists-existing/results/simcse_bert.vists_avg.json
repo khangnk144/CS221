@@ -1,0 +1,73 @@
+{
+  "key": {
+    "parts": {
+      "sts12_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts12_vi.json",
+        "sha256": "71776622a5ee52d18c91cff5ce5db8808f956d6a04b53a7a65421166881c02ca"
+      },
+      "sts13_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts13_vi.json",
+        "sha256": "9b13d2ee6ae2d2123b58d6fc533a618c993e508ffd8d8ce7fc4cfe1bb68492b6"
+      },
+      "sts14_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts14_vi.json",
+        "sha256": "8a988303e82eeabaa5bca4de5db9b25d7bdd2dd14c70b74018c6fe65d3a254ec"
+      },
+      "sts15_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts15_vi.json",
+        "sha256": "1650707a1022019336b83b0ee58bc5673968ccdf0397568d4486249138800ad5"
+      },
+      "sts16_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sts16_vi.json",
+        "sha256": "60323de405d500cd28f8616a9af3dba99f40af38565de6283c25b764162b494b"
+      },
+      "stsb_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.stsb_vi.json",
+        "sha256": "46ff2673b79000eb58661aeacb0513215611b332971521ac9df2ff6e6375ebc8"
+      },
+      "sickr_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/simcse_bert.sickr_vi.json",
+        "sha256": "0a0046533517268db5ec6d0a7994906be7e357c0bd5cb6c8dd6d008af432b9e9"
+      }
+    },
+    "bootstrap": {
+      "resamples": 1000,
+      "seed": 42,
+      "ci": 0.95
+    },
+    "code_sha256": "175f8a8f8ef5c9a7cf6a30671eb39a3121551f704d17eb93d56aa38adac3cc8a"
+  },
+  "model_name": "simcse_bert",
+  "dataset": "vists_avg",
+  "kind": "sts",
+  "metric": "mean_spearman_x100",
+  "n_sets": 7,
+  "sets": [
+    "sts12_vi",
+    "sts13_vi",
+    "sts14_vi",
+    "sts15_vi",
+    "sts16_vi",
+    "stsb_vi",
+    "sickr_vi"
+  ],
+  "set_values": {
+    "sts12_vi": 55.89599905717966,
+    "sts13_vi": 41.65899959368607,
+    "sts14_vi": 44.95620468293796,
+    "sts15_vi": 58.087109217534696,
+    "sts16_vi": 57.14478414164073,
+    "stsb_vi": 55.02581519327933,
+    "sickr_vi": 57.397677804713545
+  },
+  "value": 52.88094138442458,
+  "ci_low": 51.63741735999623,
+  "ci_high": 54.12106391889487,
+  "bootstrap_std": 0.6372311710883188,
+  "ci_method": "percentile of the mean of per-set bootstrap replicates (sets resampled independently)",
+  "utc_time": "2026-12-03T10:33:26+00:00",
+  "code": {
+    "commit": "f0080fe5f7918fb8f6aae32d6a241956842250da",
+    "dirty": false
+  }
+}

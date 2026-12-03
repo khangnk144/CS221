@@ -1,0 +1,2 @@
+index, name, memory.used [MiB], memory.total [MiB]
+0, NVIDIA GeForce RTX 2080 Ti, 6 MiB, 11264 MiB

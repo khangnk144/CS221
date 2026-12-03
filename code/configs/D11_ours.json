@@ -1,0 +1,98 @@
+{
+ "_doc": "D11: eval tr\u00ean b\u1ed9 ti\u1ebfng Anh m\u1edbi cho checkpoint c\u00f4ng khai. \u0110\u1ecdc b\u1edfi scripts/eval_new_datasets.py. stsb_test ch\u1ec9 \u0111\u1ec3 ki\u1ec3m tra script so v\u1edbi SentEval, kh\u00f4ng ph\u1ea3i b\u1ed9 m\u1edbi.",
+ "run_id": "D11-ours",
+ "data_config": "/AIClub_NAS/core_baotg/khang/CS221/code/configs/D11_data.json",
+ "batch_size": 64,
+ "max_length": 512,
+ "bootstrap": {
+  "resamples": 1000,
+  "seed": 42,
+  "ci": 0.95
+ },
+ "validation": {
+  "model": "diffcse_bert_A05",
+  "dataset": "stsb_test",
+  "senteval_value": 79.68,
+  "senteval_source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/eval_sts_test.log",
+  "tolerance": 0.1
+ },
+ "datasets": {
+  "stsb_test": {
+   "kind": "sts",
+   "format": "senteval_stsb",
+   "path": "/AIClub_NAS/core_baotg/khang/CS221/data/senteval/STS/STSBenchmark/sts-test.csv",
+   "senteval_reference": {
+    "diffcse_bert": {
+     "value": 80.59,
+     "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A01-public-sts-test/diffcse_bert.sts.log"
+    },
+    "simcse_bert": {
+     "value": 76.85,
+     "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A01-public-sts-test/simcse_bert.sts.log"
+    },
+    "promptbert": {
+     "value": 82.03,
+     "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D06-public-promptbert-sts-test/promptbert.sts.log"
+    }
+   }
+  },
+  "biosses": {
+   "kind": "sts",
+   "format": "hf",
+   "columns": [
+    "sentence1",
+    "sentence2"
+   ],
+   "label": "score"
+  },
+  "sts17_en_en": {
+   "kind": "sts",
+   "format": "hf",
+   "columns": [
+    "sentence1",
+    "sentence2"
+   ],
+   "label": "score"
+  },
+  "sts22_en": {
+   "kind": "sts",
+   "format": "hf",
+   "columns": [
+    "sentence1",
+    "sentence2"
+   ],
+   "label": "score"
+  },
+  "paws_labeled_final_test": {
+   "kind": "pair_classification",
+   "format": "hf",
+   "columns": [
+    "sentence1",
+    "sentence2"
+   ],
+   "label": "label"
+  }
+ },
+ "models": {
+  "simcse_bert_A02": {
+   "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+   "encoder": "pooler",
+   "pooler": "cls_before_pooler"
+  },
+  "diffcse_bert_A05": {
+   "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+   "encoder": "pooler",
+   "pooler": "cls_before_pooler"
+  },
+  "simcse_roberta_D01": {
+   "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+   "encoder": "pooler",
+   "pooler": "cls_before_pooler"
+  },
+  "diffcse_roberta_D02": {
+   "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+   "encoder": "pooler",
+   "pooler": "cls_before_pooler"
+  }
+ }
+}

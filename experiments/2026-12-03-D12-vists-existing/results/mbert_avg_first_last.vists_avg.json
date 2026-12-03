@@ -1,0 +1,73 @@
+{
+  "key": {
+    "parts": {
+      "sts12_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/mbert_avg_first_last.sts12_vi.json",
+        "sha256": "78958556e2783b392410818be57e7ac201c5700b3467418f70b2f3b27ada2f5c"
+      },
+      "sts13_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/mbert_avg_first_last.sts13_vi.json",
+        "sha256": "86525210d1ba7b81d41af7eb3064f80d72464723a22025c2cbff78c46be457f9"
+      },
+      "sts14_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/mbert_avg_first_last.sts14_vi.json",
+        "sha256": "101c2d462e62186f812f9b8d951a0fe0a49f457bc4229fbf126bf5116b817615"
+      },
+      "sts15_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/mbert_avg_first_last.sts15_vi.json",
+        "sha256": "1f801f36a4db2cb4cb05631b4927590333013835237a1cc7943fad12300d27a5"
+      },
+      "sts16_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/mbert_avg_first_last.sts16_vi.json",
+        "sha256": "5c5bcb8996d7864a050ec4e20ea9533b983fbd8631fb931e00da4cd31e104414"
+      },
+      "stsb_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/mbert_avg_first_last.stsb_vi.json",
+        "sha256": "f237ac52c29b36889465a5ac26f0170aabfd9f54e1e2aa546ac927fe055bb976"
+      },
+      "sickr_vi": {
+        "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing/results/mbert_avg_first_last.sickr_vi.json",
+        "sha256": "bd5cdd8ec5c3f0d47a1930137b7fd1fb4c5e0d0370e69bc0019b39b76a04bded"
+      }
+    },
+    "bootstrap": {
+      "resamples": 1000,
+      "seed": 42,
+      "ci": 0.95
+    },
+    "code_sha256": "175f8a8f8ef5c9a7cf6a30671eb39a3121551f704d17eb93d56aa38adac3cc8a"
+  },
+  "model_name": "mbert_avg_first_last",
+  "dataset": "vists_avg",
+  "kind": "sts",
+  "metric": "mean_spearman_x100",
+  "n_sets": 7,
+  "sets": [
+    "sts12_vi",
+    "sts13_vi",
+    "sts14_vi",
+    "sts15_vi",
+    "sts16_vi",
+    "stsb_vi",
+    "sickr_vi"
+  ],
+  "set_values": {
+    "sts12_vi": 52.73997572413299,
+    "sts13_vi": 54.95718330512888,
+    "sts14_vi": 49.908490991800406,
+    "sts15_vi": 62.79205706323806,
+    "sts16_vi": 64.60043547343707,
+    "stsb_vi": 56.6701773269796,
+    "sickr_vi": 58.769946275426065
+  },
+  "value": 57.205466594306145,
+  "ci_low": 56.07402413576404,
+  "ci_high": 58.3869383360078,
+  "bootstrap_std": 0.5742533264555199,
+  "ci_method": "percentile of the mean of per-set bootstrap replicates (sets resampled independently)",
+  "utc_time": "2026-12-03T10:54:51+00:00",
+  "code": {
+    "commit": "2b2e37b7da61f03bf793e3a2a6bc6ad20afe4961",
+    "dirty": true
+  }
+}

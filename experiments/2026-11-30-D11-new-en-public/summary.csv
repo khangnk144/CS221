@@ -1,0 +1,16 @@
+run_id,model,dataset,metric,n_pairs,value,ci95_low,ci95_high,senteval_value,diff_vs_senteval,source
+D11,simcse_bert,stsb_test,spearman_x100,1379,76.85,74.23,79.25,76.85,+0.00,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.stsb_test.json
+D11,simcse_bert,biosses,spearman_x100,100,70.68,58.89,79.86,,,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.biosses.json
+D11,simcse_bert,sts17_en_en,spearman_x100,250,83.90,79.36,87.39,,,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.sts17_en_en.json
+D11,simcse_bert,sts22_en,spearman_x100,197,59.74,47.21,70.03,,,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.sts22_en.json
+D11,simcse_bert,paws_labeled_final_test,average_precision_x100,8000,52.52,50.83,54.36,,,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.paws_labeled_final_test.json
+D11,diffcse_bert,stsb_test,spearman_x100,1379,80.59,78.33,82.67,80.59,+0.00,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.stsb_test.json
+D11,diffcse_bert,biosses,spearman_x100,100,75.83,65.22,83.74,,,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.biosses.json
+D11,diffcse_bert,sts17_en_en,spearman_x100,250,86.26,82.08,89.43,,,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.sts17_en_en.json
+D11,diffcse_bert,sts22_en,spearman_x100,197,61.84,49.57,72.16,,,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.sts22_en.json
+D11,diffcse_bert,paws_labeled_final_test,average_precision_x100,8000,50.84,49.28,52.70,,,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.paws_labeled_final_test.json
+D11,promptbert,stsb_test,spearman_x100,1379,82.03,79.87,83.94,82.03,-0.00,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/promptbert.stsb_test.json
+D11,promptbert,biosses,spearman_x100,100,78.94,69.64,85.50,,,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/promptbert.biosses.json
+D11,promptbert,sts17_en_en,spearman_x100,250,86.52,82.59,89.62,,,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/promptbert.sts17_en_en.json
+D11,promptbert,sts22_en,spearman_x100,197,49.53,36.46,60.63,,,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/promptbert.sts22_en.json
+D11,promptbert,paws_labeled_final_test,average_precision_x100,8000,52.90,51.21,54.69,,,/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/promptbert.paws_labeled_final_test.json

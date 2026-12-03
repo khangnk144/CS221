@@ -1,0 +1,20 @@
+
+### 2026-11-30T19:12:45+00:00 /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python encode.py --model /AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased --pooler cls_before_pooler --input /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/sentences.txt --output /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/simcse_bert_cls_before_pooler_cf1281f3c7dd.npy
+2026-11-30 19:12:48,770 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+2026-11-30 19:13:05,032 INFO encode: Đã ghi 2761 vector -> /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/simcse_bert_cls_before_pooler_cf1281f3c7dd.npy
+
+### 2026-11-30T19:13:05+00:00 /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python analysis_retrieval.py --vectors /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/simcse_bert_cls_before_pooler_cf1281f3c7dd.npy --config /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/config_A15_public.json --out /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/retrieval_simcse_bert.json
+{"main": [76.29, 92.27, 98.45], "row_level": [62.89, 89.69, 95.36]}
+
+### 2026-11-30T19:13:06+00:00 /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python analysis_align_uniform.py --vectors /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/simcse_bert_cls_before_pooler_cf1281f3c7dd.npy --config /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/config_A15_public.json --out /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/align_uniform_simcse_bert.json
+alignment(>4) 0.2131, alignment(=5) 0.1911, uniformity -2.6178
+
+### 2026-11-30T19:13:09+00:00 /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python plot_cosine_dist.py compute --vectors /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/simcse_bert_cls_before_pooler_cf1281f3c7dd.npy --config /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/config_A15_public.json --out /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/cosine_simcse_bert.json

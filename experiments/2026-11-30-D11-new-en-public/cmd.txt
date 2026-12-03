@@ -1,0 +1,8 @@
+### 2026-11-30T19:29:19+00:00 host=<host> CUDA_VISIBLE_DEVICES=4
+4, Tesla P40, 5115 MiB, 23040 MiB
+code commit: fbf8dc2b26bf222f44ffdc5bfcb0ce2bb55e9684 dirty=0
+args: --datasets stsb_test
+### 2026-11-30T19:34:09+00:00 host=<host> CUDA_VISIBLE_DEVICES=4
+4, Tesla P40, 5115 MiB, 23040 MiB
+code commit: 3d0d2853902c2b9da71cec917b85a7c74c58ee2f dirty=0
+args: 

@@ -1,0 +1,627 @@
+{
+  "definition": "Unique sentences (both sides) of vi_dataset vs en_dataset. Tokens counted without special tokens. eval_checkpoints: tokenizers actually loaded by the eval runs; the script checks they tokenize the sample identically to the base tokenizer.",
+  "samples": {
+    "stsb_vi": 2488,
+    "stsb_test": 2551
+  },
+  "tokenizers": {
+    "bert-base-uncased": {
+      "path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased",
+      "class_name": "BertTokenizerFast",
+      "init_kwargs": {
+        "do_lower_case": true,
+        "unk_token": "[UNK]",
+        "sep_token": "[SEP]",
+        "pad_token": "[PAD]",
+        "cls_token": "[CLS]",
+        "mask_token": "[MASK]",
+        "tokenize_chinese_chars": true,
+        "strip_accents": null,
+        "model_max_length": 512,
+        "special_tokens_map_file": null,
+        "name_or_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased"
+      },
+      "stats": {
+        "stsb_vi": {
+          "n_sentences": 2488,
+          "tokens_per_sentence": 24.143086816720256,
+          "words_per_sentence": 13.55064308681672,
+          "tokens_per_word": 1.7816930651954677,
+          "unk_token": "[UNK]",
+          "unk_rate_x100": 0.0,
+          "sentences_with_unk_x100": 0.0,
+          "sentences_over_train_max_x100": 22.266881028938908
+        },
+        "stsb_test": {
+          "n_sentences": 2551,
+          "tokens_per_sentence": 12.37906703253626,
+          "words_per_sentence": 11.30733045864367,
+          "tokens_per_word": 1.0947824579649852,
+          "unk_token": "[UNK]",
+          "unk_rate_x100": 0.0,
+          "sentences_with_unk_x100": 0.0,
+          "sentences_over_train_max_x100": 4.155233241865934
+        }
+      },
+      "normalizer": "BertNormalizer",
+      "diacritics": {
+        "non_ascii_letters_before": 31769,
+        "non_ascii_letters_after": 3493,
+        "distinct_vi_words_before": 2807,
+        "distinct_vi_words_after": 1865,
+        "words_in_collision_groups": 1390,
+        "top_collision_groups": [
+          [
+            "\u0111\u00f2i",
+            "\u0111\u00f3i",
+            "\u0111\u00f4i",
+            "\u0111\u1ed1i",
+            "\u0111\u1ed3i",
+            "\u0111\u1ed5i",
+            "\u0111\u1ed9i",
+            "\u0111\u1edbi",
+            "\u0111\u1eddi",
+            "\u0111\u1ee3i"
+          ],
+          [
+            "c\u00f3",
+            "c\u00f4",
+            "c\u01a1",
+            "c\u1ecd",
+            "c\u1ecf",
+            "c\u1ed1",
+            "c\u1ed5",
+            "c\u1ed7",
+            "c\u1edd"
+          ],
+          [
+            "tu",
+            "t\u00f9",
+            "t\u01b0",
+            "t\u1ee5",
+            "t\u1ee7",
+            "t\u1ee9",
+            "t\u1eeb",
+            "t\u1eed",
+            "t\u1ef1"
+          ],
+          [
+            "\u0111o",
+            "\u0111\u00f3",
+            "\u0111\u00f4",
+            "\u0111\u1ecf",
+            "\u0111\u1ed3",
+            "\u0111\u1ed5",
+            "\u0111\u1ed7",
+            "\u0111\u1ed9",
+            "\u0111\u1ee1"
+          ],
+          [
+            "b\u00f2",
+            "b\u01a1",
+            "b\u1ecf",
+            "b\u1ed1",
+            "b\u1ed3",
+            "b\u1ed5",
+            "b\u1ed9",
+            "b\u1edd"
+          ]
+        ]
+      },
+      "slow_basic_tokenizer": {
+        "do_lower_case": true,
+        "strip_accents": null
+      },
+      "eval_checkpoint_identity": [
+        {
+          "path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+          "checked": true,
+          "class_name": "BertTokenizerFast",
+          "mismatching_sentences": 0
+        },
+        {
+          "path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+          "checked": true,
+          "class_name": "BertTokenizerFast",
+          "mismatching_sentences": 0
+        },
+        {
+          "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+          "checked": true,
+          "class_name": "BertTokenizerFast",
+          "mismatching_sentences": 0
+        },
+        {
+          "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+          "checked": true,
+          "class_name": "BertTokenizerFast",
+          "mismatching_sentences": 0
+        }
+      ]
+    },
+    "roberta-base": {
+      "path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/roberta-base",
+      "class_name": "RobertaTokenizerFast",
+      "init_kwargs": {
+        "unk_token": "<unk>",
+        "bos_token": "<s>",
+        "eos_token": "</s>",
+        "add_prefix_space": false,
+        "errors": "replace",
+        "sep_token": "</s>",
+        "cls_token": "<s>",
+        "pad_token": "<pad>",
+        "mask_token": "<mask>",
+        "model_max_length": 512,
+        "special_tokens_map_file": null,
+        "name_or_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/roberta-base"
+      },
+      "stats": {
+        "stsb_vi": {
+          "n_sentences": 2488,
+          "tokens_per_sentence": 52.72789389067524,
+          "words_per_sentence": 13.55064308681672,
+          "tokens_per_word": 3.891172806549208,
+          "unk_token": "<unk>",
+          "unk_rate_x100": 0.0,
+          "sentences_with_unk_x100": 0.0,
+          "sentences_over_train_max_x100": 79.86334405144694
+        },
+        "stsb_test": {
+          "n_sentences": 2551,
+          "tokens_per_sentence": 12.966679733437868,
+          "words_per_sentence": 11.30733045864367,
+          "tokens_per_word": 1.1467498699947998,
+          "unk_token": "<unk>",
+          "unk_rate_x100": 0.0,
+          "sentences_with_unk_x100": 0.0,
+          "sentences_over_train_max_x100": 5.331242649941199
+        }
+      },
+      "normalizer": null,
+      "eval_checkpoint_identity": [
+        {
+          "path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+          "checked": true,
+          "class_name": "RobertaTokenizerFast",
+          "mismatching_sentences": 0
+        },
+        {
+          "path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+          "checked": true,
+          "class_name": "RobertaTokenizerFast",
+          "mismatching_sentences": 0
+        },
+        {
+          "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+          "checked": true,
+          "class_name": "RobertaTokenizerFast",
+          "mismatching_sentences": 0
+        },
+        {
+          "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+          "checked": true,
+          "class_name": "RobertaTokenizerFast",
+          "mismatching_sentences": 0
+        }
+      ]
+    },
+    "bert-base-multilingual-cased": {
+      "path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-multilingual-cased",
+      "class_name": "BertTokenizerFast",
+      "init_kwargs": {
+        "do_lower_case": false,
+        "unk_token": "[UNK]",
+        "sep_token": "[SEP]",
+        "pad_token": "[PAD]",
+        "cls_token": "[CLS]",
+        "mask_token": "[MASK]",
+        "tokenize_chinese_chars": true,
+        "strip_accents": null,
+        "model_max_length": 512,
+        "special_tokens_map_file": null,
+        "name_or_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-multilingual-cased"
+      },
+      "stats": {
+        "stsb_vi": {
+          "n_sentences": 2488,
+          "tokens_per_sentence": 16.89549839228296,
+          "words_per_sentence": 13.55064308681672,
+          "tokens_per_word": 1.2468410749243637,
+          "unk_token": "[UNK]",
+          "unk_rate_x100": 0.004757826624797792,
+          "sentences_with_unk_x100": 0.08038585209003216,
+          "sentences_over_train_max_x100": 10.490353697749196
+        },
+        "stsb_test": {
+          "n_sentences": 2551,
+          "tokens_per_sentence": 13.868678949431596,
+          "words_per_sentence": 11.30733045864367,
+          "tokens_per_word": 1.2265210608424337,
+          "unk_token": "[UNK]",
+          "unk_rate_x100": 0.031091890669606263,
+          "sentences_with_unk_x100": 0.1960015680125441,
+          "sentences_over_train_max_x100": 6.3112504900039195
+        }
+      },
+      "normalizer": "BertNormalizer",
+      "diacritics": {
+        "non_ascii_letters_before": 31769,
+        "non_ascii_letters_after": 31769,
+        "distinct_vi_words_before": 2807,
+        "distinct_vi_words_after": 2807,
+        "words_in_collision_groups": 0,
+        "top_collision_groups": []
+      },
+      "slow_basic_tokenizer": {
+        "do_lower_case": false,
+        "strip_accents": null
+      },
+      "eval_checkpoint_identity": []
+    }
+  },
+  "examples": [
+    {
+      "original": "M\u1ed9t c\u00f4 g\u00e1i \u0111ang t\u1ea1o ki\u1ec3u t\u00f3c.",
+      "bert-base-uncased": {
+        "normalized": "mot co gai \u0111ang tao kieu toc.",
+        "tokens": [
+          "mo",
+          "##t",
+          "co",
+          "ga",
+          "##i",
+          "\u0111",
+          "##ang",
+          "tao",
+          "ki",
+          "##eu",
+          "to",
+          "##c",
+          "."
+        ],
+        "slow_basic_tokenize": [
+          "mot",
+          "co",
+          "gai",
+          "\u0111ang",
+          "tao",
+          "kieu",
+          "toc",
+          "."
+        ]
+      },
+      "roberta-base": {
+        "normalized": null,
+        "tokens": [
+          "M",
+          "\u00e1",
+          "\u00bb",
+          "\u013b",
+          "t",
+          "\u0120c",
+          "\u00c3\u00b4",
+          "\u0120g",
+          "\u00c3\u00a1",
+          "i",
+          "\u0120\u00c4",
+          "\u0133",
+          "ang",
+          "\u0120t",
+          "\u00e1",
+          "\u00ba",
+          "\u00a1",
+          "o",
+          "\u0120ki",
+          "\u00e1",
+          "\u00bb",
+          "\u0125",
+          "u",
+          "\u0120t",
+          "\u00c3\u00b3",
+          "c",
+          "."
+        ]
+      },
+      "bert-base-multilingual-cased": {
+        "normalized": "M\u1ed9t c\u00f4 g\u00e1i \u0111ang t\u1ea1o ki\u1ec3u t\u00f3c.",
+        "tokens": [
+          "M\u1ed9t",
+          "c\u00f4",
+          "g\u00e1i",
+          "\u0111ang",
+          "t\u1ea1o",
+          "ki\u1ec3u",
+          "t\u00f3",
+          "##c",
+          "."
+        ],
+        "slow_basic_tokenize": [
+          "M\u1ed9t",
+          "c\u00f4",
+          "g\u00e1i",
+          "\u0111ang",
+          "t\u1ea1o",
+          "ki\u1ec3u",
+          "t\u00f3c",
+          "."
+        ]
+      }
+    },
+    {
+      "original": "M\u1ed9t nh\u00f3m \u0111\u00e0n \u00f4ng ch\u01a1i b\u00f3ng \u0111\u00e1 tr\u00ean b\u00e3i bi\u1ec3n.",
+      "bert-base-uncased": {
+        "normalized": "mot nhom \u0111an ong choi bong \u0111a tren bai bien.",
+        "tokens": [
+          "mo",
+          "##t",
+          "nh",
+          "##om",
+          "\u0111",
+          "##an",
+          "on",
+          "##g",
+          "choi",
+          "bon",
+          "##g",
+          "\u0111",
+          "##a",
+          "tre",
+          "##n",
+          "bai",
+          "bien",
+          "."
+        ],
+        "slow_basic_tokenize": [
+          "mot",
+          "nhom",
+          "\u0111an",
+          "ong",
+          "choi",
+          "bong",
+          "\u0111a",
+          "tren",
+          "bai",
+          "bien",
+          "."
+        ]
+      },
+      "roberta-base": {
+        "normalized": null,
+        "tokens": [
+          "M",
+          "\u00e1",
+          "\u00bb",
+          "\u013b",
+          "t",
+          "\u0120n",
+          "h",
+          "\u00c3\u00b3",
+          "m",
+          "\u0120\u00c4",
+          "\u0133",
+          "\u00c3\u0142",
+          "n",
+          "\u0120\u00c3",
+          "\u00b4",
+          "ng",
+          "\u0120ch",
+          "\u00c6",
+          "\u00a1",
+          "i",
+          "\u0120b",
+          "\u00c3\u00b3",
+          "ng",
+          "\u0120\u00c4",
+          "\u0133",
+          "\u00c3\u00a1",
+          "\u0120tr",
+          "\u00c3\u00aa",
+          "n",
+          "\u0120b",
+          "\u00c3\u00a3",
+          "i",
+          "\u0120bi",
+          "\u00e1",
+          "\u00bb",
+          "\u0125",
+          "n",
+          "."
+        ]
+      },
+      "bert-base-multilingual-cased": {
+        "normalized": "M\u1ed9t nh\u00f3m \u0111\u00e0n \u00f4ng ch\u01a1i b\u00f3ng \u0111\u00e1 tr\u00ean b\u00e3i bi\u1ec3n.",
+        "tokens": [
+          "M\u1ed9t",
+          "nh\u00f3m",
+          "\u0111\u00e0n",
+          "\u00f4ng",
+          "ch\u01a1i",
+          "b\u00f3ng",
+          "\u0111\u00e1",
+          "tr\u00ean",
+          "b\u00e3i",
+          "bi\u1ec3n",
+          "."
+        ],
+        "slow_basic_tokenize": [
+          "M\u1ed9t",
+          "nh\u00f3m",
+          "\u0111\u00e0n",
+          "\u00f4ng",
+          "ch\u01a1i",
+          "b\u00f3ng",
+          "\u0111\u00e1",
+          "tr\u00ean",
+          "b\u00e3i",
+          "bi\u1ec3n",
+          "."
+        ]
+      }
+    },
+    {
+      "original": "M\u1ed9t ng\u01b0\u1eddi ph\u1ee5 n\u1eef \u0111ang \u0111o m\u1eaft c\u00e1 ch\u00e2n c\u1ee7a ng\u01b0\u1eddi ph\u1ee5 n\u1eef kh\u00e1c.",
+      "bert-base-uncased": {
+        "normalized": "mot nguoi phu nu \u0111ang \u0111o mat ca chan cua nguoi phu nu khac.",
+        "tokens": [
+          "mo",
+          "##t",
+          "ng",
+          "##uo",
+          "##i",
+          "ph",
+          "##u",
+          "nu",
+          "\u0111",
+          "##ang",
+          "\u0111",
+          "##o",
+          "mat",
+          "ca",
+          "chan",
+          "cu",
+          "##a",
+          "ng",
+          "##uo",
+          "##i",
+          "ph",
+          "##u",
+          "nu",
+          "k",
+          "##ha",
+          "##c",
+          "."
+        ],
+        "slow_basic_tokenize": [
+          "mot",
+          "nguoi",
+          "phu",
+          "nu",
+          "\u0111ang",
+          "\u0111o",
+          "mat",
+          "ca",
+          "chan",
+          "cua",
+          "nguoi",
+          "phu",
+          "nu",
+          "khac",
+          "."
+        ]
+      },
+      "roberta-base": {
+        "normalized": null,
+        "tokens": [
+          "M",
+          "\u00e1",
+          "\u00bb",
+          "\u013b",
+          "t",
+          "\u0120ng",
+          "\u00c6",
+          "\u00b0",
+          "\u00e1",
+          "\u00bb",
+          "\u013f",
+          "i",
+          "\u0120ph",
+          "\u00e1",
+          "\u00bb",
+          "\u00a5",
+          "\u0120n",
+          "\u00e1",
+          "\u00bb",
+          "\u00af",
+          "\u0120\u00c4",
+          "\u0133",
+          "ang",
+          "\u0120\u00c4",
+          "\u0133",
+          "o",
+          "\u0120m",
+          "\u00e1",
+          "\u00ba",
+          "\u00af",
+          "t",
+          "\u0120c",
+          "\u00c3\u00a1",
+          "\u0120ch",
+          "\u00c3\u00a2",
+          "n",
+          "\u0120c",
+          "\u00e1",
+          "\u00bb",
+          "\u00a7",
+          "a",
+          "\u0120ng",
+          "\u00c6",
+          "\u00b0",
+          "\u00e1",
+          "\u00bb",
+          "\u013f",
+          "i",
+          "\u0120ph",
+          "\u00e1",
+          "\u00bb",
+          "\u00a5",
+          "\u0120n",
+          "\u00e1",
+          "\u00bb",
+          "\u00af",
+          "\u0120kh",
+          "\u00c3\u00a1",
+          "c",
+          "."
+        ]
+      },
+      "bert-base-multilingual-cased": {
+        "normalized": "M\u1ed9t ng\u01b0\u1eddi ph\u1ee5 n\u1eef \u0111ang \u0111o m\u1eaft c\u00e1 ch\u00e2n c\u1ee7a ng\u01b0\u1eddi ph\u1ee5 n\u1eef kh\u00e1c.",
+        "tokens": [
+          "M\u1ed9t",
+          "ng\u01b0\u1eddi",
+          "ph\u1ee5",
+          "n\u1eef",
+          "\u0111ang",
+          "\u0111o",
+          "m\u1eaft",
+          "c\u00e1",
+          "ch\u00e2n",
+          "c\u1ee7a",
+          "ng\u01b0\u1eddi",
+          "ph\u1ee5",
+          "n\u1eef",
+          "kh\u00e1c",
+          "."
+        ],
+        "slow_basic_tokenize": [
+          "M\u1ed9t",
+          "ng\u01b0\u1eddi",
+          "ph\u1ee5",
+          "n\u1eef",
+          "\u0111ang",
+          "\u0111o",
+          "m\u1eaft",
+          "c\u00e1",
+          "ch\u00e2n",
+          "c\u1ee7a",
+          "ng\u01b0\u1eddi",
+          "ph\u1ee5",
+          "n\u1eef",
+          "kh\u00e1c",
+          "."
+        ]
+      }
+    }
+  ],
+  "key": {
+    "config_sha256": "f0a355c74c07090942d52659fea6daf673b11380669cdf1b402c91a26ea8d180",
+    "script_sha256": "55498f7f50c8dc0ec94039941af1c32a4b22b2dafef4663ab46e74d966ab54f5"
+  },
+  "config": "/AIClub_NAS/core_baotg/khang/CS221/code/configs/analysis_new_data.json",
+  "code": {
+    "commit": "78af262c5e08b180615d59589baa1f535c1d7f32",
+    "dirty": false
+  },
+  "utc_time": "2026-12-03T11:52:44+00:00"
+}

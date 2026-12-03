@@ -1,0 +1,125 @@
+2026-11-30 16:06:00,372 : ***** Transfer task : MR *****
+
+
+2026-11-30 16:06:00,488 : Generating sentence embeddings
+2026-11-30 16:06:14,141 : Generated sentence embeddings
+2026-11-30 16:06:14,142 : Training pytorch-MLP-nhid0-adam-bs64 with (inner) 10-fold cross-validation
+2026-11-30 16:10:25,305 : Best param found at split 1: l2reg = 0.01                 with score 81.82
+2026-11-30 16:14:32,134 : Best param found at split 2: l2reg = 0.01                 with score 82.0
+2026-11-30 16:18:56,453 : Best param found at split 3: l2reg = 0.001                 with score 81.99
+2026-11-30 16:23:28,129 : Best param found at split 4: l2reg = 0.0001                 with score 82.02
+2026-11-30 16:28:00,864 : Best param found at split 5: l2reg = 0.001                 with score 81.87
+2026-11-30 16:32:21,204 : Best param found at split 6: l2reg = 0.001                 with score 81.79
+2026-11-30 16:36:35,620 : Best param found at split 7: l2reg = 0.01                 with score 82.32
+2026-11-30 16:41:12,775 : Best param found at split 8: l2reg = 0.01                 with score 81.45
+2026-11-30 16:45:20,032 : Best param found at split 9: l2reg = 0.01                 with score 81.7
+2026-11-30 16:49:24,037 : Best param found at split 10: l2reg = 0.0001                 with score 81.92
+2026-11-30 16:49:29,743 : Dev acc : 81.89 Test acc : 81.04
+
+2026-11-30 16:49:29,760 : ***** Transfer task : CR *****
+
+
+2026-11-30 16:49:29,868 : Generating sentence embeddings
+2026-11-30 16:49:33,456 : Generated sentence embeddings
+2026-11-30 16:49:33,457 : Training pytorch-MLP-nhid0-adam-bs64 with (inner) 10-fold cross-validation
+2026-11-30 16:50:58,421 : Best param found at split 1: l2reg = 1e-05                 with score 88.08
+2026-11-30 16:52:26,861 : Best param found at split 2: l2reg = 0.01                 with score 88.31
+2026-11-30 16:53:54,039 : Best param found at split 3: l2reg = 0.001                 with score 88.11
+2026-11-30 16:55:17,737 : Best param found at split 4: l2reg = 1e-05                 with score 88.34
+2026-11-30 16:56:42,810 : Best param found at split 5: l2reg = 0.01                 with score 87.75
+2026-11-30 16:58:07,247 : Best param found at split 6: l2reg = 1e-05                 with score 87.76
+2026-11-30 16:59:40,077 : Best param found at split 7: l2reg = 0.001                 with score 87.93
+2026-11-30 17:01:04,626 : Best param found at split 8: l2reg = 1e-05                 with score 88.11
+2026-11-30 17:02:33,696 : Best param found at split 9: l2reg = 0.001                 with score 87.73
+2026-11-30 17:03:58,018 : Best param found at split 10: l2reg = 0.001                 with score 88.14
+2026-11-30 17:03:59,701 : Dev acc : 88.03 Test acc : 87.74
+
+2026-11-30 17:03:59,706 : ***** Transfer task : MPQA *****
+
+
+2026-11-30 17:04:00,025 : Generating sentence embeddings
+2026-11-30 17:04:03,630 : Generated sentence embeddings
+2026-11-30 17:04:03,631 : Training pytorch-MLP-nhid0-adam-bs64 with (inner) 10-fold cross-validation
+2026-11-30 17:08:13,367 : Best param found at split 1: l2reg = 0.01                 with score 87.74
+2026-11-30 17:12:23,393 : Best param found at split 2: l2reg = 0.01                 with score 87.57
+2026-11-30 17:16:24,387 : Best param found at split 3: l2reg = 0.001                 with score 87.35
+2026-11-30 17:20:54,725 : Best param found at split 4: l2reg = 0.01                 with score 87.54
+2026-11-30 17:25:35,464 : Best param found at split 5: l2reg = 0.01                 with score 87.61
+2026-11-30 17:30:26,428 : Best param found at split 6: l2reg = 0.001                 with score 87.57
+2026-11-30 17:35:18,132 : Best param found at split 7: l2reg = 0.001                 with score 87.71
+2026-11-30 17:39:48,045 : Best param found at split 8: l2reg = 0.0001                 with score 87.45
+2026-11-30 17:44:11,834 : Best param found at split 9: l2reg = 1e-05                 with score 87.69
+2026-11-30 17:48:27,390 : Best param found at split 10: l2reg = 1e-05                 with score 87.6
+2026-11-30 17:48:34,324 : Dev acc : 87.58 Test acc : 86.94
+
+2026-11-30 17:48:34,333 : ***** Transfer task : SUBJ *****
+
+
+2026-11-30 17:48:34,773 : Generating sentence embeddings
+2026-11-30 17:48:48,232 : Generated sentence embeddings
+2026-11-30 17:48:48,233 : Training pytorch-MLP-nhid0-adam-bs64 with (inner) 10-fold cross-validation
+2026-11-30 17:52:49,783 : Best param found at split 1: l2reg = 0.001                 with score 93.34
+2026-11-30 17:57:10,740 : Best param found at split 2: l2reg = 1e-05                 with score 93.72
+2026-11-30 18:01:24,013 : Best param found at split 3: l2reg = 0.001                 with score 93.88
+2026-11-30 18:05:23,457 : Best param found at split 4: l2reg = 0.001                 with score 93.89
+2026-11-30 18:09:30,323 : Best param found at split 5: l2reg = 0.001                 with score 93.63
+2026-11-30 18:13:40,060 : Best param found at split 6: l2reg = 0.0001                 with score 93.69
+2026-11-30 18:18:09,236 : Best param found at split 7: l2reg = 0.0001                 with score 93.77
+2026-11-30 18:22:36,446 : Best param found at split 8: l2reg = 0.0001                 with score 93.67
+2026-11-30 18:27:06,355 : Best param found at split 9: l2reg = 0.0001                 with score 93.69
+2026-11-30 18:31:36,304 : Best param found at split 10: l2reg = 0.001                 with score 93.67
+2026-11-30 18:31:42,613 : Dev acc : 93.7 Test acc : 93.28
+
+2026-11-30 18:31:42,631 : ***** Transfer task : SST Binary classification *****
+
+
+2026-11-30 18:31:43,044 : Computing embedding for train
+2026-11-30 18:32:29,995 : Computed train embeddings
+2026-11-30 18:32:29,995 : Computing embedding for dev
+2026-11-30 18:32:30,946 : Computed dev embeddings
+2026-11-30 18:32:30,946 : Computing embedding for test
+2026-11-30 18:32:32,931 : Computed test embeddings
+2026-11-30 18:32:32,931 : Training pytorch-MLP-nhid0-adam-bs64 with standard validation..
+2026-11-30 18:35:41,465 : [('reg:1e-05', 85.67), ('reg:0.0001', 85.67), ('reg:0.001', 85.89), ('reg:0.01', 85.09)]
+2026-11-30 18:35:41,466 : Validation : best param found is reg = 0.001 with score             85.89
+2026-11-30 18:35:41,466 : Evaluating...
+2026-11-30 18:36:24,542 : 
+Dev acc : 85.89 Test acc : 86.6 for             SST Binary classification
+
+2026-11-30 18:36:24,641 : ***** Transfer task : TREC *****
+
+
+2026-11-30 18:36:28,477 : Computed train embeddings
+2026-11-30 18:36:28,748 : Computed test embeddings
+2026-11-30 18:36:28,749 : Training pytorch-MLP-nhid0-adam-bs64 with 10-fold cross-validation
+2026-11-30 18:39:47,164 : [('reg:1e-05', 78.32), ('reg:0.0001', 78.3), ('reg:0.001', 78.32), ('reg:0.01', 77.68)]
+2026-11-30 18:39:47,165 : Cross-validation : best param found is reg = 1e-05             with score 78.32
+2026-11-30 18:39:47,165 : Evaluating...
+2026-11-30 18:39:52,273 : 
+Dev acc : 78.32 Test acc : 84.6             for TREC
+
+2026-11-30 18:39:52,279 : ***** Transfer task : MRPC *****
+
+
+2026-11-30 18:39:55,148 : Computing embedding for train
+2026-11-30 18:40:04,950 : Computed train embeddings
+2026-11-30 18:40:04,950 : Computing embedding for test
+2026-11-30 18:40:09,204 : Computed test embeddings
+2026-11-30 18:40:09,234 : Training pytorch-MLP-nhid0-adam-bs64 with 10-fold cross-validation
+2026-11-30 18:41:45,269 : [('reg:1e-05', 75.07), ('reg:0.0001', 75.1), ('reg:0.001', 75.1), ('reg:0.01', 75.17)]
+2026-11-30 18:41:45,270 : Cross-validation : best param found is reg = 0.01             with score 75.17
+2026-11-30 18:41:45,270 : Evaluating...
+2026-11-30 18:41:47,862 : Dev acc : 75.17 Test acc 73.68; Test F1 80.88 for MRPC.
+
+------ test ------
++-------+-------+-------+-------+-------+--------------+-----------------+------+
+| STS12 | STS13 | STS14 | STS15 | STS16 | STSBenchmark | SICKRelatedness | Avg. |
++-------+-------+-------+-------+-------+--------------+-----------------+------+
+|  0.00 |  0.00 |  0.00 |  0.00 |  0.00 |     0.00     |       0.00      | 0.00 |
++-------+-------+-------+-------+-------+--------------+-----------------+------+
++-------+-------+-------+-------+-------+-------+-------+-------+
+|   MR  |   CR  |  SUBJ |  MPQA |  SST2 |  TREC |  MRPC |  Avg. |
++-------+-------+-------+-------+-------+-------+-------+-------+
+| 81.04 | 87.74 | 93.28 | 86.94 | 86.60 | 84.60 | 73.68 | 84.84 |
++-------+-------+-------+-------+-------+-------+-------+-------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base {"MR": "81.04", "CR": "87.74", "SUBJ": "93.28", "MPQA": "86.94", "SST2": "86.60", "TREC": "84.60", "MRPC": "73.68", "Avg.": "84.84"}

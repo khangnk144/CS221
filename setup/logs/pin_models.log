@@ -1,0 +1,22 @@
+2026-11-30 13:15:39,802 INFO get https://huggingface.co/google/bert_uncased_L-2_H-128_A-2/resolve/30b0a37ccaaa32f332884b96992754e246e48c5f/pytorch_model.bin (17743809 bytes)
+2026-11-30 13:15:41,597 INFO pinned google/bert_uncased_L-2_H-128_A-2 @ 30b0a37ccaaa32f332884b96992754e246e48c5f: ['config.json', 'pytorch_model.bin', 'vocab.txt']
+2026-11-30 13:15:42,362 INFO get https://huggingface.co/google/bert_uncased_L-4_H-256_A-4/resolve/387825ce42dbb39b87911cdf8e383ee3b25184f8/pytorch_model.bin (45088961 bytes)
+2026-11-30 13:15:45,071 INFO pinned google/bert_uncased_L-4_H-256_A-4 @ 387825ce42dbb39b87911cdf8e383ee3b25184f8: ['config.json', 'pytorch_model.bin', 'vocab.txt']
+2026-11-30 13:15:45,850 INFO get https://huggingface.co/google/bert_uncased_L-4_H-512_A-8/resolve/606e4d55252882ac25ba1f1d1a182075830f5a90/pytorch_model.bin (116252865 bytes)
+2026-11-30 13:15:54,290 INFO pinned google/bert_uncased_L-4_H-512_A-8 @ 606e4d55252882ac25ba1f1d1a182075830f5a90: ['config.json', 'pytorch_model.bin', 'vocab.txt']
+2026-11-30 13:15:55,045 INFO get https://huggingface.co/google/bert_uncased_L-8_H-512_A-8/resolve/53b17ea0d90728ac770dfd13fcb3abdc75e4f4bf/pytorch_model.bin (166705698 bytes)
+2026-11-30 13:16:01,671 INFO pinned google/bert_uncased_L-8_H-512_A-8 @ 53b17ea0d90728ac770dfd13fcb3abdc75e4f4bf: ['config.json', 'pytorch_model.bin', 'vocab.txt']
+2026-11-30 13:16:02,690 INFO get https://huggingface.co/distilroberta-base/resolve/fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b/pytorch_model.bin (331070498 bytes)
+2026-11-30 13:16:17,978 INFO pinned distilroberta-base @ fb53ab8802853c8e4fbdbcd0529f21fc6f459b2b: ['config.json', 'pytorch_model.bin', 'vocab.json', 'merges.txt', 'tokenizer.json', 'tokenizer_config.json']
+2026-11-30 13:16:18,977 INFO get https://huggingface.co/bert-large-uncased/resolve/6da4b6a26a1877e173fca3225479512db81a5e5b/pytorch_model.bin (1344997306 bytes)
+2026-11-30 13:17:02,707 INFO pinned bert-large-uncased @ 6da4b6a26a1877e173fca3225479512db81a5e5b: ['config.json', 'pytorch_model.bin', 'vocab.txt', 'tokenizer.json', 'tokenizer_config.json']
+2026-11-30 13:17:03,543 INFO get https://huggingface.co/voidism/diffcse-bert-base-uncased-trans/resolve/77046440b79536bb8d37842cf86034f69a8577bd/pytorch_model.bin (1245026652 bytes)
+2026-11-30 13:18:24,589 INFO pinned voidism/diffcse-bert-base-uncased-trans @ 77046440b79536bb8d37842cf86034f69a8577bd: ['config.json', 'pytorch_model.bin', 'vocab.txt']
+2026-11-30 13:18:25,633 INFO get https://huggingface.co/voidism/diffcse-roberta-base-trans/resolve/dbb7e08e18ee620b97dd1702f626bc54b277ba94/pytorch_model.bin (1487809454 bytes)
+2026-11-30 13:20:11,401 INFO pinned voidism/diffcse-roberta-base-trans @ dbb7e08e18ee620b97dd1702f626bc54b277ba94: ['config.json', 'pytorch_model.bin', 'vocab.json', 'merges.txt', 'tokenizer_config.json', 'special_tokens_map.json']
+2026-11-30 13:20:12,327 INFO get https://huggingface.co/royokong/unsup-PromptBERT/resolve/28293905ecad4140f96be6495c1415ab8fffe907/pytorch_model.bin (440380809 bytes)
+2026-11-30 13:20:47,463 INFO pinned royokong/unsup-PromptBERT @ 28293905ecad4140f96be6495c1415ab8fffe907: ['config.json', 'pytorch_model.bin', 'vocab.txt']
+2026-11-30 13:20:50,868 INFO get https://huggingface.co/bert-base-multilingual-cased/resolve/3f076fdb1ab68d5b2880cb87a0886f315b8146f8/pytorch_model.bin (714314041 bytes)
+2026-11-30 13:21:55,750 INFO pinned bert-base-multilingual-cased @ 3f076fdb1ab68d5b2880cb87a0886f315b8146f8: ['config.json', 'pytorch_model.bin', 'vocab.txt', 'tokenizer.json', 'tokenizer_config.json']
+2026-11-30 13:21:58,883 INFO get https://huggingface.co/distilbert-base-multilingual-cased/resolve/45c032ab32cc946ad88a166f7cb282f58c753c2e/pytorch_model.bin (541808922 bytes)
+2026-11-30 13:22:32,968 INFO pinned distilbert-base-multilingual-cased @ 45c032ab32cc946ad88a166f7cb282f58c753c2e: ['config.json', 'pytorch_model.bin', 'vocab.txt', 'tokenizer.json', 'tokenizer_config.json']

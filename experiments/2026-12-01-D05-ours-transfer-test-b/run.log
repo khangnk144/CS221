@@ -1,0 +1,9 @@
+[eval] D01_simcse_roberta (/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out, cls_before_pooler) start 2026-12-01T14:27:50+00:00
+[eval] D01_simcse_roberta done; table:
++-------+-------+-------+-------+-------+-------+-------+-------+
+|   MR  |   CR  |  SUBJ |  MPQA |  SST2 |  TREC |  MRPC |  Avg. |
++-------+-------+-------+-------+-------+-------+-------+-------+
+| 82.33 | 88.42 | 93.78 | 87.49 | 88.52 | 88.80 | 73.33 | 86.10 |
++-------+-------+-------+-------+-------+-------+-------+-------+
+/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out {"MR": "82.33", "CR": "88.42", "SUBJ": "93.78", "MPQA": "87.49", "SST2": "88.52", "TREC": "88.80", "MRPC": "73.33", "Avg.": "86.10"}
+[eval] finished 2026-12-01T18:19:26+00:00

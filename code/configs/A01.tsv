@@ -1,0 +1,7 @@
+key	model	pooler	paper_avg
+bert_first_last	bert-base-uncased	avg_first_last	56.70
+simcse_bert	princeton-nlp/unsup-simcse-bert-base-uncased	cls_before_pooler	76.25
+diffcse_bert	voidism/diffcse-bert-base-uncased-sts	cls_before_pooler	78.49
+roberta_first_last	roberta-base	avg_first_last	56.57
+simcse_roberta	princeton-nlp/unsup-simcse-roberta-base	cls_before_pooler	76.57
+diffcse_roberta	voidism/diffcse-roberta-base-sts	cls_before_pooler	78.21

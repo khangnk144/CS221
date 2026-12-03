@@ -1,0 +1,20 @@
+
+### 2026-11-30T19:12:23+00:00 /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python encode.py --model /AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased --pooler avg_first_last --input /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/sentences.txt --output /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/bert_first_last_avg_first_last_149ac5e362b5.npy
+2026-11-30 19:12:27,039 INFO encode: Load model và tokenizer từ thư mục local /AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+huggingface/tokenizers: The current process just got forked, after parallelism has already been used. Disabling parallelism to avoid deadlocks...
+To disable this warning, you can either:
+	- Avoid using `tokenizers` before the fork if possible
+	- Explicitly set the environment variable TOKENIZERS_PARALLELISM=(true | false)
+2026-11-30 19:12:39,913 INFO encode: Đã ghi 2761 vector -> /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/bert_first_last_avg_first_last_149ac5e362b5.npy
+
+### 2026-11-30T19:12:40+00:00 /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python analysis_retrieval.py --vectors /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/bert_first_last_avg_first_last_149ac5e362b5.npy --config /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/config_A15_public.json --out /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/retrieval_bert_first_last.json
+{"main": [74.23, 91.75, 94.85], "row_level": [61.34, 89.18, 93.3]}
+
+### 2026-11-30T19:12:41+00:00 /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python analysis_align_uniform.py --vectors /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/bert_first_last_avg_first_last_149ac5e362b5.npy --config /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/config_A15_public.json --out /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/align_uniform_bert_first_last.json
+alignment(>4) 0.1716, alignment(=5) 0.1609, uniformity -1.4681
+
+### 2026-11-30T19:12:45+00:00 /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python plot_cosine_dist.py compute --vectors /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/vectors/bert_first_last_avg_first_last_149ac5e362b5.npy --config /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/config_A15_public.json --out /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A15-public-analysis/outputs/cosine_bert_first_last.json

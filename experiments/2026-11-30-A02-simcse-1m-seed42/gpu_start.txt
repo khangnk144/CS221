@@ -1,0 +1,7 @@
+index, name, memory.used [MiB], memory.total [MiB]
+0, Tesla P40, 10265 MiB, 23040 MiB
+1, Tesla P40, 16795 MiB, 23040 MiB
+2, Quadro RTX 8000, 43149 MiB, 49152 MiB
+3, Tesla P40, 11183 MiB, 23040 MiB
+4, Tesla P40, 8255 MiB, 23040 MiB
+5, Quadro RTX 8000, 33033 MiB, 49152 MiB

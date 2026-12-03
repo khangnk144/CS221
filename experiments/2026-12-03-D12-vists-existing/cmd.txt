@@ -1,0 +1,5 @@
+### 2026-12-03T10:30:17+00:00 host=<host> CUDA_VISIBLE_DEVICES=4
+4, Tesla P40, 5839 MiB, 23040 MiB
+code commit: f0080fe5f7918fb8f6aae32d6a241956842250da dirty=0
+env: /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python (1.7.1+cu110 4.2.1)
+cmd: cd /AIClub_NAS/core_baotg/khang/CS221/code/scripts && /AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python eval_vists.py --config /AIClub_NAS/core_baotg/khang/CS221/code/configs/D12_vists_existing.json --exp-dir /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D12-vists-existing 

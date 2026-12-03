@@ -1,0 +1,36 @@
+{
+  "_doc": "D12: 1,000,000 câu tiếng Việt từ Wikipedia (dump viwiki 20261201) cho huấn luyện tiếng Việt (không chạy), bắt chước wiki1m_for_simcse.txt (một câu một dòng, lấy ngẫu nhiên từ toàn bộ wiki). Đọc bởi scripts/make_vi_data.py. Không tách từ (mBERT dùng WordPiece). Ngân sách 1M câu.",
+  "dump": {
+    "url": "https://dumps.wikimedia.org/viwiki/20261201/viwiki-20261201-pages-articles.xml.bz2",
+    "path": "/AIClub_NAS/core_baotg/khang/CS221/data/raw/viwiki/20261201/viwiki-20261201-pages-articles.xml.bz2",
+    "sha1": "d0b4849bfc788fb144d90d95a09858eb7940dc7e",
+    "bytes": 1172940880
+  },
+  "wikiextractor_python": "/AIClub_NAS/core_baotg/khang/envs/cs221-vidata/bin/python",
+  "wikiextractor_args": ["--json", "--no-templates", "--processes", "16", "-b", "10M"],
+  "work_dir": "/AIClub_NAS/core_baotg/khang/CS221/data/vi/work/viwiki-20261201",
+  "out_file": "/AIClub_NAS/core_baotg/khang/CS221/data/vi/wiki1m_vi/v1/wiki1m_vi.txt",
+  "workers": 16,
+  "seed": 42,
+  "n_sentences": 1000000,
+  "n_show": 20,
+  "skip_title_substrings": ["(định hướng)"],
+  "split": {
+    "_doc": "Tách câu: sau [.!?…] (+ dấu đóng ngoặc/nháy) và khoảng trắng, nếu ký tự chữ kế tiếp (bỏ qua dấu mở ngoặc/nháy) là chữ hoa hoặc số; không tách nếu từ đứng trước dấu chấm là chữ cái đơn (viết tắt tên, 'H.') hoặc nằm trong abbreviations.",
+    "abbreviations": ["TP.", "Tp.", "TS.", "ThS.", "Th.S.", "PGS.", "GS.", "BS.", "KS.", "NXB.", "Mr.", "Mrs.", "Ms.", "Dr.", "St.", "Jr.", "Sr.", "Prof.", "Gen.", "Col.", "Capt.", "Lt.", "Sgt.", "Mt.", "Ft.", "No.", "Vol.", "vs.", "Co.", "Inc.", "Ltd.", "tr.", "Tr.", "cf.", "ca.", "c."]
+  },
+  "filters": {
+    "min_tokens": 5,
+    "max_tokens": 80,
+    "min_chars": 20,
+    "max_chars": 500,
+    "end_chars": ".!?…",
+    "trailing_closers": "\"”’»)'",
+    "openers": "\"“‘«('",
+    "reject_chars": "{}|[]<>=\\_^~*#",
+    "reject_substrings": ["http", "www.", "&lt;", "&gt;", "&amp;", "&nbsp;", "Tập tin:", "File:", "Hình:", "Thể loại:", "Category:"],
+    "min_letter_ratio": 0.6,
+    "min_vi_token_ratio": 0.3,
+    "_vi_token_doc": "tỉ lệ token có ít nhất một chữ Latin ngoài ASCII (dấu tiếng Việt, đ) trên tổng số token; loại câu tiếng nước ngoài / danh sách tên riêng"
+  }
+}

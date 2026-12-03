@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+diffcse/data/text/
+diffcse/data/._*
+promptbert/data/

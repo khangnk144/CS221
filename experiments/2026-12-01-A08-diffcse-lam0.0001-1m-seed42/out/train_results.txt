@@ -1,0 +1,3 @@
+epoch = 2.0
+train_runtime = 32772.7608
+train_samples_per_second = 0.954

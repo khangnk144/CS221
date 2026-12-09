@@ -1,0 +1,51 @@
+{
+ "run_id": "C12",
+ "spec": {
+  "method": "SimCSE + neg delete",
+  "tables": "15",
+  "use": "simcse",
+  "changes": {
+   "train_file": "/AIClub_NAS/core_baotg/khang/CS221/data/aug1m/v1/wiki1m_neg_delete15.csv",
+   "batchnorm": false
+  }
+ },
+ "args": {
+  "model_name_or_path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/bert-base-uncased",
+  "generator_name": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/distilbert-base-uncased",
+  "train_file": "/AIClub_NAS/core_baotg/khang/CS221/data/aug1m/v1/wiki1m_neg_delete15.csv",
+  "num_train_epochs": "2",
+  "per_device_train_batch_size": "64",
+  "learning_rate": "7e-6",
+  "max_seq_length": "32",
+  "evaluation_strategy": "steps",
+  "eval_steps": "125",
+  "metric_for_best_model": "stsb_spearman",
+  "load_best_model_at_end": null,
+  "pooler_type": "cls",
+  "mlp_only_train": null,
+  "temp": "0.05",
+  "batchnorm": false,
+  "lambda_weight": "0",
+  "masking_ratio": "0.30",
+  "fp16": null,
+  "seed": "42",
+  "do_train": null,
+  "do_eval": null,
+  "overwrite_output_dir": null,
+  "logging_first_step": null,
+  "skip_rtd": null
+ },
+ "commit": "b4ba202fd4090d2d8bce1e566fd63c55e5e03d92",
+ "slot": "rtx2",
+ "train_file_provenance": {
+  "path": "/AIClub_NAS/core_baotg/khang/CS221/data/aug1m/v1/wiki1m_neg_delete15.csv",
+  "sha256": "820f7fd4e4e980213b00e9cdd3dc76d4b2e01bd0c5284788ba60cb2ee433858f",
+  "rows_splitlines": 1000002,
+  "bytes": 333704914,
+  "measured_utc": "2026-12-01T17:01:31+00:00"
+ },
+ "env": "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse",
+ "env_freeze": "/AIClub_NAS/core_baotg/khang/CS221/setup/requirements-cs221-diffcse.freeze.txt",
+ "driver": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-04-C12-simcse-neg-delete15-1m-seed42/run_one.sh",
+ "prepared_utc": "2026-12-04T02:31:17+00:00"
+}

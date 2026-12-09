@@ -1,6 +1,6 @@
 # Checkpoints
 
-Model weights are **not stored in this git repository**. The trained checkpoints total about 7 GB, and every file is larger than GitHub's 100 MB file limit. This page lists:
+Model weights are **not stored in this git repository**. The trained checkpoints total about 8.6 GB, and every file is larger than GitHub's 100 MB file limit. This page lists:
 
 - the trained checkpoints that still exist on the training server;
 - where to host them;
@@ -16,6 +16,7 @@ Only the runs that the report evaluates on test sets were trained with `keep_ckp
 - **D01** – SimCSE-RoBERTa
 - **D02** – DiffCSE-RoBERTa
 - **D03** – DiffCSE-BERT, transfer config
+- **D04** – DiffCSE-RoBERTa, transfer config (used by the perturbation probe, PRB)
 
 For every other run, the weights were deleted after its dev metrics were written (`run_one.sh`, `KEEP_CKPT=0`). Their numbers come from `experiments/<run>/out/eval_results.txt`.
 
@@ -43,6 +44,7 @@ The table below was generated from the files on the training server by the scrip
 | D03 | DiffCSE (transfer) | full train.py checkpoint at best STS-B dev step | `experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out/pytorch_model.bin` | 1,245,028,700 | `6461ddf1287bcb58d665e878f7026317d8b31a0f4d604661e96236c5d078e192` |
 | D01 | SimCSE | full train.py checkpoint at best STS-B dev step | `experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out/pytorch_model.bin` | 1,487,812,597 | `56e373442d7ad868934a6b1b8142fb63f44794b67f10f47365d320805bedddd0` |
 | D02 | DiffCSE | full train.py checkpoint at best STS-B dev step | `experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out/pytorch_model.bin` | 1,487,812,597 | `7d6965f69c40b82d4f7fa5d2ffd23b4837c3453fe90168bf62df6744eb839c58` |
+| D04 | DiffCSE (transfer) | full train.py checkpoint at best STS-B dev step | `experiments/2026-12-04-D04-diffcse-roberta-base-gen-distilroberta-base-lr3e-6-mask0.15-lam0.05-bs128-1m-seed42/out/pytorch_model.bin` | 1,487,812,597 | `c412d511b6e80645b7bfc307edd6bb17773ea569f6e144cdbde12ab5dfd8d207` |
 <!-- END CHECKPOINT TABLE -->
 
 What each run is:
@@ -52,8 +54,9 @@ What each run is:
 - **D01**: SimCSE-RoBERTa. roberta-base, lr 1e-5. STS test avg 76.90.
 - **D02**: DiffCSE-RoBERTa. Generator distilroberta-base, lr 1e-5, mask 0.20. STS test avg 75.97.
 - **D03**: DiffCSE-BERT with the paper's transfer configuration (lr 2e-6, mask 0.15, λ 0.05). STS test avg 74.45; transfer test avg 86.71.
+- **D04**: DiffCSE-RoBERTa with the transfer configuration (generator distilroberta-base, lr 3e-6, mask 0.15, λ 0.05, batch 128). STS test avg 76.63; its transfer test was not run.
 
-All runs used the full 1M-sentence budget, 2 epochs, batch 64, seed 42 and fp16. The STS numbers are from `experiments/<run>/eval_sts_test.log`, and the transfer number from `experiments/2026-12-01-D05-ours-transfer-test-a/D03_diffcse_bert_trans.transfer.log`.
+All runs used the full 1M-sentence budget, 2 epochs, seed 42 and fp16, with batch 64 (D04: batch 128). The STS numbers are from `experiments/<run>/eval_sts_test.log`, and the transfer number from `experiments/2026-12-01-D05-ours-transfer-test-a/D03_diffcse_bert_trans.transfer.log`.
 
 ### Recommended host: Hugging Face Hub (one model repo per checkpoint)
 
@@ -76,6 +79,8 @@ hf upload <hf-user>/cs221-diffcse-roberta-base-1m-D02 \
     experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out . --repo-type model
 hf upload <hf-user>/cs221-diffcse-bert-base-trans-1m-D03 \
     experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out . --repo-type model
+hf upload <hf-user>/cs221-diffcse-roberta-base-trans-1m-D04 \
+    experiments/2026-12-04-D04-diffcse-roberta-base-gen-distilroberta-base-lr3e-6-mask0.15-lam0.05-bs128-1m-seed42/out . --repo-type model
 ```
 
 `hf upload` creates the repo if it does not exist. With older huggingface_hub versions, use `huggingface-cli upload` / `huggingface-cli download` / `huggingface-cli login` instead. Add `--private` to keep it private until the course is graded. After uploading, compare the sha256 in the table with the "SHA256" shown on the Hub file page.
@@ -88,14 +93,14 @@ python code/scripts/strip_ckpt.py experiments/2026-11-30-A02-simcse-1m-seed42/ou
 
 ### Restoring the checkpoints into this clone
 
-The eval configs point to `experiments/<run>/out` (A02, D01, D02, D03) and `experiments/<A05 run>/ckpt_stripped` (A05). Download the files back to those exact folders:
+The eval configs point to `experiments/<run>/out` (A02, D01, D02, D03, D04) and `experiments/<A05 run>/ckpt_stripped` (A05). Download the files back to those exact folders:
 
 ```bash
 hf download <hf-user>/cs221-diffcse-bert-base-1m-A05-encoder \
     --local-dir experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped
 hf download <hf-user>/cs221-simcse-bert-base-1m-A02 \
     --local-dir experiments/2026-11-30-A02-simcse-1m-seed42/out
-# ... same for D01, D02, D03
+# ... same for D01, D02, D03, D04
 sha256sum experiments/*/out/pytorch_model.bin experiments/*/ckpt_stripped/pytorch_model.bin   # compare with the table
 ```
 
@@ -112,6 +117,7 @@ Hosted links (fill in after uploading):
 | D01 | `https://huggingface.co/<hf-user>/cs221-simcse-roberta-base-1m-D01` |
 | D02 | `https://huggingface.co/<hf-user>/cs221-diffcse-roberta-base-1m-D02` |
 | D03 | `https://huggingface.co/<hf-user>/cs221-diffcse-bert-base-trans-1m-D03` |
+| D04 | `https://huggingface.co/<hf-user>/cs221-diffcse-roberta-base-trans-1m-D04` |
 
 ## Public checkpoints we evaluated (not ours)
 
@@ -119,10 +125,10 @@ These are fetched at a pinned revision, with every file's size and sha256 checke
 
 | Model | Used in | Revision | Link |
 |---|---|---|---|
-| `voidism/diffcse-bert-base-uncased-sts` | A01, A15, D11, D12 | `ea605f716bd57f97407640374487c2c9effc94af` | https://huggingface.co/voidism/diffcse-bert-base-uncased-sts/tree/ea605f716bd57f97407640374487c2c9effc94af |
-| `voidism/diffcse-roberta-base-sts` | A01, D11, D12 | `86997f384192a00b3fdc451cf1d2ec47d32fa138` | https://huggingface.co/voidism/diffcse-roberta-base-sts/tree/86997f384192a00b3fdc451cf1d2ec47d32fa138 |
-| `voidism/diffcse-bert-base-uncased-trans` | D05, D11 | `77046440b79536bb8d37842cf86034f69a8577bd` | https://huggingface.co/voidism/diffcse-bert-base-uncased-trans/tree/77046440b79536bb8d37842cf86034f69a8577bd |
-| `voidism/diffcse-roberta-base-trans` | D05, D11 | `dbb7e08e18ee620b97dd1702f626bc54b277ba94` | https://huggingface.co/voidism/diffcse-roberta-base-trans/tree/dbb7e08e18ee620b97dd1702f626bc54b277ba94 |
-| `princeton-nlp/unsup-simcse-bert-base-uncased` | A01, C17, A15, D11, D12 | `218baf6bc48c463a53f5b4e1c568299537fab124` | https://huggingface.co/princeton-nlp/unsup-simcse-bert-base-uncased/tree/218baf6bc48c463a53f5b4e1c568299537fab124 |
-| `princeton-nlp/unsup-simcse-roberta-base` | A01, C17, D11, D12 | `db28710348cf9f33a2be25c505f98f0fbbbfe768` | https://huggingface.co/princeton-nlp/unsup-simcse-roberta-base/tree/db28710348cf9f33a2be25c505f98f0fbbbfe768 |
+| `voidism/diffcse-bert-base-uncased-sts` | A01, A15, D11, D12, PRB | `ea605f716bd57f97407640374487c2c9effc94af` | https://huggingface.co/voidism/diffcse-bert-base-uncased-sts/tree/ea605f716bd57f97407640374487c2c9effc94af |
+| `voidism/diffcse-roberta-base-sts` | A01, D11, D12, PRB | `86997f384192a00b3fdc451cf1d2ec47d32fa138` | https://huggingface.co/voidism/diffcse-roberta-base-sts/tree/86997f384192a00b3fdc451cf1d2ec47d32fa138 |
+| `voidism/diffcse-bert-base-uncased-trans` | D05, D11, PRB | `77046440b79536bb8d37842cf86034f69a8577bd` | https://huggingface.co/voidism/diffcse-bert-base-uncased-trans/tree/77046440b79536bb8d37842cf86034f69a8577bd |
+| `voidism/diffcse-roberta-base-trans` | D05, D11, PRB | `dbb7e08e18ee620b97dd1702f626bc54b277ba94` | https://huggingface.co/voidism/diffcse-roberta-base-trans/tree/dbb7e08e18ee620b97dd1702f626bc54b277ba94 |
+| `princeton-nlp/unsup-simcse-bert-base-uncased` | A01, C17, A15, D11, D12, PRB | `218baf6bc48c463a53f5b4e1c568299537fab124` | https://huggingface.co/princeton-nlp/unsup-simcse-bert-base-uncased/tree/218baf6bc48c463a53f5b4e1c568299537fab124 |
+| `princeton-nlp/unsup-simcse-roberta-base` | A01, C17, D11, D12, PRB | `db28710348cf9f33a2be25c505f98f0fbbbfe768` | https://huggingface.co/princeton-nlp/unsup-simcse-roberta-base/tree/db28710348cf9f33a2be25c505f98f0fbbbfe768 |
 | `royokong/unsup-PromptBERT` (extra baseline, not in the report) | D06, D11, D12 | `28293905ecad4140f96be6495c1415ab8fffe907` | https://huggingface.co/royokong/unsup-PromptBERT/tree/28293905ecad4140f96be6495c1415ab8fffe907 |

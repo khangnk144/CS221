@@ -1,0 +1,3 @@
+nvidia-smi   # pick a free P40 (0, 1, 3 or 4); never 2/5
+screen -ls | grep cs221_probe; pgrep -fa probe_perturbation   # must be empty (no duplicate)
+screen -dmS cs221_probe bash /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-09-PRB-perturbation-probe/run.sh <GPU>

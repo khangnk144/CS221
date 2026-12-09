@@ -1,0 +1,38 @@
+{
+ "run_id": "C12",
+ "state": "done",
+ "note": "ok",
+ "time_utc": "2026-12-04T13:37:08+00:00",
+ "host": "<host>",
+ "gpu": "rtx2-cuda2",
+ "expected_steps": 31252,
+ "global_step": 31252,
+ "best_metric": 0.5182568060531296,
+ "best_model_checkpoint": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-04-C12-simcse-neg-delete15-1m-seed42/out",
+ "train_results.txt": {
+  "epoch": "2.0",
+  "train_runtime": "36974.6809",
+  "train_samples_per_second": "0.845"
+ },
+ "eval_results.txt": {
+  "epoch": "2.0",
+  "eval_CR": "86.11",
+  "eval_MPQA": "85.0",
+  "eval_MR": "80.78",
+  "eval_MRPC": "70.53",
+  "eval_SST2": "85.32",
+  "eval_SUBJ": "94.74",
+  "eval_TREC": "80.1",
+  "eval_avg_sts": "0.5526855612314419",
+  "eval_avg_transfer": "83.22571428571428",
+  "eval_sickr_spearman": "0.5871143164097542",
+  "eval_stsb_spearman": "0.5182568060531296"
+ },
+ "steps_per_sec_incl_eval": 0.845,
+ "steps_per_sec_note": "transformers 4.2.1 reports steps/sec incl. eval under the name train_samples_per_second",
+ "peak_vram_mib": 48328,
+ "peak_vram_files": [
+  "vram_peak.txt"
+ ],
+ "peak_vram_kind": "card-level incl. other users: train.py PID not listed by nvidia-smi (e.g. container PID namespace)"
+}

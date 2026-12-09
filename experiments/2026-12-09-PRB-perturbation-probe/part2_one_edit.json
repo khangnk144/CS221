@@ -1,0 +1,673 @@
+{
+  "definition": "STS-B test pairs (same loader/order as D11) whose lowercased word_regex token lists differ by exactly one substitution (same length, one position differs) or one insertion/deletion (length differs by 1, removing one token of the longer gives the shorter). Saved D11 cosines of the models in 'pairs' (stsb_cos_prefix) are verified first: data sha256 + n pairs = result JSON, Spearman recomputed = saved value (|diff| <= verify_tolerance). Metrics x100: Spearman, pairwise ranking accuracy (pairs of items with different gold; cosine ties count 1/2).",
+  "dataset": {
+    "path": "/AIClub_NAS/core_baotg/khang/CS221/data/senteval/STS/STSBenchmark/sts-test.csv",
+    "sha256": "22ef3e10603b6655d7c7978c8eee26e7d5291dd5a71c5531b934fb025c108cbf",
+    "rows": 1379
+  },
+  "n_pairs": 1379,
+  "n_identical_tokens": 1,
+  "verification": {
+    "simcse_bert_pub": {
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.stsb_test.cos.npy",
+      "saved_value": 76.85349386294106,
+      "recomputed": 76.85349386294106,
+      "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased",
+      "sha256": true,
+      "n": true,
+      "value": true
+    },
+    "diffcse_bert_pub": {
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.stsb_test.cos.npy",
+      "saved_value": 80.59050018252253,
+      "recomputed": 80.59050018252253,
+      "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+      "sha256": true,
+      "n": true,
+      "value": true
+    },
+    "simcse_bert_A02": {
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.stsb_test.cos.npy",
+      "saved_value": 80.03148085275906,
+      "recomputed": 80.03148085275906,
+      "model": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out",
+      "sha256": true,
+      "n": true,
+      "value": true
+    },
+    "diffcse_bert_A05": {
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.stsb_test.cos.npy",
+      "saved_value": 79.6814595298127,
+      "recomputed": 79.6814595298127,
+      "model": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped",
+      "sha256": true,
+      "n": true,
+      "value": true
+    },
+    "simcse_roberta_pub": {
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public.stsb_test.cos.npy",
+      "saved_value": 80.21804817374966,
+      "recomputed": 80.21804817374966,
+      "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base",
+      "sha256": true,
+      "n": true,
+      "value": true
+    },
+    "diffcse_roberta_pub": {
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.stsb_test.cos.npy",
+      "saved_value": 82.37988363367688,
+      "recomputed": 82.37988363367688,
+      "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts",
+      "sha256": true,
+      "n": true,
+      "value": true
+    },
+    "simcse_roberta_D01": {
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.stsb_test.cos.npy",
+      "saved_value": 80.51407412620061,
+      "recomputed": 80.51407412620061,
+      "model": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out",
+      "sha256": true,
+      "n": true,
+      "value": true
+    },
+    "diffcse_roberta_D02": {
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02.stsb_test.cos.npy",
+      "saved_value": 79.17566359943316,
+      "recomputed": 79.17566359943316,
+      "model": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out",
+      "sha256": true,
+      "n": true,
+      "value": true
+    }
+  },
+  "subsets": {
+    "substitution_1": {
+      "n": 53,
+      "gold": {
+        "n": 53,
+        "mean": 3.1788301886792456,
+        "p10": 1.04,
+        "p25": 2.0,
+        "median": 3.2,
+        "p75": 4.8,
+        "p90": 5.0
+      },
+      "gold_hist": {
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "counts": [
+          5,
+          8,
+          9,
+          10,
+          21
+        ]
+      },
+      "models": {
+        "simcse_bert_pub": {
+          "spearman100": {
+            "value": 79.88983087364448,
+            "ci_low": 64.72110832757564,
+            "ci_high": 88.41820961005827
+          },
+          "pairwise_accuracy": {
+            "value": 81.98127925117005,
+            "ci_low": 74.95858509406843,
+            "ci_high": 87.5312098007233
+          }
+        },
+        "diffcse_bert_pub": {
+          "spearman100": {
+            "value": 85.80849822190534,
+            "ci_low": 75.45275092717907,
+            "ci_high": 91.53727479606592
+          },
+          "pairwise_accuracy": {
+            "value": 85.56942277691107,
+            "ci_low": 80.26458034321374,
+            "ci_high": 89.80606854509075
+          }
+        },
+        "simcse_bert_A02": {
+          "spearman100": {
+            "value": 85.16304684442011,
+            "ci_low": 73.11178353384604,
+            "ci_high": 91.29286830333646
+          },
+          "pairwise_accuracy": {
+            "value": 85.17940717628704,
+            "ci_low": 79.51755970396985,
+            "ci_high": 89.65902349876305
+          }
+        },
+        "diffcse_bert_A05": {
+          "spearman100": {
+            "value": 85.47562392659849,
+            "ci_low": 74.59379183726463,
+            "ci_high": 91.1854861123667
+          },
+          "pairwise_accuracy": {
+            "value": 85.64742589703587,
+            "ci_low": 80.19940230565201,
+            "ci_high": 90.10426950328188
+          }
+        },
+        "simcse_roberta_pub": {
+          "spearman100": {
+            "value": 90.73666156949702,
+            "ci_low": 83.578366091975,
+            "ci_high": 94.64122531006505
+          },
+          "pairwise_accuracy": {
+            "value": 89.39157566302653,
+            "ci_low": 85.27387713416103,
+            "ci_high": 93.23131054873284
+          }
+        },
+        "diffcse_roberta_pub": {
+          "spearman100": {
+            "value": 89.08446842083984,
+            "ci_low": 81.2244604396328,
+            "ci_high": 93.49078905672218
+          },
+          "pairwise_accuracy": {
+            "value": 87.98751950078002,
+            "ci_low": 83.22380053880238,
+            "ci_high": 92.13244144589116
+          }
+        },
+        "simcse_roberta_D01": {
+          "spearman100": {
+            "value": 88.28069878095258,
+            "ci_low": 80.7045677529627,
+            "ci_high": 92.57262995030831
+          },
+          "pairwise_accuracy": {
+            "value": 86.73946957878314,
+            "ci_low": 82.31618517641486,
+            "ci_high": 91.053507804547
+          }
+        },
+        "diffcse_roberta_D02": {
+          "spearman100": {
+            "value": 86.78682389469743,
+            "ci_low": 78.2738169590153,
+            "ci_high": 91.65739272220007
+          },
+          "pairwise_accuracy": {
+            "value": 85.95943837753511,
+            "ci_low": 81.44858711669526,
+            "ci_high": 90.54452883312925
+          }
+        }
+      },
+      "pairs": [
+        {
+          "pair": "public_bert",
+          "metric": "spearman100",
+          "diff": 5.918667348260854,
+          "ci_low": 0.852926348446333,
+          "ci_high": 12.792322898222908,
+          "excludes_zero": true,
+          "frac_reps_diff_le_0": 0.01,
+          "nan_reps": 0
+        },
+        {
+          "pair": "public_bert",
+          "metric": "pairwise_accuracy",
+          "diff": 3.5881435257410175,
+          "ci_low": 0.46362875314464125,
+          "ci_high": 6.897559599000179,
+          "excludes_zero": true,
+          "frac_reps_diff_le_0": 0.018,
+          "nan_reps": 0
+        },
+        {
+          "pair": "ours_bert",
+          "metric": "spearman100",
+          "diff": 0.3125770821783789,
+          "ci_low": -5.402809413112905,
+          "ci_high": 5.484516648154405,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.439,
+          "nan_reps": 0
+        },
+        {
+          "pair": "ours_bert",
+          "metric": "pairwise_accuracy",
+          "diff": 0.4680187207488302,
+          "ci_low": -2.9235673100993704,
+          "ci_high": 3.60910784648589,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.39,
+          "nan_reps": 0
+        },
+        {
+          "pair": "public_roberta",
+          "metric": "spearman100",
+          "diff": -1.652193148657176,
+          "ci_low": -6.216654450091098,
+          "ci_high": 2.019557015342837,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.805,
+          "nan_reps": 0
+        },
+        {
+          "pair": "public_roberta",
+          "metric": "pairwise_accuracy",
+          "diff": -1.4040561622465049,
+          "ci_low": -4.682964634235821,
+          "ci_high": 1.5528140759663458,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.837,
+          "nan_reps": 0
+        },
+        {
+          "pair": "ours_roberta",
+          "metric": "spearman100",
+          "diff": -1.493874886255142,
+          "ci_low": -5.738188435052953,
+          "ci_high": 3.0225449575295738,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.753,
+          "nan_reps": 0
+        },
+        {
+          "pair": "ours_roberta",
+          "metric": "pairwise_accuracy",
+          "diff": -0.7800312012480362,
+          "ci_low": -3.8882268586778665,
+          "ci_high": 2.453330155672616,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.688,
+          "nan_reps": 0
+        }
+      ],
+      "examples": [
+        {
+          "row": 7,
+          "s1": "a man is playing the drums .",
+          "s2": "a man is playing the guitar .",
+          "gold": 2.2,
+          "cos": {
+            "simcse_bert_pub": 0.7448566142859059,
+            "diffcse_bert_pub": 0.8799354285735939,
+            "simcse_bert_A02": 0.878015451659865,
+            "diffcse_bert_A05": 0.9103395140336139,
+            "simcse_roberta_pub": 0.6995516474570841,
+            "diffcse_roberta_pub": 0.9239370199855244,
+            "simcse_roberta_D01": 0.9061246022025632,
+            "diffcse_roberta_D02": 0.9127557189689643
+          }
+        },
+        {
+          "row": 10,
+          "s1": "a man is playing a guitar .",
+          "s2": "a man is playing a trumpet .",
+          "gold": 1.714,
+          "cos": {
+            "simcse_bert_pub": 0.6833530648991838,
+            "diffcse_bert_pub": 0.8361587396084664,
+            "simcse_bert_A02": 0.8433112478697069,
+            "diffcse_bert_A05": 0.8644009683133526,
+            "simcse_roberta_pub": 0.6254471310823174,
+            "diffcse_roberta_pub": 0.9068530168938852,
+            "simcse_roberta_D01": 0.8937155966915146,
+            "diffcse_roberta_D02": 0.9065842100042453
+          }
+        },
+        {
+          "row": 130,
+          "s1": "two men are playing football .",
+          "s2": "two men are practicing football .",
+          "gold": 3.4,
+          "cos": {
+            "simcse_bert_pub": 0.8724497600232712,
+            "diffcse_bert_pub": 0.9634224490382454,
+            "simcse_bert_A02": 0.9705738451995897,
+            "diffcse_bert_A05": 0.9705884421772167,
+            "simcse_roberta_pub": 0.9241786951925307,
+            "diffcse_roberta_pub": 0.972598355214077,
+            "simcse_roberta_D01": 0.9820569186459742,
+            "diffcse_roberta_D02": 0.9851135457025098
+          }
+        },
+        {
+          "row": 138,
+          "s1": "a man is playing a flute .",
+          "s2": "a man is playing a guitar .",
+          "gold": 2.0,
+          "cos": {
+            "simcse_bert_pub": 0.7654314707658629,
+            "diffcse_bert_pub": 0.8839066989212104,
+            "simcse_bert_A02": 0.8847049033811746,
+            "diffcse_bert_A05": 0.9039507110095681,
+            "simcse_roberta_pub": 0.6747994143931004,
+            "diffcse_roberta_pub": 0.8888662651297642,
+            "simcse_roberta_D01": 0.8780926750717556,
+            "diffcse_roberta_D02": 0.8649491933553113
+          }
+        },
+        {
+          "row": 157,
+          "s1": "a man is spitting .",
+          "s2": "a man is talking .",
+          "gold": 0.8,
+          "cos": {
+            "simcse_bert_pub": 0.5358623801600836,
+            "diffcse_bert_pub": 0.7761095351564834,
+            "simcse_bert_A02": 0.7506284791434887,
+            "diffcse_bert_A05": 0.7885078045903489,
+            "simcse_roberta_pub": 0.5826526563134515,
+            "diffcse_roberta_pub": 0.8423231558684371,
+            "simcse_roberta_D01": 0.8706905296268559,
+            "diffcse_roberta_D02": 0.8915912949078474
+          }
+        },
+        {
+          "row": 581,
+          "s1": "a soldier walks a dog .",
+          "s2": "a man walks a dog .",
+          "gold": 3.2,
+          "cos": {
+            "simcse_bert_pub": 0.9247773621738077,
+            "diffcse_bert_pub": 0.9497382683013001,
+            "simcse_bert_A02": 0.9525724795503632,
+            "diffcse_bert_A05": 0.9568184913476061,
+            "simcse_roberta_pub": 0.8451855781595377,
+            "diffcse_roberta_pub": 0.9560917701200742,
+            "simcse_roberta_D01": 0.9476394195254964,
+            "diffcse_roberta_D02": 0.9691565398202013
+          }
+        },
+        {
+          "row": 769,
+          "s1": "this is a great one ...",
+          "s2": "this is a difficult one .",
+          "gold": 1.0,
+          "cos": {
+            "simcse_bert_pub": 0.49579329099283576,
+            "diffcse_bert_pub": 0.7497571430771729,
+            "simcse_bert_A02": 0.7723041740464739,
+            "diffcse_bert_A05": 0.8098746619336311,
+            "simcse_roberta_pub": 0.511971087267467,
+            "diffcse_roberta_pub": 0.8412822031041471,
+            "simcse_roberta_D01": 0.8578798259727106,
+            "diffcse_roberta_D02": 0.8811080015195455
+          }
+        },
+        {
+          "row": 805,
+          "s1": "what are your goals ?",
+          "s2": "what are you goals ?",
+          "gold": 5.0,
+          "cos": {
+            "simcse_bert_pub": 0.9572932963720248,
+            "diffcse_bert_pub": 0.9779523542193664,
+            "simcse_bert_A02": 0.9655444916107796,
+            "diffcse_bert_A05": 0.9751507134536436,
+            "simcse_roberta_pub": 0.9809462900486347,
+            "diffcse_roberta_pub": 0.9962098287556204,
+            "simcse_roberta_D01": 0.9972149276907712,
+            "diffcse_roberta_D02": 0.9937707986294612
+          }
+        },
+        {
+          "row": 875,
+          "s1": "i agree with the other comments .",
+          "s2": "i agree with the previous comments .",
+          "gold": 5.0,
+          "cos": {
+            "simcse_bert_pub": 0.8508248399305194,
+            "diffcse_bert_pub": 0.9355280633906717,
+            "simcse_bert_A02": 0.9270120368498063,
+            "diffcse_bert_A05": 0.9525519493239375,
+            "simcse_roberta_pub": 0.9545766949315776,
+            "diffcse_roberta_pub": 0.9791713671255783,
+            "simcse_roberta_D01": 0.9875416323503545,
+            "diffcse_roberta_D02": 0.983300815075048
+          }
+        },
+        {
+          "row": 1196,
+          "s1": "libya postpones assembly election to july 7",
+          "s2": "libya postpones landmark election to july 7",
+          "gold": 4.0,
+          "cos": {
+            "simcse_bert_pub": 0.9269231554948189,
+            "diffcse_bert_pub": 0.957632124651968,
+            "simcse_bert_A02": 0.9617627617615839,
+            "diffcse_bert_A05": 0.9560500364706045,
+            "simcse_roberta_pub": 0.9512651337067144,
+            "diffcse_roberta_pub": 0.9864879142444785,
+            "simcse_roberta_D01": 0.9894724988322808,
+            "diffcse_roberta_D02": 0.9899793416787359
+          }
+        }
+      ],
+      "not_estimable": null,
+      "low_powered": true
+    },
+    "indel_1": {
+      "n": 14,
+      "gold": {
+        "n": 14,
+        "mean": 4.614285714285714,
+        "p10": 4.26,
+        "p25": 5.0,
+        "median": 5.0,
+        "p75": 5.0,
+        "p90": 5.0
+      },
+      "gold_hist": {
+        "edges": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "counts": [
+          0,
+          1,
+          0,
+          0,
+          13
+        ]
+      },
+      "models": {},
+      "pairs": [],
+      "examples": [
+        {
+          "row": 330,
+          "s1": "train in a station .",
+          "s2": "a train in a station .",
+          "gold": 5.0,
+          "cos": {
+            "simcse_bert_pub": 0.9742262145914728,
+            "diffcse_bert_pub": 0.9923197425029878,
+            "simcse_bert_A02": 0.9843556840831503,
+            "diffcse_bert_A05": 0.9888031833537335,
+            "simcse_roberta_pub": 0.9337322416165093,
+            "diffcse_roberta_pub": 0.9747026832056828,
+            "simcse_roberta_D01": 0.977584197719461,
+            "diffcse_roberta_D02": 0.9770730937459643
+          }
+        },
+        {
+          "row": 369,
+          "s1": "two men talking in front of a plane .",
+          "s2": "two men talking in front of a small plane .",
+          "gold": 4.4,
+          "cos": {
+            "simcse_bert_pub": 0.9810411716261916,
+            "diffcse_bert_pub": 0.9777362008031758,
+            "simcse_bert_A02": 0.9768652356682326,
+            "diffcse_bert_A05": 0.979678161293046,
+            "simcse_roberta_pub": 0.968533097153773,
+            "diffcse_roberta_pub": 0.9900107624632628,
+            "simcse_roberta_D01": 0.9918613570303035,
+            "diffcse_roberta_D02": 0.9891058137717686
+          }
+        },
+        {
+          "row": 566,
+          "s1": "people gathered in a room .",
+          "s2": "people gathered together in a room .",
+          "gold": 5.0,
+          "cos": {
+            "simcse_bert_pub": 0.9799749305211661,
+            "diffcse_bert_pub": 0.9836712461304933,
+            "simcse_bert_A02": 0.9851860642720786,
+            "diffcse_bert_A05": 0.9866915221154019,
+            "simcse_roberta_pub": 0.9854524661141606,
+            "diffcse_roberta_pub": 0.9944583963821164,
+            "simcse_roberta_D01": 0.9969933996188595,
+            "diffcse_roberta_D02": 0.9946589261484082
+          }
+        },
+        {
+          "row": 674,
+          "s1": "i 've had this same problem .",
+          "s2": "i had this same problem .",
+          "gold": 5.0,
+          "cos": {
+            "simcse_bert_pub": 0.8744695323635553,
+            "diffcse_bert_pub": 0.952969576479547,
+            "simcse_bert_A02": 0.940532026092835,
+            "diffcse_bert_A05": 0.9620273601030701,
+            "simcse_roberta_pub": 0.931889348182909,
+            "diffcse_roberta_pub": 0.9821210526159027,
+            "simcse_roberta_D01": 0.969452840813416,
+            "diffcse_roberta_D02": 0.9691803574695202
+          }
+        },
+        {
+          "row": 692,
+          "s1": "you answered your own question .",
+          "s2": "you have answered your own question .",
+          "gold": 5.0,
+          "cos": {
+            "simcse_bert_pub": 0.9539359936196958,
+            "diffcse_bert_pub": 0.9815364817170016,
+            "simcse_bert_A02": 0.9699417109014059,
+            "diffcse_bert_A05": 0.9795089082354551,
+            "simcse_roberta_pub": 0.9824275372314033,
+            "diffcse_roberta_pub": 0.9890843176692102,
+            "simcse_roberta_D01": 0.9915218709030652,
+            "diffcse_roberta_D02": 0.9884961407582741
+          }
+        },
+        {
+          "row": 841,
+          "s1": "you should do it .",
+          "s2": "you should never do it .",
+          "gold": 1.0,
+          "cos": {
+            "simcse_bert_pub": 0.7208981519894815,
+            "diffcse_bert_pub": 0.9162524046183491,
+            "simcse_bert_A02": 0.8937819294816371,
+            "diffcse_bert_A05": 0.9291980711640929,
+            "simcse_roberta_pub": 0.8306143262101885,
+            "diffcse_roberta_pub": 0.913117548820104,
+            "simcse_roberta_D01": 0.9341009377681128,
+            "diffcse_roberta_D02": 0.9281875337871668
+          }
+        },
+        {
+          "row": 852,
+          "s1": "there are three options :",
+          "s2": "there are only three options :",
+          "gold": 5.0,
+          "cos": {
+            "simcse_bert_pub": 0.9594421384998724,
+            "diffcse_bert_pub": 0.9932869536852401,
+            "simcse_bert_A02": 0.9886764069861874,
+            "diffcse_bert_A05": 0.9914234030107888,
+            "simcse_roberta_pub": 0.9536696801888318,
+            "diffcse_roberta_pub": 0.9765164905953179,
+            "simcse_roberta_D01": 0.980746910651643,
+            "diffcse_roberta_D02": 0.9748754520356514
+          }
+        },
+        {
+          "row": 1212,
+          "s1": "chinese general 's son gets 10 years jail for rape",
+          "s2": "chinese general \u2019 s son gets 10 years \u2019 jail for gang-rape",
+          "gold": 4.2,
+          "cos": {
+            "simcse_bert_pub": 0.9683736997445654,
+            "diffcse_bert_pub": 0.982795032886118,
+            "simcse_bert_A02": 0.9832358112998509,
+            "diffcse_bert_A05": 0.9839262580739297,
+            "simcse_roberta_pub": 0.9490030923192724,
+            "diffcse_roberta_pub": 0.9856546352771298,
+            "simcse_roberta_D01": 0.9869260149286939,
+            "diffcse_roberta_D02": 0.985466920628142
+          }
+        },
+        {
+          "row": 1324,
+          "s1": "on war criminals and heroes : the whitewashing of ariel sharon \u0155\u00e4",
+          "s2": "on war criminals and heroes : the whitewashing of ariel sharon",
+          "gold": 5.0,
+          "cos": {
+            "simcse_bert_pub": 0.9836366793494447,
+            "diffcse_bert_pub": 0.9843423470822948,
+            "simcse_bert_A02": 0.9846444589323741,
+            "diffcse_bert_A05": 0.9827151735985633,
+            "simcse_roberta_pub": 0.967903992784437,
+            "diffcse_roberta_pub": 0.9860471036988329,
+            "simcse_roberta_D01": 0.9806364035192758,
+            "diffcse_roberta_D02": 0.9828683247538814
+          }
+        },
+        {
+          "row": 1350,
+          "s1": "russian opposition leader under house arrest",
+          "s2": "russian opposition leader placed under house arrest",
+          "gold": 5.0,
+          "cos": {
+            "simcse_bert_pub": 0.9703934850261223,
+            "diffcse_bert_pub": 0.9816692823649351,
+            "simcse_bert_A02": 0.9726767845159456,
+            "diffcse_bert_A05": 0.9779896392627241,
+            "simcse_roberta_pub": 0.987730212911373,
+            "diffcse_roberta_pub": 0.9946224509305153,
+            "simcse_roberta_D01": 0.9959273180614134,
+            "diffcse_roberta_D02": 0.9917883112207663
+          }
+        }
+      ],
+      "not_estimable": "n = 14 < min_n = 30: descriptives and examples only",
+      "low_powered": true
+    }
+  },
+  "utc_time": "2026-12-09T08:13:59+00:00",
+  "code": {
+    "commit": "9aa83ea988da6cf154b6079ad9344c58c23794d8",
+    "dirty": false
+  },
+  "host": "<host>",
+  "device": "Tesla P40",
+  "cuda_visible_devices": "0",
+  "torch": "1.7.1+cu110",
+  "transformers": "4.2.1",
+  "python": "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python",
+  "argv": [
+    "probe_perturbation.py",
+    "--config",
+    "/AIClub_NAS/core_baotg/khang/CS221/code/configs/probe_perturbation.json",
+    "--exp-dir",
+    "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-09-PRB-perturbation-probe"
+  ],
+  "overrides": {}
+}

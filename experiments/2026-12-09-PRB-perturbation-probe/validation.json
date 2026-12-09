@@ -1,0 +1,40 @@
+{
+  "key": {
+    "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts",
+    "encoder": {
+      "encoder": "pooler",
+      "pooler": "cls_before_pooler",
+      "truncation_max_length": 512
+    },
+    "data_sha256": "22ef3e10603b6655d7c7978c8eee26e7d5291dd5a71c5531b934fb025c108cbf",
+    "saved_cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.stsb_test.cos.npy",
+    "saved_cos_sha256": "1c71ae45250f7c3ca4fd74958d0a60e152daaecaa6b234a6841e61bb440ff2a0",
+    "tolerance": 0.0001,
+    "code_sha256": {
+      "probe_perturbation.py": "3d1f4c5a13d57e73205e7b4ec78c9a9d0ff6c2024f741f2c7c367d41fedb0021",
+      "encode.py": "dfb63f86b503208ed8b6d9b6e262ed4873b2b1587427d4c96a0735bdec7b7a55",
+      "eval_new_datasets.py": "fbea9ae46ed2e3815945bc8d4f5c1b8bdeb99db27ca4ed31f9e255456dead849"
+    }
+  },
+  "n_pairs": 1379,
+  "max_abs_diff": 0.0,
+  "passed": true,
+  "utc_time": "2026-12-09T08:07:54+00:00",
+  "code": {
+    "commit": "9aa83ea988da6cf154b6079ad9344c58c23794d8",
+    "dirty": false
+  },
+  "host": "<host>",
+  "device": "Tesla P40",
+  "cuda_visible_devices": "0",
+  "torch": "1.7.1+cu110",
+  "transformers": "4.2.1",
+  "python": "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python",
+  "argv": [
+    "probe_perturbation.py",
+    "--config",
+    "/AIClub_NAS/core_baotg/khang/CS221/code/configs/probe_perturbation.json",
+    "--exp-dir",
+    "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-09-PRB-perturbation-probe"
+  ]
+}

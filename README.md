@@ -36,6 +36,7 @@ We rebuilt the experimental pipeline of DiffCSE around the authors' released cod
    - ViSTS (Vietnamese, zero-shot).
 
    A paired-bootstrap analysis then examines where and why the two methods differ.
+5. **Controlled perturbation probe (our addition).** DiffCSE claims its embeddings become *sensitive* to word replacements. We test this directly: we take 1,000 STS-B sentences, edit each one in exactly one way (replace 1–3 words, swap two words, delete a word, insert "not", or only change the final punctuation), and measure how far the embedding moves. We did this for 12 checkpoints, with hypotheses written down before the run (see [Controlled perturbation probe](#controlled-perturbation-probe-prb)).
 
 Main findings:
 
@@ -44,6 +45,9 @@ Main findings:
 - On the three new English STS sets, the only significant DiffCSE gain (paired bootstrap) is for the public BERT checkpoint on STS17. On STS-B test, the public BERT gain is largest on pairs with high word overlap. On ViSTS, both RoBERTa pairs and the public BERT pair favour DiffCSE, while our BERT pair favours SimCSE.
 - Every model is close to chance on PAWS.
 - English models lose to an untrained multilingual BERT on Vietnamese. One reason: the `bert-base-uncased` tokenizer strips Vietnamese diacritics.
+- **DiffCSE embeddings do not move more than SimCSE embeddings when words are replaced**, even though word replacement is exactly what DiffCSE is trained on. For BERT they move *less* (public and ours); for RoBERTa the two metrics disagree. Reading the code explains why: the replaced sentence never goes through the sentence encoder. A separate discriminator reads it, together with the embedding of the original sentence. The loss therefore only asks the embedding to *contain* token information; it never asks the embedding of an edited sentence to be *far* from the original.
+- **The "squeezed" embedding space (high cosine for every pair) comes mostly from the shared training recipe, not from DiffCSE's extra objective.** Two random sentences have cosine 0.32 with public SimCSE-BERT, but 0.62 with *our* SimCSE-BERT, which is trained with DiffCSE's recipe (BatchNorm projector, lr 7e-6). Our DiffCSE-BERT is at 0.65.
+- **The transfer configuration (λ = 0.05) makes BERT embeddings react more to surface form** (punctuation, word order, "not"), not specifically to meaning. Our own D03 reproduces this pattern of the public checkpoint.
 
 The full report, in Vietnamese, is [`docs/report_vi.md`](docs/report_vi.md). Every number in the [Results](#results) section below names its source file under `experiments/`.
 
@@ -67,22 +71,25 @@ Run IDs (A02, B01, …) are the names of the experiment folders and of the entri
 | SimCSE-BERT and DiffCSE-BERT, 1M sentences | A02, A05 | 1, 3–8 |
 | SimCSE-RoBERTa and DiffCSE-RoBERTa, 1M sentences | D01, D02 | 1 |
 | DiffCSE-BERT, transfer configuration (+ transfer test of our checkpoints) | D03 (+ D05-ours) | 2 |
+| DiffCSE-RoBERTa, transfer configuration (STS test only; used by the probe) | D04 | 2 |
 | DiffCSE-BERT, λ = 0.0001 / 0.0005 / 0.001 / 0.01 / 0.05 / 0.1 | A08–A13 | 8 |
 | DiffCSE-BERT, masking ratio 0.15 / 0.20 / 0.25 / 0.40 / 0.50 | B01–B05 | 7 |
 | DiffCSE-BERT and SimCSE-BERT without BatchNorm | B06, B07 | 5 |
 | DiffCSE-BERT without the contrastive loss | B08 | 3 |
 | DiffCSE-BERT with generator BERT-large / base / medium / small / mini | C01–C05 | 6 |
 | SimCSE-BERT with additional MLM-15% positives (static augmented data) | C07 | 15 |
+| SimCSE-BERT with additional negatives: MLM / insert / delete 15% (static augmented data) | C10, C11, C12 | 15 |
 | Embedding analysis (retrieval, alignment/uniformity, cosine plots) | A15 (public and ours) | 9, 10, 11, Fig. 2 |
 | New English datasets: BIOSSES, STS17 en-en, STS22 en, PAWS | D11 | – |
 | Vietnamese ViSTS, zero-shot | D12 | – |
 | Analysis of DiffCSE vs SimCSE on the new data | ANA | – |
+| Controlled perturbation probe (12 checkpoints, eval only) + STS-B pairs that differ by one word | PRB | – |
 | Extra baseline: public [PromptBERT](https://huggingface.co/royokong/unsup-PromptBERT) checkpoint (**not part of the report**) | D06 (+ rows in D11, D12) | – |
 
 ## Repository layout
 
 ```
-.                                   (about 260 MB in total; no file is larger than 45 MB)
+.                                   (about 280 MB in total; no file is larger than 45 MB)
 ├── README.md                       this file
 ├── code/                     1.1 MB
 │   ├── diffcse/                    DiffCSE fork (upstream 33b29a38 + our default-off options; PATCHES.md; LICENSE = upstream MIT)
@@ -96,7 +103,7 @@ Run IDs (A02, B01, …) are the names of the experiment folders and of the entri
 │   ├── new_en/                     BIOSSES, STS17 en-en, STS22 en, PAWS test files at pinned HF revisions (+ provenance)
 │   ├── vi/vists/                   ViSTS (7 Vietnamese STS test sets) at a pinned HF revision (+ provenance)
 │   └── vi/vi-stsbenchmark/         Vietnamese STS-B TSV (only used to build a Vietnamese SentEval copy; no Vietnamese training was run)
-├── experiments/              123 MB  one folder per run: configs, commands, logs, metrics, per-pair cosines (no weights)
+├── experiments/              143 MB  one folder per run: configs, commands, logs, metrics, per-pair cosines (no weights)
 ├── checkpoints/                    README.md (sizes, sha256, hosting / restoring) + checkpoints.tsv
 ├── docs/report_vi.md               full project report (Vietnamese)
 └── slides/                         presentation (added later)
@@ -110,13 +117,13 @@ Files under `experiments/` are kept as produced. They contain the absolute paths
 
 | Device | Used for | Precision |
 |---|---|---|
-| NVIDIA Quadro RTX 8000 48 GB (Turing, sm_75) | training (16 runs); STS test of public checkpoints (A01) | fp16 (`--fp16`, native AMP) |
+| NVIDIA Quadro RTX 8000 48 GB (Turing, sm_75) | training (20 runs); STS test of public checkpoints (A01) | fp16 (`--fp16`, native AMP) |
 | NVIDIA GeForce RTX 2080 Ti 11 GB (Turing, the GPU model used by the paper), second server | training (9 runs: A05, A08, A10, B01, B05, B08, C03, C05, D03) | fp16 |
-| NVIDIA Tesla P40 24 GB (Pascal) | evaluation only: transfer tests (C17, D05), A15, D06, D11, D12 | fp32 |
+| NVIDIA Tesla P40 24 GB (Pascal) | evaluation only: transfer tests (C17, D05), A15, D06, D11, D12, PRB | fp32 |
 
 All GPUs were shared with other users, and each RTX 8000 often ran two of our training runs at once. That explains the spread of the run times below.
 
-Training time is `train_runtime` from `experiments/<run>/out/train_results.txt`. It includes the 250 STS-B/SICK-R dev evaluations every 125 steps. Every run did 31,252 steps.
+Training time is `train_runtime` from `experiments/<run>/out/train_results.txt`. It includes the STS-B/SICK-R dev evaluations every 125 steps. Every run did 31,252 steps, except D04 (batch 128, so 15,626 steps).
 
 | Run | GPU | Hours | | Run | GPU | Hours |
 |---|---|---:|---|---|---|---:|
@@ -132,7 +139,9 @@ Training time is `train_runtime` from `experiments/<run>/out/train_results.txt`.
 | A12 λ 0.05 | RTX 8000 | 8.90 | | C04 gen. BERT-small | RTX 8000 | 9.80 |
 | A13 λ 0.1 | RTX 8000 | 14.46 | | C05 gen. BERT-mini | 2080 Ti | 5.67 |
 | B01 mask 0.15 | 2080 Ti | 7.96 | | C07 SimCSE + MLM positives | RTX 8000 | 8.18 |
-| B02 mask 0.20 | RTX 8000 | 15.60 | | | | |
+| B02 mask 0.20 | RTX 8000 | 15.60 | | C10 SimCSE + MLM negatives | RTX 8000 | 6.62 |
+| D04 DiffCSE-RoBERTa transfer cfg | RTX 8000 | 5.71 | | C11 SimCSE + insert negatives | RTX 8000 | 5.94 |
+| | | | | C12 SimCSE + delete negatives | RTX 8000 | 10.27 |
 
 On the 2080 Ti, the peak VRAM of our own process was 10,444–10,798 MiB (`peak_vram_mib` in `status.json` for 8 of the 9 runs there; A05 has no value). On the RTX 8000 the container could not see process IDs, so `status.json` there records the **card-level** peak, including other users' jobs (`peak_vram_kind` says so).
 
@@ -140,6 +149,7 @@ Evaluation times (from the `*.done` files):
 
 - 7 STS test sets: 168–265 s per model on an RTX 8000 (A01).
 - 7 transfer test sets: 9,176–13,896 s (2.5–3.9 h) per model on a P40 (C17, D05).
+- Perturbation probe, all 12 checkpoints: about 10 minutes on one P40 (PRB).
 
 ## Environment
 
@@ -343,7 +353,7 @@ The last lines of each log hold the SentEval table and a JSON line. This is `exp
 /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/out {"STS12": "70.79", "STS13": "82.38", "STS14": "74.76", "STS15": "82.73", "STS16": "80.07", "STSBenchmark": "79.68", "SICKRelatedness": "71.72", "Avg.": "77.45"}
 ```
 
-### (b) Training SimCSE / DiffCSE at 1M (A02, A05, D01, D02, D03)
+### (b) Training SimCSE / DiffCSE at 1M (A02, A05, D01, D02, D03, D04)
 
 Each run is defined in `code/configs/runs.json`:
 
@@ -372,7 +382,7 @@ Before you start:
 
 - runs `train.py`;
 - checks that the run is complete (31,252 steps, no NaN loss, dev metrics present);
-- for runs with `keep_ckpt` (A02, A05, D01, D02, D03), runs the STS test **once** on the selected checkpoint → `eval_sts_test.log`;
+- for runs with `keep_ckpt` (A02, A05, D01, D02, D03, D04), runs the STS test **once** on the selected checkpoint → `eval_sts_test.log`;
 - deletes the weights of ablation runs;
 - writes `status.json`.
 
@@ -381,7 +391,7 @@ Before you start:
 **Direct, one run (recommended).** Every training folder holds the exact argument list in `args.txt`; the full command line is in `cmd.txt`. With all of our options at their defaults, `code/diffcse` takes the same code path as the commits the runs used (see `code/diffcse/PATCHES.md`).
 
 ```bash
-RUN=experiments/2026-11-30-A05-diffcse-1m-seed42           # or A02 / D01 / D02 / D03 / any ablation folder
+RUN=experiments/2026-11-30-A05-diffcse-1m-seed42           # or A02 / D01 / D02 / D03 / D04 / any ablation folder
 OUT=$ROOT/runs/A05                                         # new folder
 mkdir -p "$OUT"
 mapfile -t ARGS < <(sed -e "s#/AIClub_NAS/core_baotg/khang/cache#$CACHE#g" \
@@ -413,6 +423,7 @@ The other runs differ only in the `changes` of `runs.json`:
 | D01 | SimCSE + `--model_name_or_path roberta-base --generator_name distilroberta-base --learning_rate 1e-5` |
 | D02 | `roberta-base`, `distilroberta-base`, lr `1e-5`, `--masking_ratio 0.20` |
 | D03 | `--learning_rate 2e-6 --masking_ratio 0.15 --lambda_weight 0.05` |
+| D04 | `roberta-base`, `distilroberta-base`, `--learning_rate 3e-6 --masking_ratio 0.15 --lambda_weight 0.05 --per_device_train_batch_size 128` |
 
 Contents of a finished training folder, for example `experiments/2026-11-30-A05-diffcse-1m-seed42/`:
 
@@ -478,8 +489,9 @@ Use the same direct command as in (b), with the run's folder; each run's `args.t
 | w/o contrastive loss (Table 3) | B08 | `--no_contrastive` (our option) |
 | Generator size (Table 6) | C01, C02, C03, C04, C05 | `--generator_name` bert-large-uncased / bert-base-uncased / google/bert_uncased_L-8_H-512_A-8 / L-4_H-512_A-8 / L-4_H-256_A-4 |
 | Additional MLM positives (Table 15) | C07 | SimCSE without BatchNorm, `--train_file data/aug1m/v1/wiki1m_pos_mlm15.csv` |
+| Additional negatives (Table 15) | C10, C11, C12 | SimCSE without BatchNorm, `--train_file data/aug1m/v1/wiki1m_neg_{mlm15,insert15,delete15}.csv` (the edited sentence is used as a hard negative) |
 
-C07 needs the augmented CSV first:
+C07 and C10–C12 need the augmented CSVs first:
 
 ```bash
 cd code/scripts && python make_augmented.py --config ../configs/C00_aug.json && cd "$ROOT"
@@ -619,6 +631,57 @@ It needs these tokenizers in `$CACHE/cs221_models`:
 | biosses | 100 | +5.15 [-2.07, +11.78] | +1.13 [-1.45, +3.46] | -1.56 [-7.45, +3.92] | -4.91 [-10.55, +0.91] |
 ```
 
+### (h) Controlled perturbation probe (PRB)
+
+**Question.** DiffCSE says its embeddings should be *sensitive* to word replacements (SimCSE is trained to be insensitive to noise). Is that true when we measure it directly?
+
+**What the script does** (`code/scripts/probe_perturbation.py`, config `code/configs/probe_perturbation.json`; eval only, no training):
+
+1. Picks 1,000 sentences of STS-B test with 8–30 words (seed 42).
+2. Makes one edited copy of each sentence per edit type. Each type changes exactly one thing:
+
+   | Edit type | What changes | Example from `perturbations.jsonl` |
+   |---|---|---|
+   | `control_punct` | final punctuation only (meaning kept) | "the man is kissing and hugging the woman **.**" → "… the woman" |
+   | `mlm_replace_1/2/3` | 1, 2 or 3 words replaced by DistilBERT (the generator DiffCSE-BERT is trained with) | "two boys playing a game of **flag football**" → "… of **bull golf**" |
+   | `random_replace_1` | 1 word (same position as `mlm_replace_1`) replaced by a random word | "iran says nuclear **talks** to resume …" → "… nuclear **liner** to resume …" |
+   | `swap_2` | two non-adjacent words swapped (same bag of words, as in PAWS) | "iran warns of **spillover** of possible **war** on syria" → "… of **war** of possible **spillover** …" |
+   | `delete_1` | 1 word deleted | "a woman is digging in **the** sand" → "a woman is digging in sand" |
+   | `negation` | "not" inserted after the first auxiliary verb (482 sentences have one) | "a person is on a baseball team" → "a person is **not** on a baseball team" |
+
+3. Encodes the originals and the edited copies with 12 checkpoints: SimCSE and DiffCSE (STS config), BERT and RoBERTa, public and ours (8 models), plus DiffCSE in the transfer config (λ = 0.05): the two public `-trans` checkpoints and our D03, D04.
+4. Computes three numbers per model and edit type:
+   - **background cosine** `mu_rand`: the mean cosine of 5,000 random sentence pairs. It tells how high cosine is for two *unrelated* sentences with this model;
+   - **sensitivity** = 1 − (cos(original, edited) − mu_rand) / (1 − mu_rand): 0 = the embedding did not move, 1 = it moved as far as a random sentence. Subtracting `mu_rand` makes models with different cosine scales comparable. This is the main metric;
+   - **AUC**: the probability that the edited sentence gets a lower cosine than the control edit (0.5 = cannot tell them apart). It does not depend on the cosine scale and is used as a cross-check; when the two metrics point in opposite directions the verdict is "inconclusive".
+5. Compares models with a paired bootstrap over the 1,000 sentences (1,000 resamples) and computes the verdicts of four hypotheses that were fixed in the config before the full run (`_hypotheses`; the one change made before the run is recorded in `_hypotheses_revision`).
+6. **Part 2** (CPU, read-only): finds the STS-B test pairs that differ by exactly one word and scores them with the cosines already saved by D11.
+
+**Command.** It needs the 6 public checkpoints (`download_models.py`), `distilbert-base-uncased`, and our 6 checkpoints restored into `experiments/<run>/out` (A05: `ckpt_stripped`), see [`checkpoints/README.md`](checkpoints/README.md). The output folder must be new:
+
+```bash
+cd code/scripts
+CUDA_VISIBLE_DEVICES=0 python probe_perturbation.py --config ../configs/probe_perturbation.json \
+    --exp-dir $ROOT/experiments/rerun-PRB 2>&1 | tee $ROOT/experiments/rerun-PRB.log
+cd "$ROOT"
+# quick plumbing test (2 models, 50 sentences, 100 resamples):
+# python probe_perturbation.py --config ../configs/probe_perturbation.json --exp-dir /tmp/prb_smoke \
+#     --models simcse_bert_pub,diffcse_bert_pub --n-sources 50 --n-random-pairs 200 --resamples 100
+```
+
+About 10 minutes on one P40 (fp32). Before encoding, the script re-encodes STS-B test with public DiffCSE-BERT and stops if the cosines differ from the saved D11 ones (they matched exactly: `validation.json`).
+
+**Output** (`experiments/2026-12-09-PRB-perturbation-probe/`):
+
+| File | Content |
+|---|---|
+| `summary.md` | all tables and the hypothesis verdicts, human-readable (start here) |
+| `results.json` | the same numbers, machine-readable |
+| `perturbations.jsonl` | the 7,467 edited sentences, one JSON per line: `{"source_id", "type", "source", "perturbed", ...}` |
+| `cos/<model>.npy` | cosine(original, edited), shape (8 edit types, 1,000 sentences); `NaN` = edit not possible for that sentence |
+| `part2_one_edit.json` | STS-B pairs that differ by one word: Spearman per model and examples |
+| `validation.json`, `run.log`, `config_probe_perturbation.json` | check against D11, log, exact config used |
+
 ### Extra baseline: PromptBERT public checkpoint (D06; not part of the report)
 
 We also evaluated the public [royokong/unsup-PromptBERT](https://huggingface.co/royokong/unsup-PromptBERT) checkpoint as an extra baseline:
@@ -664,7 +727,7 @@ With one seed each, our SimCSE is above our DiffCSE for both backbones (BERT +0.
 - A02 includes the BatchNorm projector;
 - different hardware and CUDA.
 
-The eval stack is not the cause, because A01 matches the paper. D03 (DiffCSE-BERT, transfer configuration) reaches an STS test average of 74.45 (`experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/eval_sts_test.log`); it is not a paper row.
+The eval stack is not the cause, because A01 matches the paper. D03 (DiffCSE-BERT, transfer configuration) reaches an STS test average of 74.45 (`experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/eval_sts_test.log`), and D04 (DiffCSE-RoBERTa, transfer configuration) 76.63 (`experiments/2026-12-04-D04-diffcse-roberta-base-gen-distilroberta-base-lr3e-6-mask0.15-lam0.05-bs128-1m-seed42/eval_sts_test.log`). Neither is a paper row. D04's transfer test was not run.
 
 ### Table 2: transfer tasks test (accuracy)
 
@@ -734,6 +797,11 @@ B08 is our implementation; the released code has no such option. Its loss is λ 
 | DiffCSE, MLM 15% (Table 4; equivariance row of Table 15) | B01 | 84.48 / 85.95 | 84.21 / 84.52 ⚠️ |
 | SimCSE w/o BatchNorm (Table 15 baseline) | B07 | 81.47 / 83.91 | 82.20 / 84.68 |
 | SimCSE + additional MLM-15% positives | C07 | 73.59 / 83.33 | 72.01 ⚠️ / 84.31 |
+| SimCSE + additional MLM-15% negatives | C10 | 83.02 / 84.49 | 71.30 ⚠️ / 82.48 ⚠️ |
+| SimCSE + additional insert-15% negatives | C11 | 55.65 / 79.86 | 38.24 ⚠️ / 84.35 ⚠️ |
+| SimCSE + additional delete-15% negatives | C12 | 55.13 / 82.56 | 51.83 ⚠️ / 83.23 |
+
+All rows of this table are SimCSE without BatchNorm (baseline B07). Pushing edited sentences away as negatives hurts STS when the edit usually keeps the meaning (insert, delete), in the paper and in our runs. For MLM negatives the paper sees a small gain and we see a large drop (−10.9 vs B07), so that row is not reproduced.
 
 ### Tables 10 and 11: embedding analysis (A15)
 
@@ -806,6 +874,80 @@ STS-B test by token-Jaccard bin, DiffCSE − SimCSE, for low / mid / high word o
 - public BERT: +3.09 / +4.71 ✱ / **+8.15** ✱;
 - our BERT: +0.58 / −0.96 / +0.05.
 
+### Controlled perturbation probe (PRB)
+
+Source: `experiments/2026-12-09-PRB-perturbation-probe/summary.md`. How the metrics are defined: see [(h)](#h-controlled-perturbation-probe-prb). One checkpoint per model; no multiple-comparison correction.
+
+**1. Background cosine (two random, unrelated sentences).**
+
+| Backbone | SimCSE public | DiffCSE public | SimCSE ours | DiffCSE ours | DiffCSE transfer cfg (public / ours) |
+|---|---:|---:|---:|---:|---:|
+| BERT | **0.324** | 0.630 | **0.621** (A02) | 0.647 (A05) | 0.657 / 0.662 (D03) |
+| RoBERTa | **0.332** | 0.740 | **0.769** (D01) | 0.763 (D02) | 0.777 / 0.768 (D04) |
+
+How to read it: with public SimCSE, unrelated sentences have cosine ≈ 0.33. With public DiffCSE it is about twice as high, so the space looks "squeezed". But our SimCSE, trained with the same recipe as DiffCSE (BatchNorm projector, small learning rate) and without the RTD loss, is just as squeezed. So most of the squeeze comes from the recipe, not from DiffCSE's extra objective. (We no longer have the weights of B07, SimCSE without BatchNorm, so BatchNorm and learning rate cannot be separated.)
+
+**2. Sensitivity per edit type** (0 = embedding unchanged, 1 = as far as a random sentence; every 95% CI is about ±0.005).
+
+| Model | control | replace 1 word | replace 3 words | random word | swap 2 words | delete 1 word | add "not" |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SimCSE-BERT public | 0.014 | 0.085 | 0.262 | 0.156 | 0.084 | 0.068 | 0.120 |
+| DiffCSE-BERT public | 0.017 | 0.074 | 0.234 | 0.149 | 0.052 | 0.054 | 0.062 |
+| SimCSE-BERT ours (A02) | 0.017 | 0.075 | 0.236 | 0.143 | 0.066 | 0.059 | 0.078 |
+| DiffCSE-BERT ours (A05) | 0.019 | 0.073 | 0.233 | 0.149 | 0.063 | 0.056 | 0.072 |
+| SimCSE-RoBERTa public | 0.010 | 0.097 | 0.287 | 0.159 | 0.049 | 0.064 | 0.059 |
+| DiffCSE-RoBERTa public | 0.006 | 0.084 | 0.256 | 0.128 | 0.050 | 0.057 | 0.087 |
+| SimCSE-RoBERTa ours (D01) | 0.010 | 0.085 | 0.266 | 0.135 | 0.054 | 0.059 | 0.061 |
+| DiffCSE-RoBERTa ours (D02) | 0.007 | 0.081 | 0.247 | 0.121 | 0.039 | 0.054 | 0.057 |
+| DiffCSE-BERT transfer, public | 0.036 | 0.077 | 0.246 | 0.166 | 0.109 | 0.077 | 0.112 |
+| DiffCSE-BERT transfer, ours (D03) | 0.030 | 0.076 | 0.242 | 0.163 | 0.099 | 0.074 | 0.098 |
+| DiffCSE-RoBERTa transfer, public | 0.010 | 0.086 | 0.265 | 0.127 | 0.058 | 0.057 | 0.055 |
+| DiffCSE-RoBERTa transfer, ours (D04) | 0.010 | 0.083 | 0.258 | 0.125 | 0.046 | 0.055 | 0.058 |
+
+**3. DiffCSE − SimCSE** (positive = DiffCSE moves more; ✱ = 95% CI excludes 0).
+
+| Pair | replace 1 | replace 2 | replace 3 | swap 2 | add "not" | AUC, replace 1 |
+|---|---|---|---|---|---|---|
+| BERT public | −0.011 ✱ | −0.020 ✱ | −0.028 ✱ | −0.032 ✱ | −0.057 ✱ | −0.055 ✱ |
+| BERT ours | −0.001 ✱ | −0.003 ✱ | −0.003 ✱ | −0.003 ✱ | −0.006 ✱ | −0.033 ✱ |
+| RoBERTa public | −0.013 ✱ | −0.023 ✱ | −0.031 ✱ | 0.000 | +0.028 ✱ | +0.042 ✱ |
+| RoBERTa ours | −0.005 ✱ | −0.013 ✱ | −0.019 ✱ | −0.016 ✱ | −0.004 ✱ | +0.043 ✱ |
+
+**4. Transfer config (λ = 0.05) − STS config (λ = 0.005), same backbone.**
+
+| Pair | control | replace 1 | swap 2 | add "not" | AUC, replace 1 |
+|---|---|---|---|---|---|
+| BERT public | +0.019 ✱ | +0.003 ✱ | +0.057 ✱ | +0.050 ✱ | −0.147 ✱ |
+| BERT ours (D03 − A05) | +0.011 ✱ | +0.003 ✱ | +0.037 ✱ | +0.026 ✱ | −0.079 ✱ |
+| RoBERTa public | +0.004 ✱ | +0.002 ✱ | +0.009 ✱ | −0.032 ✱ | −0.055 ✱ |
+| RoBERTa ours (D04 − D02) | +0.003 ✱ | +0.002 ✱ | +0.008 ✱ | 0.000 | −0.030 ✱ |
+
+**Hypothesis verdicts** (computed by the script with the rules fixed before the run):
+
+| Hypothesis | Verdict |
+|---|---|
+| H1: DiffCSE is more sensitive than SimCSE to MLM word replacement (k = 1, 2, 3) | **0 / 4 pairs.** BERT public and ours: not supported (DiffCSE is *less* sensitive by both metrics). RoBERTa public and ours: inconclusive (sensitivity and AUC disagree). |
+| H2: that advantage shrinks for swaps and negation | not applicable (8 / 8), because H1 never holds |
+| H3 (sanity check): more replaced words → higher sensitivity | supported for 12 / 12 models |
+| H4: the transfer config (λ = 0.05) is more sensitive to word replacement than the STS config | **0 / 4**, all inconclusive: sensitivity rises a little, AUC falls, because the control edit (punctuation only) also moves the embedding more |
+
+**Exploratory: plausible vs random replacement.** Ratio of how far the embedding moves for a plausible DistilBERT word vs a random word at the same position (< 1 = plausible words move it less): BERT SimCSE 0.55 / 0.52 (public / ours), DiffCSE 0.50 / 0.49, transfer config 0.47 / 0.47; RoBERTa SimCSE 0.61 / 0.63, DiffCSE 0.66 / 0.67, transfer config 0.68 / 0.67. For BERT, DiffCSE is *more* tolerant of plausible replacements than SimCSE (log-ratio −0.097 public, −0.056 ours, both CIs exclude 0). RoBERTa goes the other way, but the probe uses the DistilBERT generator while DiffCSE-RoBERTa was trained with DistilRoBERTa.
+
+**Part 2: STS-B test pairs that differ by exactly one word** (n = 53, low power; Spearman ×100).
+
+| Pair | SimCSE | DiffCSE | DiffCSE − SimCSE [95% CI] |
+|---|---:|---:|---|
+| BERT public | 79.89 | 85.81 | **+5.92 [0.85, 12.79]** |
+| BERT ours | 85.16 | 85.48 | +0.31 [−5.40, 5.48] |
+| RoBERTa public | 90.74 | 89.08 | −1.65 [−6.22, 2.02] |
+| RoBERTa ours | 88.28 | 86.79 | −1.49 [−5.74, 3.02] |
+
+Only public DiffCSE-BERT gains, and it gains by *ranking* the pairs better, not by giving edited pairs lower cosine: for "a man is playing the drums ." / "a man is playing the guitar ." (gold 2.2 / 5) it gives cosine 0.880 vs 0.745 for SimCSE. The 14 pairs that differ by one inserted/deleted word are too few to score (13 of them have gold ≥ 4).
+
+**Why (interpretation, see the report, section C9).** In `code/diffcse/diffcse/models.py` the edited sentence is read only by a separate discriminator (`BertModel` / `RobertaModel`), which receives the embedding of the *original* sentence in place of its [CLS] token. The edited sentence never passes through the sentence encoder, and no loss term compares the two embeddings. RTD therefore requires the embedding to *contain* information about the tokens of the sentence, not to *move* when a token changes, while cosine-based benchmarks measure only movement. With λ = 0.005 the effect on the geometry is tiny (our BERT pair differs by ≤ 0.006 on every edit type). A larger λ makes the embedding keep more surface detail, which can help a trained linear classifier (transfer tasks) but adds noise to raw cosine (STS). This fits the paper's choice of two configurations.
+
+**Limitations.** One generator (DistilBERT) for all models; the control edit is not perfectly neutral; inserting "not" is sometimes ungrammatical and swaps often give word salad; the transfer and STS configs also differ in learning rate and mask ratio (D04 also in batch size); one training seed per model.
+
 ## Deviations from the paper and reproducibility notes
 
 - **Budget and seeds.**
@@ -845,7 +987,7 @@ STS-B test by token-Jaccard bin, DiffCSE − SimCSE, for low / mid / high word o
 
 | Artifact | Size | Regenerate with | Where to host it |
 |---|---|---|---|
-| Trained checkpoints A02, A05 (+ encoder-only copy), D01, D02, D03 | about 7 GB | – (training, see above) | Hugging Face Hub model repos; commands in [`checkpoints/README.md`](checkpoints/README.md). Link: `https://huggingface.co/<hf-user>/...` (to fill in) |
+| Trained checkpoints A02, A05 (+ encoder-only copy), D01, D02, D03, D04 | about 8.6 GB | – (training, see above) | Hugging Face Hub model repos; commands in [`checkpoints/README.md`](checkpoints/README.md). Link: `https://huggingface.co/<hf-user>/...` (to fill in) |
 | `data/aug1m/v1/` (6 static augmented CSVs × 1,000,001 rows; C07 uses one of them) | 2.4 GB | `cd code/scripts && python make_augmented.py --config ../configs/C00_aug.json` (seed 42; the MLM and insert stages need a GPU; resumable) | HF Datasets repo, e.g. `hf upload <hf-user>/cs221-wiki1m-aug15 data/aug1m/v1 . --repo-type dataset`, or Google Drive (link to fill in) |
 | `data/download/senteval.tar` | 86 MB | [download](https://huggingface.co/datasets/princeton-nlp/datasets-for-simcse/resolve/main/senteval.tar) | – (same content as `data/senteval/`) |
 | Vietnamese Wikipedia dump `viwiki-20261201-pages-articles.xml.bz2` | 1,172,940,880 B | `curl -L -C - -o data/raw/viwiki/20261201/viwiki-20261201-pages-articles.xml.bz2` [dumps.wikimedia.org/viwiki/20261201/…](https://dumps.wikimedia.org/viwiki/20261201/viwiki-20261201-pages-articles.xml.bz2) (sha1 `d0b4849bfc788fb144d90d95a09858eb7940dc7e`, checked by `make_vi_data.py`; Wikimedia keeps each dump date only for a limited time) | [Wikimedia dumps](https://dumps.wikimedia.org/viwiki/); Google Drive copy if the date disappears |

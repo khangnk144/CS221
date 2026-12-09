@@ -1,13 +1,13 @@
 # DiffCSE: tái lập, thử trên dữ liệu mới và phân tích
 
-**Đồ án môn CS221 (Xử lý ngôn ngữ tự nhiên).** Cập nhật ngày 03/12/2026.
+**Đồ án môn CS221 (Xử lý ngôn ngữ tự nhiên).** Cập nhật ngày 09/12/2026 (thêm thí nghiệm "sửa câu có kiểm soát" B4 và phân tích sâu C9).
 
 **Bài báo:** Yung-Sung Chuang và cộng sự, *DiffCSE: Difference-based Contrastive Learning for Sentence Embeddings*, hội nghị NAACL 2022, trang 4207–4218.
 
 **Báo cáo gồm ba phần:**
 - **Phần A:** hiểu và trình bày lại bài báo. Bài toán là gì, trước đây người ta giải thế nào, còn thiếu gì, DiffCSE giải ra sao, kết quả chính. Phần này kèm kết quả nhóm kiểm lại.
-- **Phần B:** thực nghiệm ngoài bài báo. Nhóm đem DiffCSE và SimCSE (phương pháp nền mà DiffCSE muốn vượt) đi thử trên 5 bộ dữ liệu bài báo không dùng.
-- **Phần C:** phân tích vì sao kết quả khác nhau, kèm các ví dụ model làm sai.
+- **Phần B:** thực nghiệm ngoài bài báo. Nhóm đem DiffCSE và SimCSE (phương pháp nền mà DiffCSE muốn vượt) đi thử trên 5 bộ dữ liệu bài báo không dùng. Thêm một bộ dữ liệu nhóm tự tạo, "sửa câu có kiểm soát" (B4), để đo trực tiếp vector câu nhạy với kiểu thay đổi nào.
+- **Phần C:** phân tích vì sao kết quả khác nhau, kèm các ví dụ model làm sai, và phân tích sâu cơ chế của DiffCSE (C9).
 
 > **Lưu ý về độ tin cậy.**
 > - Mọi con số "của nhóm" đều được đo thật và lưu lại cùng file log.
@@ -47,12 +47,17 @@ Muốn đoán đúng thì vector phải "nhớ" câu gốc thật chi tiết. Nh
    - DiffCSE do tác giả công bố thường nhỉnh hơn SimCSE một chút.
    - DiffCSE do nhóm train thì không.
    - Ở các bộ khó nhất (đổi chỗ từ, bài báo dài, tiếng Việt), **cả hai cùng yếu như nhau**.
-4. **Phân tích ra 5 lý do** khiến kết quả khác nhau:
+4. **Thí nghiệm "sửa câu có kiểm soát"** (1.000 câu, 8 kiểu sửa, 12 model; B4) cho ra ba phát hiện chính:
+   - **DiffCSE không nhạy hơn SimCSE khi câu bị thay từ**, dù đó chính là kiểu biến đổi nó được train. Với BERT, nó còn kém nhạy hơn.
+   - **Không gian vector "bị ép" (cosine luôn cao) chủ yếu do công thức train**, không do bài tập phụ. SimCSE nhóm train theo cùng công thức cũng bị ép y như DiffCSE.
+   - **λ lớn (cấu hình transfer) làm vector nhạy với hình thức bề mặt** (dấu câu, thứ tự từ) chứ không nhạy riêng với nghĩa. Điều này giải thích vì sao bài báo phải dùng hai cấu hình khác nhau.
+5. **Phân tích ra 6 lý do** khiến kết quả khác nhau:
    - **Model nhạy với từ bị thay, không nhạy với từ bị đổi chỗ:** DiffCSE chỉ được dạy phát hiện *từ bị thay*. Vì vậy nó giỏi hơn khi hai câu khác nhau ở vài từ, nhưng không giỏi hơn khi các từ bị *đổi chỗ* hoặc câu bị phủ định.
    - **Lợi thế phụ thuộc lần train:** lợi thế ~2 điểm chỉ thấy ở model tác giả công bố. Rất có thể nó phụ thuộc vào "may rủi" của lần train.
    - **Văn bản dài và thuật ngữ chuyên ngành:** model chỉ học câu ngắn (tối đa 32 từ con), nên gặp văn bản dài hay thuật ngữ y sinh thì đều yếu.
    - **Tiếng Việt:** tokenizer của model tiếng Anh **xóa dấu** (đòi, đói, đôi, đổi… đều thành "đoi"). Lỗi nằm ở đầu vào nên phương pháp train nào cũng không cứu được.
    - **Lỗi của dữ liệu đánh giá:** một số "lỗi" của model thực ra là lỗi của chính dữ liệu, như trang web thu thập hỏng, nhãn mâu thuẫn hay câu dịch sai.
+   - **Thiết kế của DiffCSE:** bài tập phụ chỉ bắt vector câu *chứa* thông tin về từng từ, không bắt câu bị sửa phải có vector *xa* hơn. Vì vậy "nhạy với thay đổi" không hiện ra ở cosine (C9).
 
 ---
 
@@ -349,6 +354,7 @@ Bài báo thay đổi từng thành phần một để xem thành phần nào qu
 - Theo bài báo, DiffCSE thắng nhờ **alignment** (cặp cùng nghĩa sát nhau hơn) nhưng thua về **uniformity** (vector dồn lại, kém trải đều).
 - Model nhóm cho **cùng chiều**: DiffCSE có alignment tốt hơn và uniformity kém hơn SimCSE.
 - Hệ quả dễ thấy: với DiffCSE, **gần như mọi cặp câu đều có cosine rất cao**. Bài báo gọi đây là không gian bị "ép" (squeeze). Phần C4 cho thấy điều này gây hại ra sao.
+- **Nhưng chú ý dòng "Nhóm: SimCSE":** SimCSE do nhóm train theo cùng công thức với DiffCSE có uniformity −1,50, gần DiffCSE (−1,39 đến −1,46) hơn nhiều so với SimCSE công khai (−2,62 theo cách đo của nhóm). Thí nghiệm B4.3 xác nhận: phần lớn hiện tượng "ép" đến từ **công thức train chung** (MLP có BatchNorm, learning rate…), không phải từ bài tập phụ của DiffCSE (C9, Insight 2).
 
 ## A8. Ưu điểm và nhược điểm của DiffCSE
 
@@ -361,7 +367,8 @@ Bài báo thay đổi từng thành phần một để xem thành phần nào qu
 **Nhược điểm**
 - **Train tốn hơn:** thêm generator và discriminator nên bộ nhớ và thời gian gần gấp đôi SimCSE.
 - **Lợi thế mỏng và khó lặp lại:** nhóm train lại theo đúng công thức nhưng không thấy DiffCSE hơn SimCSE. Ablation của nhóm dao động 1–2 điểm, ngang với lợi thế mà bài báo báo cáo.
-- **Không gian vector bị ép:** cosine của mọi cặp đều cao, nên khó phân biệt các cặp "gần giống" với nhau (mục C4).
+- **Không gian vector bị ép:** cosine của mọi cặp đều cao, nên khó phân biệt các cặp "gần giống" với nhau (mục C4). Thí nghiệm B4 cho thấy phần lớn hiện tượng này đến từ công thức train mà DiffCSE dùng (BatchNorm, learning rate), không phải từ bài tập phụ.
+- **"Nhạy" chỉ theo nghĩa thông tin, không theo nghĩa khoảng cách:** loss chỉ bắt vector câu *chứa* thông tin về từng từ, không bắt câu bị thay từ phải có vector *cách xa*. Đo trực tiếp (B4), DiffCSE không dịch chuyển nhiều hơn SimCSE khi câu bị thay từ (C9).
 - **Chỉ nhạy với kiểu thay đổi đã được dạy:** generator chỉ *thay từ tại chỗ*. Model không học được *đổi chỗ từ*, *đổi vai* ("chó chở người" và "người chở chó") hay *phủ định kép*. Chính bài báo cũng đưa ví dụ thất bại với phủ định kép.
 - Chỉ học trên câu tiếng Anh ngắn (≤ 32 token), nên không có lợi thế với văn bản dài hay ngôn ngữ khác (Phần B).
 - Chưa thử thiết lập có giám sát.
@@ -567,6 +574,169 @@ Hiệu DiffCSE − SimCSE trên từng bộ. **Dương** nghĩa là DiffCSE tố
 2. **Theo hàng:** DiffCSE hơn rõ nhất trên **câu ngắn đời thường** (STS-B, STS17), đúng loại dữ liệu nó được thiết kế cho. Trên bài báo dài, văn bản y sinh và câu đổi chỗ từ, lợi thế biến mất hoặc không chắc chắn.
 3. **Độ lớn:** mọi khác biệt giữa hai phương pháp (thường 0–4 điểm) **nhỏ hơn nhiều** so với khác biệt giữa các bộ dữ liệu. Cùng một model, điểm có thể là 86 (STS17), 60 (STS22), 52 (ViSTS) hay gần đoán bừa (PAWS). **Dữ liệu khó hay dễ ảnh hưởng mạnh hơn nhiều so với việc chọn SimCSE hay DiffCSE.**
 
+## B4. Thí nghiệm thêm: "sửa câu có kiểm soát" — DiffCSE thật sự nhạy với cái gì?
+
+### B4.1 Vì sao cần thí nghiệm này
+
+Năm bộ dữ liệu ở B2 cho biết model **được bao nhiêu điểm**, nhưng không cho biết **vì sao**. Mỗi cặp câu trong STS hay PAWS khác nhau theo nhiều cách cùng lúc (thay từ, đổi chỗ, thêm bớt, đổi chủ đề…), nên không tách được model phản ứng với từng kiểu thay đổi ra sao.
+
+Trong khi đó, **lời hứa cốt lõi** của DiffCSE (mục A5) rất cụ thể: vector câu phải **"nhạy" (equivariant) với kiểu biến đổi thay từ bằng MLM**, khác với SimCSE vốn bị dạy là "bất biến" với mọi nhiễu. Đây là một khẳng định có thể **kiểm tra trực tiếp**:
+
+> Lấy một câu, sửa nó theo **đúng một kiểu**, rồi đo vector câu dịch chuyển bao nhiêu. Nếu DiffCSE nhạy hơn với "thay từ" thì vector của nó phải dịch chuyển nhiều hơn của SimCSE khi ta thay từ.
+
+Thí nghiệm này **không train thêm gì**. Nó chỉ đánh giá các model đã có trên một bộ dữ liệu mới do nhóm tự tạo, nên vẫn thuộc hướng "đánh giá model có sẵn trên dữ liệu mới".
+
+### B4.2 Cách làm
+
+**Dữ liệu.** Lấy ngẫu nhiên (seed 42) **1.000 câu** trong STS-B test, mỗi câu dài 8–30 từ. Với mỗi câu, tạo các bản sửa sau, mỗi bản chỉ đổi **một yếu tố**:
+
+| Kiểu sửa | Làm gì | Ví dụ thật (câu gốc → câu sửa) | Đổi nghĩa? | Số câu |
+|---|---|---|---|---:|
+| **Đối chứng** | bỏ hoặc thêm dấu chấm cuối câu | "the man is kissing and hugging the woman **.**" → "… the woman" | Không | 1.000 |
+| **Thay 1 / 2 / 3 từ (MLM)** | che 1–3 từ, để DistilBERT (chính generator DiffCSE-BERT dùng khi train) điền từ khác | "two boys playing a game of **flag football**" → "… of **bull golf**" | Có | 1.000 mỗi mức |
+| **Thay 1 từ ngẫu nhiên** | thay 1 từ (cùng vị trí với "thay 1 từ MLM") bằng một từ bất kỳ, thường vô nghĩa trong ngữ cảnh | "iran says nuclear **talks** to resume next month" → "… nuclear **liner** to resume …" | Có | 1.000 |
+| **Đổi chỗ 2 từ** | hoán đổi 2 từ không kề nhau (cùng bộ từ, giống PAWS) | "iran warns of **spillover** of possible **war** on syria" → "iran warns of **war** of possible **spillover** on syria" | Có | 985 |
+| **Xoá 1 từ** | bỏ 1 từ | "a woman is digging in **the** sand" → "a woman is digging in sand" | Thường ít | 1.000 |
+| **Phủ định** | chèn "not" sau trợ động từ đầu tiên | "a person is on a baseball team" → "a person is **not** on a baseball team" | Có, ngược nghĩa | 482 |
+
+Phủ định chỉ có 482 câu vì 440 câu không có trợ động từ để chèn "not" và 78 câu đã có sẵn từ phủ định.
+
+**Model (12 cái, chỉ dùng để đánh giá):**
+- 8 model cấu hình STS: SimCSE và DiffCSE, BERT và RoBERTa, bản công khai và bản nhóm.
+- 4 model DiffCSE **cấu hình transfer**, có trọng số bài tập phụ λ = 0,05 (lớn gấp 10 lần cấu hình STS λ = 0,005): 2 bản công khai và 2 bản nhóm (DiffCSE-BERT D03, DiffCSE-RoBERTa D04).
+
+**Ba cách đo** (cần đủ ba vì các model có "thang cosine" rất khác nhau):
+
+1. **Cosine nền.** Lấy 5.000 cặp câu ngẫu nhiên chẳng liên quan gì nhau và tính cosine trung bình. Con số này cho biết với model đó, "hai câu không liên quan" có cosine bao nhiêu. Model có cosine nền cao là model có không gian vector bị "ép": mọi câu đều nằm gần nhau.
+2. **Độ nhạy.** Câu sửa bị đẩy ra xa câu gốc bao nhiêu, đo trên thang từ **0 = giống hệt câu gốc** tới **1 = xa như một câu ngẫu nhiên**. Cụ thể: độ nhạy = 1 − (cos(gốc, sửa) − cosine nền) / (1 − cosine nền). Nhờ trừ cosine nền, ta so được các model có thang cosine khác nhau. Đây là thước đo **chính**.
+3. **AUC "tách nghĩa".** Xác suất model cho câu bị đổi nghĩa cosine **thấp hơn** câu chỉ đổi dấu chấm. 0,5 là không phân biệt được, 1 là luôn phân biệt được. Thước đo này **không phụ thuộc thang cosine**, dùng để kiểm tra chéo thước đo 2. Nếu hai thước đo cho kết quả ngược chiều, nhóm ghi là **"không kết luận"**.
+
+Mọi hiệu số đều có khoảng tin cậy 95% bằng bootstrap ghép cặp trên 1.000 câu (cùng một tập câu cho cả hai model).
+
+**Bốn giả thuyết, viết ra và khóa lại trước khi chạy thật:**
+- **H1:** DiffCSE nhạy hơn SimCSE với "thay từ MLM" (đúng kiểu biến đổi nó được train), ở cả 3 mức 1, 2, 3 từ.
+- **H2:** Lợi thế đó nhỏ đi hoặc mất đi với "đổi chỗ" và "phủ định" (kiểu biến đổi DiffCSE chưa từng thấy).
+- **H3** (chỉ để kiểm tra code chạy đúng): thay càng nhiều từ, độ nhạy càng tăng.
+- **H4:** DiffCSE cấu hình transfer (λ lớn) nhạy với "thay từ" hơn DiffCSE cấu hình STS (λ nhỏ).
+
+Minh bạch: quy tắc chấm H2 đã được sửa một lần **trước khi chạy thật**, sau khi người review độc lập chỉ ra rằng cách chấm ban đầu khiến H2 không bao giờ sai được. Người review khi đó chỉ thấy kết quả chạy thử trên 200 câu để kiểm tra code. H1, H3, H4 giữ nguyên.
+
+### B4.3 Kết quả 1: cosine nền — không gian vector bị "ép" đến đâu
+
+| Model | Cosine nền (2 câu ngẫu nhiên) |
+|---|---:|
+| SimCSE-BERT công khai | **0,32** |
+| DiffCSE-BERT công khai | 0,63 |
+| SimCSE-BERT **nhóm** | **0,62** |
+| DiffCSE-BERT nhóm | 0,65 |
+| SimCSE-RoBERTa công khai | **0,33** |
+| DiffCSE-RoBERTa công khai | 0,74 |
+| SimCSE-RoBERTa **nhóm** | **0,77** |
+| DiffCSE-RoBERTa nhóm | 0,76 |
+| DiffCSE-BERT / RoBERTa, cấu hình transfer (4 model) | 0,66–0,78 |
+
+**Đọc bảng:**
+- Với SimCSE công khai, hai câu ngẫu nhiên có cosine khoảng 0,32. Với DiffCSE, con số này gấp đôi (0,63–0,74). Nếu chỉ nhìn cặp công khai, ta sẽ nghĩ "DiffCSE làm không gian bị ép", đúng như bài báo tự nhận và như mục A7.4, C4 trước đây của báo cáo này.
+- **Nhưng SimCSE do nhóm train cũng bị ép y như vậy** (0,62 với BERT, 0,77 với RoBERTa). SimCSE nhóm và DiffCSE nhóm dùng **cùng một công thức train** (cùng code, cùng MLP có BatchNorm, cùng learning rate), chỉ khác là có hay không bài tập phát hiện từ bị thay. Hai model này có cosine nền gần bằng nhau (0,62 so với 0,65; 0,77 so với 0,76).
+- **Kết luận:** phần lớn hiện tượng "không gian bị ép" **không đến từ bài tập phụ của DiffCSE**, mà đến từ **công thức train chung** mà DiffCSE dùng (khác công thức của SimCSE gốc). Bài tập phụ chỉ làm ép thêm rất ít (BERT: 0,62 → 0,65). Kết quả alignment/uniformity ở A7.4 cũng cho cùng chiều: uniformity của SimCSE nhóm (−1,50) gần DiffCSE (−1,39 đến −1,46), xa SimCSE công khai (−2,62).
+- Giới hạn: nhóm không còn giữ trọng số của SimCSE-nhóm-không-BatchNorm (B07), nên chưa tách được riêng phần do BatchNorm với phần do các thiết lập khác (như learning rate).
+
+### B4.4 Kết quả 2: độ nhạy với từng kiểu sửa
+
+Độ nhạy (0 = câu sửa giống hệt câu gốc, 1 = xa như câu ngẫu nhiên). Mọi khoảng tin cậy rộng khoảng ±0,005, nên chênh lệch từ 0,01 trở lên là rõ ràng.
+
+| Model | Đối chứng | Thay 1 từ MLM | Thay 3 từ MLM | Thay 1 từ ngẫu nhiên | Đổi chỗ 2 từ | Xoá 1 từ | Phủ định |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| SimCSE-BERT công khai | 0,014 | **0,085** | **0,262** | 0,156 | **0,084** | 0,068 | **0,120** |
+| DiffCSE-BERT công khai | 0,017 | 0,074 | 0,234 | 0,149 | 0,052 | 0,054 | 0,062 |
+| SimCSE-BERT nhóm | 0,017 | 0,075 | 0,236 | 0,143 | 0,066 | 0,059 | 0,078 |
+| DiffCSE-BERT nhóm | 0,019 | 0,073 | 0,233 | 0,149 | 0,063 | 0,056 | 0,072 |
+| SimCSE-RoBERTa công khai | 0,010 | **0,097** | **0,287** | 0,159 | 0,049 | 0,064 | 0,059 |
+| DiffCSE-RoBERTa công khai | 0,006 | 0,084 | 0,256 | 0,128 | 0,050 | 0,057 | **0,087** |
+| SimCSE-RoBERTa nhóm | 0,010 | 0,085 | 0,266 | 0,135 | 0,054 | 0,059 | 0,061 |
+| DiffCSE-RoBERTa nhóm | 0,007 | 0,081 | 0,247 | 0,121 | 0,039 | 0,054 | 0,057 |
+
+Hiệu DiffCSE − SimCSE về độ nhạy (✱ = khoảng tin cậy không chứa 0). **Dương** nghĩa là DiffCSE nhạy hơn:
+
+| Cặp | Thay 1 từ | Thay 2 từ | Thay 3 từ | Đổi chỗ | Phủ định | AUC tách nghĩa, thay 1 từ |
+|---|---|---|---|---|---|---|
+| BERT công khai | −0,011 ✱ | −0,020 ✱ | −0,028 ✱ | −0,032 ✱ | **−0,057 ✱** | −0,055 ✱ |
+| BERT nhóm | −0,001 ✱ | −0,003 ✱ | −0,003 ✱ | −0,003 ✱ | −0,006 ✱ | −0,033 ✱ |
+| RoBERTa công khai | −0,013 ✱ | −0,023 ✱ | −0,031 ✱ | 0,000 | +0,028 ✱ | +0,042 ✱ |
+| RoBERTa nhóm | −0,005 ✱ | −0,013 ✱ | −0,019 ✱ | −0,016 ✱ | −0,004 ✱ | +0,043 ✱ |
+
+**Đọc bảng:**
+- **H3 đúng ở cả 12 model** (kiểm tra code): thay 1 → 2 → 3 từ thì độ nhạy tăng đều, mỗi bước khoảng +0,08 đến +0,09.
+- **H1 sai: DiffCSE không nhạy hơn SimCSE với kiểu "thay từ" mà nó được train.**
+  - Với **BERT**, DiffCSE còn **kém nhạy hơn** SimCSE ở cả ba mức, theo cả độ nhạy lẫn AUC. Kết luận tính tự động: "không được ủng hộ" ở cả bản công khai lẫn bản nhóm.
+  - Với **RoBERTa**, độ nhạy nói DiffCSE kém nhạy hơn, còn AUC nói DiffCSE tách nghĩa tốt hơn. Hai thước đo ngược chiều nên kết luận là "không kết luận".
+  - Tổng: H1 được ủng hộ ở **0/4** cặp model.
+- **H2 không áp dụng được:** H2 hỏi "lợi thế có mất đi với đổi chỗ / phủ định không", nhưng không có lợi thế nào ở bước H1 để mà mất.
+- **Bản nhóm: thêm bài tập phụ gần như không đổi gì.** Ở cặp BERT nhóm, mọi hiệu độ nhạy chỉ 0,001–0,006. Hai model này giống nhau đến mức thí nghiệm khó tách chúng ra. Điều này khớp với điểm STS: bản nhóm gần như hòa nhau (A7.2, B3).
+- **Bản công khai BERT: DiffCSE kém nhạy hơn hẳn với phủ định và đổi chỗ.** Thêm "not" vào câu chỉ đẩy vector DiffCSE-BERT công khai đi 0,062, bằng **một nửa** SimCSE (0,120). Nhìn cosine thô: "a person is on a baseball team" và "a person is **not** on a baseball team" có cosine trung bình (trên mọi câu phủ định) 0,977 với DiffCSE, 0,919 với SimCSE. Đây là bằng chứng trực tiếp cho các lỗi "phủ định" và "đổi vai" ở mục C6.
+
+### B4.5 Kết quả 3: λ lớn hơn (cấu hình transfer) làm vector nhạy với **hình thức** hơn là với **nghĩa**
+
+Hiệu "DiffCSE cấu hình transfer (λ = 0,05) − DiffCSE cấu hình STS (λ = 0,005)" về độ nhạy:
+
+| Cặp | Đối chứng (chỉ đổi dấu chấm) | Thay 1 từ | Đổi chỗ | Phủ định | AUC tách nghĩa, thay 1 từ |
+|---|---|---|---|---|---|
+| BERT công khai | **+0,019 ✱** | +0,003 ✱ | **+0,057 ✱** | **+0,050 ✱** | **−0,147 ✱** |
+| BERT nhóm (D03 so với A05) | **+0,011 ✱** | +0,003 ✱ | **+0,037 ✱** | **+0,026 ✱** | **−0,079 ✱** |
+| RoBERTa công khai | +0,004 ✱ | +0,002 ✱ | +0,009 ✱ | −0,032 ✱ | −0,055 ✱ |
+| RoBERTa nhóm (D04 so với D02) | +0,003 ✱ | +0,002 ✱ | +0,008 ✱ | 0,000 | −0,030 ✱ |
+
+**Đọc bảng:**
+- **H4 "không kết luận" ở cả 4 cặp:** độ nhạy với "thay từ" tăng rất ít (+0,002 đến +0,003), nhưng AUC tách nghĩa lại **giảm**.
+- Lý do AUC giảm nằm ở cột **đối chứng**: với BERT, model λ lớn bị dịch chuyển khi chỉ **bỏ một dấu chấm** gấp đôi model λ nhỏ (0,036 so với 0,017 ở bản công khai; 0,030 so với 0,019 ở bản nhóm). Nó cũng nhạy hơn nhiều với đổi chỗ (+0,057) và phủ định (+0,050).
+- **Bản nhóm lặp lại đúng chiều của bản công khai** ở BERT. Đây là một trong số ít hiện tượng mà lần train của nhóm khớp với model tác giả, nên khá đáng tin.
+- **Nghĩa là:** tăng trọng số bài tập phát hiện từ bị thay làm vector câu mang **nhiều thông tin về hình thức bề mặt** hơn (dấu câu, thứ tự từ, từng từ cụ thể), chứ không làm nó nhạy riêng với **nghĩa**. Với BERT, hiệu ứng này rõ; với RoBERTa thì yếu hơn nhiều.
+
+### B4.6 Kết quả 4: thay bằng từ "hợp lý" và thay bằng từ "vô nghĩa"
+
+Hai kiểu "thay 1 từ MLM" và "thay 1 từ ngẫu nhiên" sửa **đúng cùng một vị trí** trong câu. Khác nhau duy nhất là từ mới **hợp lý** (do DistilBERT chọn, giống lúc DiffCSE train) hay **vô nghĩa** (từ bất kỳ). Tỉ số "vector dịch chuyển khi thay từ hợp lý / khi thay từ vô nghĩa" không cần cosine nền, nên so được thẳng giữa các model. Tỉ số **nhỏ hơn 1** nghĩa là từ hợp lý làm vector đổi ít hơn từ vô nghĩa.
+
+| Model | Tỉ số | Model | Tỉ số |
+|---|---:|---|---:|
+| SimCSE-BERT công khai | 0,55 | SimCSE-RoBERTa công khai | 0,61 |
+| DiffCSE-BERT công khai | 0,50 | DiffCSE-RoBERTa công khai | 0,66 |
+| SimCSE-BERT nhóm | 0,52 | SimCSE-RoBERTa nhóm | 0,63 |
+| DiffCSE-BERT nhóm | 0,49 | DiffCSE-RoBERTa nhóm | 0,67 |
+| DiffCSE-BERT λ lớn (công khai / nhóm) | 0,47 / 0,47 | DiffCSE-RoBERTa λ lớn (công khai / nhóm) | 0,68 / 0,67 |
+
+**Đọc bảng:**
+- Mọi model đều "dễ dãi" hơn với từ hợp lý: thay bằng từ hợp lý chỉ làm vector đổi khoảng một nửa đến hai phần ba so với từ vô nghĩa. Điều này hợp lý: từ do DistilBERT chọn thường cùng loại, cùng chủ đề với từ gốc.
+- **Với BERT, DiffCSE còn dễ dãi hơn SimCSE** (0,49–0,50 so với 0,52–0,55, khác biệt có ✱ ở cả bản công khai lẫn bản nhóm), và λ càng lớn càng dễ dãi (0,47). Đây là chiều **ngược** với trực giác "DiffCSE được train để nhận ra từ bị thay nên sẽ nhạy với đúng loại từ đó".
+- Với RoBERTa thì chiều ngược lại (DiffCSE kém dễ dãi hơn). Nhưng có một điểm yếu: DiffCSE-RoBERTa lúc train dùng generator **DistilRoBERTa**, còn thí nghiệm dùng DistilBERT cho mọi model. Vì vậy kết quả BERT (dùng **đúng** generator lúc train) đáng tin hơn.
+
+### B4.7 Kết quả 5: các cặp câu STS-B **chỉ khác nhau đúng 1 từ**
+
+Nhóm lọc trong STS-B test các cặp câu có cùng số từ và chỉ khác nhau đúng **một từ thay thế**. Có **53 cặp**, ví dụ "a man is playing the **drums**" và "a man is playing the **guitar**" (người chấm: 2,2/5). Spearman trên 53 cặp này dùng lại cosine đã lưu ở B2, không chạy lại model:
+
+| Cặp | SimCSE | DiffCSE | DiffCSE − SimCSE |
+|---|---:|---:|---|
+| BERT công khai | 79,89 | 85,81 | **+5,92 ✱** [0,85; 12,79] |
+| BERT nhóm | 85,16 | 85,48 | +0,31 |
+| RoBERTa công khai | 90,74 | 89,08 | −1,65 |
+| RoBERTa nhóm | 88,28 | 86,79 | −1,49 |
+
+**Đọc bảng:**
+- Chỉ 53 cặp nên khoảng tin cậy rất rộng (khoảng ±6 điểm). Đây là kết quả **yếu**, chỉ để tham khảo.
+- Chỉ DiffCSE-BERT công khai hơn SimCSE ở loại cặp này, và lại hơn bằng cách **xếp thứ tự tốt hơn**, không phải bằng cách "đẩy xa" câu khác nghĩa. Với cặp "drums / guitar" (2,2 điểm), DiffCSE cho cosine **0,88**, còn **cao hơn** SimCSE (0,75). DiffCSE cho mọi cặp cosine cao hơn, nhưng thứ tự giữa các cặp khớp với người chấm hơn.
+- Các cặp khác (BERT nhóm, hai cặp RoBERTa) không có lợi thế nào. Một lần nữa, lợi thế chỉ thấy ở **một model cụ thể**.
+- Có thêm 14 cặp khác nhau bằng cách thêm hoặc bớt 1 từ. 13/14 cặp được chấm ≥ 4 điểm, quá ít và quá đều nên **không ước lượng được**.
+
+### B4.8 Tóm tắt thí nghiệm thêm
+
+| Giả thuyết | Kết quả |
+|---|---|
+| H1: DiffCSE nhạy hơn SimCSE với "thay từ" | **Sai** ở BERT (0/2), **không kết luận** ở RoBERTa (0/2) |
+| H2: lợi thế mất đi với đổi chỗ / phủ định | Không áp dụng (không có lợi thế ở H1) |
+| H3 (kiểm tra code): thay càng nhiều càng nhạy | Đúng ở 12/12 model |
+| H4: λ lớn hơn thì nhạy hơn với "thay từ" | **Không kết luận** (0/4): nhạy hơn với *mọi thứ*, kể cả đổi dấu chấm |
+
+Không áp hiệu chỉnh cho việc so nhiều lần. Kết luận là theo từng cặp model, mang tính mô tả. Phần C9 giải thích **vì sao** kết quả như vậy.
+
 ---
 
 # Phần C: Phân tích vì sao
@@ -610,7 +780,7 @@ Bản nhóm tự train cho DiffCSE − SimCSE lần lượt: +0,58 / −0,96 / +
 
 **Kết quả nói gì.**
 - **Cặp trùng nhiều từ khó hơn hẳn cặp trùng ít:** ở nhóm trùng vừa và trùng nhiều, mọi model chỉ đạt khoảng 60–73, so với 76–80 ở nhóm trùng ít. (Một nửa số model thấp nhất ở nhóm trùng vừa, nửa còn lại ở nhóm trùng nhiều.) Hai câu nhìn gần giống nhau, chỉ khác một hai từ quyết định nghĩa, ví dụ "higher" với "lower", hay "friday" với "wednesday". Model dễ bị chữ giống nhau đánh lừa.
-- **DiffCSE công khai hơn SimCSE rõ nhất ở đúng nhóm khó này** (+8,15 điểm), và lợi thế tăng dần từ nhóm trùng ít sang trùng nhiều. Điều này **khớp với lập luận của bài báo**: bài tập "đoán từ bị thay" dạy model chú ý tới những từ khác nhau.
+- **DiffCSE công khai hơn SimCSE rõ nhất ở đúng nhóm khó này** (+8,15 điểm), và lợi thế tăng dần từ nhóm trùng ít sang trùng nhiều. Thoạt nhìn điều này **khớp với lập luận của bài báo**: bài tập "đoán từ bị thay" dạy model chú ý tới những từ khác nhau. Nhưng thí nghiệm B4 cho thấy cùng model này lại **kém nhạy** hơn SimCSE khi một từ bị thay. Lợi thế ở đây đến từ **xếp thứ tự** các cặp tốt hơn, không phải từ việc đẩy câu khác nghĩa ra xa (C9, Insight 3).
 - **Nhưng bản nhóm tự train không có hiện tượng này.** Cơ chế có thể đúng, nhưng lần train của nhóm không thể hiện được.
 
 ## C3. Độ dài văn bản ảnh hưởng thế nào?
@@ -662,7 +832,7 @@ Bản nhóm tự train cho DiffCSE − SimCSE lần lượt: +0,58 / −0,96 / +
 
 **Đọc bảng:**
 - **Gần như không phân biệt được:** cosine của cặp cùng nghĩa chỉ cao hơn cặp khác nghĩa **0,001–0,006**, tức model gần như không phân biệt được hai loại.
-- **DiffCSE dồn cosine sát 1 hơn:** cosine của DiffCSE công khai (0,99) cao hơn của SimCSE công khai (0,97). Đây đúng là hiện tượng "không gian bị ép" mà bài báo tự nhận (A7.4). Khi mọi cặp đều dồn sát 1,0 thì khoảng trống để phân biệt càng hẹp.
+- **DiffCSE công khai dồn cosine sát 1 hơn SimCSE công khai:** 0,99 so với 0,97. Đây là hiện tượng "không gian bị ép" (A7.4). Nhưng SimCSE **nhóm** cũng có 0,99, nên hiện tượng này đến từ công thức train chung chứ không riêng bài tập phụ của DiffCSE (B4.3, C9). Dù do đâu, khi mọi cặp đều dồn sát 1,0 thì khoảng trống để phân biệt càng hẹp.
 
 **Vì sao DiffCSE không giúp được.**
 1. **"Thay từ" khác "đổi chỗ từ".** Generator của DiffCSE chỉ thay một từ tại chỗ (vị trí không đổi), không bao giờ hoán đổi hai từ. Vì vậy model **chưa từng được dạy** rằng "A đổ vào B" khác "B đổ vào A". Lời hứa "nhạy với khác biệt nhỏ" chỉ đúng với **đúng loại** khác biệt đã dùng khi train.
@@ -827,12 +997,91 @@ Ví dụ "người: 0,97 · DiffCSE: 0,30" nghĩa là người chấm thấy c�
 ## C8. Tổng kết: vì sao kết quả khác nhau
 
 1. **Do lần train, không hẳn do phương pháp.** Lợi thế khoảng 2 điểm của DiffCSE thấy rõ ở model tác giả công bố, nhưng không lặp lại khi nhóm train lại theo đúng công thức. Dao động giữa các lần train cũng cỡ 1–2 điểm. Cần train nhiều lần mới kết luận được về phương pháp.
-2. **Do loại khác biệt giữa hai câu.** DiffCSE được dạy phát hiện **từ bị thay**, nên giỏi hơn khi hai câu khác nhau đúng kiểu đó (nhóm câu trùng nhiều từ trên STS-B: +8,15; "baseball" và "basketball"). Nó **không** giỏi hơn với **đổi chỗ / đổi vai** (PAWS, "người chở chó"), **phủ định** hay **từ trái nghĩa**, vì những kiểu này không có lúc train.
+2. **Do loại khác biệt giữa hai câu.** DiffCSE được dạy phát hiện **từ bị thay**. Model công khai xếp hạng tốt hơn khi hai câu khác nhau đúng kiểu đó (nhóm câu trùng nhiều từ trên STS-B: +8,15; "baseball" và "basketball"). Nó **không** giỏi hơn với **đổi chỗ / đổi vai** (PAWS, "người chở chó"), **phủ định** hay **từ trái nghĩa**, vì những kiểu này không có lúc train. Đo trực tiếp (B4): DiffCSE-BERT công khai chỉ dịch chuyển bằng **một nửa** SimCSE khi câu bị thêm "not".
 3. **Do độ dài và chủ đề.** Model chỉ học câu Wikipedia ngắn (≤ 32 token). Bài báo dài (STS22, trung vị 591 token) và văn bản y sinh (BIOSSES) làm khó mọi model như nhau.
 4. **Do ngôn ngữ và cách cắt chữ.** Trên tiếng Việt, tokenizer tiếng Anh xóa dấu hoặc băm nát từ. Khác biệt do model nền (khoảng 4–9 điểm) lớn hơn nhiều so với khác biệt giữa hai phương pháp (dưới 2 điểm).
 5. **Do chính dữ liệu đánh giá.** Một phần lỗi "nặng nhất" là lỗi của dữ liệu: trang web hỏng trong STS22, nhãn mâu thuẫn trong PAWS, câu dịch sai trong ViSTS. Khi so điểm trên bộ mới phải xem cả chất lượng bộ đó.
+6. **Do cách DiffCSE được thiết kế (C9).** Bài tập phụ chỉ bắt vector câu *chứa* thông tin về từng từ, không bắt câu bị sửa phải có vector *xa* hơn. Vì vậy, đo bằng cosine, DiffCSE không nhạy hơn SimCSE. Nhiều khác biệt giữa hai model **công khai** (như không gian bị ép) thật ra đến từ công thức train khác nhau, không phải từ ý tưởng chính của DiffCSE.
 
-**Một câu để nhớ:** *DiffCSE giúp model nhận ra khi một từ trong câu bị thay. Nhưng thế giới còn nhiều cách khác để làm đổi nghĩa một câu (đổi chỗ, phủ định, nói dài, nói bằng ngôn ngữ khác), và với những cách đó DiffCSE không hơn SimCSE.*
+**Một câu để nhớ:** *DiffCSE được thiết kế để vector câu "biết" từ nào trong câu bị thay. Nhưng "biết" không có nghĩa là vector dịch chuyển nhiều hơn khi câu đổi nghĩa (C9). Và thế giới còn nhiều cách khác để làm đổi nghĩa một câu (đổi chỗ, phủ định, nói dài, nói bằng ngôn ngữ khác); với những cách đó DiffCSE không hơn SimCSE.*
+
+## C9. Phân tích sâu: bài tập phụ của DiffCSE thật ra dạy vector câu điều gì?
+
+Mục này dùng kết quả thí nghiệm "sửa câu có kiểm soát" (B4) và đọc kỹ code DiffCSE để trả lời câu hỏi gốc: **vì sao DiffCSE không "nhạy với thay đổi nhỏ" như bài báo mô tả?** Mỗi insight ghi rõ đâu là số đo được, đâu là giải thích (giả thuyết).
+
+### Insight 1: "Biết" khác "dịch chuyển" — loss của DiffCSE không đòi hỏi vector câu phải nhạy
+
+**Bài tập phụ được nối vào model thế nào** (đọc trực tiếp code `models.py` của tác giả):
+1. Câu gốc x đi qua encoder, cho ra vector câu h(x).
+2. Generator (DistilBERT, đóng băng) che khoảng 30% token và điền token khác, tạo câu x″.
+3. **Discriminator là một BERT riêng** (`self.discriminator = BertModel(...)`), không phải encoder. Nó đọc **x″** cùng với **h(x)** (đặt vào vị trí [CLS]) rồi đoán từng token của x″ có bị thay không.
+4. Loss tổng = loss contrastive + λ × loss phát hiện, với λ = 0,005.
+
+**Điểm mấu chốt:** câu bị sửa x″ **không bao giờ đi qua encoder**. Không có số hạng nào trong loss so sánh h(x) với h(x″). Bài tập phụ chỉ đòi hỏi h(x) **chứa đủ thông tin** về câu gốc để discriminator, khi nhìn x″, nhận ra chỗ nào khác. Nói cách khác:
+- DiffCSE dạy vector câu **"biết"** câu gốc có những từ gì (một yêu cầu về **thông tin**).
+- DiffCSE **không** dạy rằng câu bị thay từ phải có vector **cách xa** câu gốc (một yêu cầu về **hình học**).
+
+Bài báo dùng chữ "equivariant" (nhạy) theo nghĩa thứ nhất. Nhưng mọi bài đánh giá (STS, PAWS, tìm kiếm) chỉ dùng **cosine**, tức là nghĩa thứ hai. Thí nghiệm B4 đo đúng nghĩa thứ hai và thấy H1 sai: thông tin "có trong" vector không tự động biến thành khoảng cách cosine.
+
+**Cộng thêm hai lực kéo về phía "không nhạy":**
+- Phần contrastive (chung với SimCSE) kéo hai bản nhiễu của cùng một câu lại sát nhau.
+- λ = 0,005 rất nhỏ. Khi bỏ hẳn phần contrastive, model sụp còn 30,91 (A7.3), cho thấy bài tập phụ một mình không tạo được vector câu tốt. Nó chỉ là một lực đẩy phụ.
+
+**Bằng chứng ủng hộ:** ở cặp BERT nhóm (cùng công thức, chỉ khác có hay không bài tập phụ), độ nhạy của hai model chỉ khác nhau 0,001–0,006 với mọi kiểu sửa (B4.4). Bài tập phụ gần như không làm thay đổi hình học của không gian vector.
+
+### Insight 2: "Không gian bị ép" đến từ công thức train, không phải từ bài tập phụ
+
+- **Trước đây** (A7.4, C4) báo cáo này, giống bài báo, cho rằng uniformity kém và cosine dồn sát 1 là "hiện tượng của DiffCSE".
+- **Thí nghiệm B4.3 cho thấy cách hiểu đó chưa đúng:** SimCSE do nhóm train theo công thức của DiffCSE (có BatchNorm, learning rate nhỏ) cũng có cosine nền 0,62 (BERT) và 0,77 (RoBERTa), gần bằng DiffCSE. Chỉ SimCSE **công khai** (công thức gốc của SimCSE) mới có cosine nền thấp (0,32–0,33).
+- **Hệ quả cho cách so sánh:** khi bài báo so "DiffCSE công khai với SimCSE công khai", nó đang so **hai công thức train khác nhau** chứ không chỉ "có hay không bài tập phụ". Mọi khác biệt về hình dạng không gian vector giữa hai model công khai đều có thể đến từ BatchNorm hay learning rate, không phải từ ý tưởng chính của DiffCSE. Cách so công bằng là cặp **cùng công thức**, như cặp bản nhóm, và ở đó hai phương pháp gần như hòa.
+- **Hệ quả thực tế:** cosine của các model này **không so được với nhau**. Với SimCSE công khai, cosine 0,9 là "rất giống". Với DiffCSE, 0,9 có thể chỉ là "hơi liên quan" (ví dụ "drums / guitar" được 0,88). Ai dùng ngưỡng cosine cố định (lọc trùng lặp, tìm câu giống) phải chỉnh lại ngưỡng khi đổi model.
+
+### Insight 3: DiffCSE công khai mạnh trên STS nhờ **xếp thứ tự**, không nhờ **nhạy hơn**
+
+- DiffCSE-BERT công khai thắng SimCSE công khai trên STS-B (+3,74), nhất là ở cặp trùng nhiều từ (+8,15, C2) và cặp khác đúng 1 từ (+5,92, B4.7).
+- Nhưng cùng model đó lại **kém nhạy hơn** với mọi kiểu sửa (B4.4), và cho cặp "drums / guitar" cosine cao hơn SimCSE.
+- **Giải thích:** Spearman chỉ chấm **thứ tự**. DiffCSE cho mọi cặp cosine cao hơn, nhưng **thứ tự** giữa các cặp khớp người chấm hơn (trên toàn bộ 53 cặp, không phải ở từng cặp riêng lẻ). Đây là ưu điểm về **xếp hạng tương đối** giữa các cặp, không phải về **phát hiện khác biệt** như tên phương pháp gợi ý.
+- Vì sao model công khai có ưu điểm này còn model nhóm thì không, thí nghiệm chưa trả lời được. Giải thích đơn giản nhất vẫn là C1: một lần train "tốt".
+
+### Insight 4: Điểm mù phủ định và đổi chỗ được giải thích trực tiếp
+
+- Thêm "not" chỉ đẩy vector DiffCSE-BERT công khai đi **một nửa** so với SimCSE (0,062 so với 0,120). Đổi chỗ 2 từ: 0,052 so với 0,084.
+- Đây là bằng chứng đo được cho các lỗi ở C6: "người chở chó / chó chở người" có cosine 0,99, "phải / không bắt buộc" bị coi là giống, PAWS gần như đoán bừa.
+- Một ví dụ thật trong STS-B test (B4.7): "you should do it" và "you should **never** do it", người chấm cho **1/5** (gần như ngược nghĩa). SimCSE-BERT công khai cho cosine 0,72, DiffCSE-BERT công khai cho **0,92**, tức gần như coi là cùng nghĩa.
+- **Vì sao:** generator chỉ thay từ **tại chỗ**; nó không bao giờ đổi thứ tự hay chèn "not". Hơn nữa, theo Insight 1, kể cả với kiểu "thay từ", vector cũng không bị ép phải dịch chuyển. Không có gì trong quá trình train buộc model phải tách "A làm B" khỏi "A không làm B".
+- **Lưu ý:** ở RoBERTa công khai thì ngược lại, DiffCSE nhạy với phủ định **hơn** SimCSE (+0,028). Vậy kết luận "DiffCSE kém với phủ định" đúng với BERT, không đúng chung cho phương pháp.
+
+### Insight 5: λ lớn làm vector giữ nhiều "hình thức" hơn — giải thích vì sao có hai cấu hình
+
+- Bài báo dùng hai cấu hình: λ = 0,005 cho STS và λ = 0,05 cho transfer (phân loại câu), nhưng không phân tích cơ chế vì sao mỗi cấu hình hợp với một loại bài toán.
+- B4.5 cho thấy với BERT, λ lớn làm vector **nhạy hơn với mọi thứ bề mặt**: dấu chấm (gấp đôi), thứ tự từ, từ phủ định. Nhưng khả năng **tách** "đổi nghĩa" khỏi "chỉ đổi dấu chấm" lại giảm (AUC −0,147).
+- **Giải thích (giả thuyết, khớp với số):**
+  - Bài tập phụ buộc vector câu chứa nhiều thông tin về **từng token**. λ càng lớn thì vector càng giống một bản "tóm tắt chi tiết bề mặt" của câu.
+  - Với **bài toán phân loại** (transfer), một bộ phân loại tuyến tính được học **trên** vector câu. Nó tự chọn được chi tiết nào có ích, nên nhiều thông tin hơn là có lợi.
+  - Với **STS**, không có gì được học thêm: cosine dùng **mọi** chiều như nhau, nên chi tiết bề mặt (như dấu chấm) trở thành nhiễu.
+  - Vì vậy λ lớn tốt cho transfer, λ nhỏ tốt cho STS, đúng như hai cấu hình của bài báo.
+- **Bản nhóm lặp lại đúng hiện tượng này** (D03 so với A05), nên đây là phát hiện khá chắc.
+
+### Insight 6: Đẩy hẳn câu bị sửa ra xa thì sao? — các thí nghiệm "câu âm" xác nhận DiffCSE chọn cách mềm là đúng
+
+Nếu muốn vector **dịch chuyển** khi câu bị sửa, cách trực tiếp nhất là dùng câu bị sửa làm **câu âm** trong contrastive, tức bắt model đẩy nó ra xa. Nhóm đã chạy đúng thí nghiệm này (Bảng 15 của bài báo, SimCSE không BatchNorm, đo trên STS-B dev; mốc SimCSE không thêm gì: bài báo 81,47, nhóm 82,20):
+
+| Thêm câu âm kiểu | Bài báo | Nhóm |
+|---|---:|---:|
+| Thay 15% từ (MLM) | 83,02 | 71,30 |
+| Chèn 15% từ | 55,65 | 38,24 |
+| Xoá 15% từ | 55,13 | 51,83 |
+
+- Với chèn và xoá, bài báo và nhóm cùng thấy model **sụp mạnh**. Đa số câu bị chèn hay xoá vài từ vẫn **giữ nghĩa**, nên ép chúng ra xa là dạy sai.
+- Với thay từ MLM, bài báo thấy tăng nhẹ, còn nhóm thấy giảm 10,9 điểm. Hai bên lệch nhau, nên chưa kết luận được cho kiểu này.
+- **Ý nghĩa:** "đẩy câu bị sửa ra xa" là con dao hai lưỡi, vì máy không biết lần sửa nào đổi nghĩa. DiffCSE né vấn đề này bằng cách chỉ yêu cầu vector **biết** chỗ sửa (Insight 1). Cái giá phải trả là vector cũng không thật sự nhạy hơn.
+
+### Bài học rút ra
+
+1. **Muốn kiểm tra một phương pháp "học được gì" thì phải đo trực tiếp,** bằng dữ liệu có kiểm soát như B4, chứ không chỉ nhìn điểm tổng. Tên gọi và trực giác ("nhạy với thay đổi") có thể không khớp với hình học thật của vector.
+2. **So sánh phương pháp phải dùng cùng công thức train.** So model công khai của hai nhóm tác giả là so cả BatchNorm, learning rate lẫn ý tưởng chính cùng lúc. Cặp bản nhóm (cùng công thức) cho thấy ý tưởng chính của DiffCSE thay đổi rất ít.
+3. **Cosine không có thang chung giữa các model.** Muốn so độ nhạy giữa các model phải trừ cosine nền, hoặc dùng thước đo theo thứ tự (AUC, Spearman).
+4. **Hướng cải tiến gợi ý:** thêm vào bài tập phụ các kiểu biến đổi mà DiffCSE đang mù (đổi chỗ, phủ định), nhưng dưới dạng "phát hiện" như DiffCSE chứ không phải "đẩy ra xa" (Insight 6). Kèm theo đó là một số hạng nhỏ yêu cầu h(x″) khác h(x), để thông tin thật sự hiện ra ở cosine. Đây là giả thuyết, nhóm chưa kiểm chứng.
 
 ---
 
@@ -849,3 +1098,5 @@ Mọi con số trong báo cáo đều có file gốc trong repo này:
 | ViSTS (tiếng Việt) | `experiments/2026-12-03-D12-vists-existing/` |
 | Phân tích phần C (so sánh ghép cặp, độ dài, PAWS, độ trùng từ, tokenizer, failure cases) | `experiments/2026-12-03-ANA-new-data/` |
 | Tìm kiếm, alignment/uniformity | `experiments/2026-11-30-A15-public-analysis/`, `experiments/2026-12-01-A15-ours-analysis/` |
+| Thí nghiệm "sửa câu có kiểm soát" và cặp STS-B khác 1 từ (B4) | `experiments/2026-12-09-PRB-perturbation-probe/` (`summary.md`, `results.json`, `part2_one_edit.json`, `perturbations.jsonl`) |
+| Thêm câu âm (C9, Insight 6) | `experiments/2026-11-30-B07-simcse-nobatchnorm-1m-seed42/`, `experiments/2026-12-03-C10-simcse-neg-mlm15-1m-seed42/`, `experiments/2026-12-04-C11-simcse-neg-insert15-1m-seed42/`, `experiments/2026-12-04-C12-simcse-neg-delete15-1m-seed42/` |

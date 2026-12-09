@@ -1,0 +1,101 @@
+{
+ "_doc": "PRB (2026-12-09): controlled perturbation probe of what DiffCSE vs SimCSE sentence embeddings are sensitive to (Part 1: synthetic word-level edits of STS-B test sentences, existing checkpoints, eval-only fp32, no training) + read-only analysis of STS-B test pairs that differ by one word on the saved D11 cosines (Part 2). Read by /AIClub_NAS/core_baotg/khang/CS221/code/scripts/probe_perturbation.py. Models/encoder/pooler copied from D11.json, D11_ours.json, D11_more.json (D04 = same settings as the D01/D02 RoBERTa rows). STS-B test sentences are already lowercased and tokenized (punctuation = separate whitespace tokens), so 'alphabetic word' = whitespace token with str.isalpha().",
+ "_hypotheses": {
+  "_registered": "2026-12-09, written before any full run; not to be changed after seeing results. 'sensitivity' = mean over sentences of 1 - ns, ns = (cos(s,s') - mu_rand)/(1 - mu_rand); 'AUC' = Mann-Whitney P(cos(s,control) > cos(s,perturbed)) over sentences (ties 1/2). CI = 95% percentile bootstrap over source sentences (1000 resamples, seed 42), paired (same resampled sentences for every term); 'supported' requires the CI to exclude 0 in the stated direction. Each hypothesis is assessed per model pair; both metrics are reported, sensitivity is the primary metric, AUC the scale-free check.",
+  "H1": "DiffCSE is more sensitive than SimCSE to mlm_replace_k (its training corruption): for each SimCSE/DiffCSE pair (public BERT, ours BERT A02/A05, public RoBERTa, ours RoBERTa D01/D02), sensitivity(DiffCSE) - sensitivity(SimCSE) > 0 for k = 1, 2, 3.",
+  "H2": "This advantage is smaller or absent for swap_2 and negation. Assessed per pair and contrast ONLY where H1 is 'supported' for that pair at the reference type (mlm_replace_2 for swap_2: both change two word positions; mlm_replace_1 for negation: both one-word edits); otherwise 'not applicable'. Primary statistic (scale-free, so a uniform c-fold sensitivity difference gives 0): log(sens_D/sens_S)[reference] - log(sens_D/sens_S)[other]. 'supported (smaller)' if its CI lies above 0; else 'supported (absent)' if the (D-S) sensitivity CI for the other type includes 0 or lies below 0; else 'not supported'. The absolute difference-in-differences (D-S)[reference] - (D-S)[other] (sensitivity and AUC) is reported as secondary only; the AUC one is the counterpart used by the disagreement rule.",
+  "H3": "SANITY CHECK, not a finding (expected by construction: more edits -> lower cosine). Sensitivity increases with k for all models: sensitivity(mlm_replace_2) - sensitivity(mlm_replace_1) > 0 and sensitivity(mlm_replace_3) - sensitivity(mlm_replace_2) > 0, per model.",
+  "H4": "Transfer-config DiffCSE (lambda=0.05) is more sensitive to mlm_replace_k than STS-config DiffCSE (lambda=0.005): sensitivity(trans) - sensitivity(sts) > 0 for k = 1, 2, 3, for each lambda pair (public BERT, public RoBERTa, ours BERT D03 vs A05, ours RoBERTa D04 vs D02). Caveat fixed in advance: the pairs also differ in learning rate and mask ratio (D04 also batch 128), so a difference is a config effect, not a pure lambda effect.",
+  "decision_rules": "Computed by the script (results.json 'verdicts', summary.md verdict table). Every predicted direction is > 0. Sensitivity is the primary metric; the AUC version of the same contrast is the scale-free check. Per cell (unit x k, or unit x step for H3): 'inconclusive' if the sensitivity and AUC point estimates have opposite non-zero signs (sensitivity and AUC disagree in direction); else 'supported' if the sensitivity CI lies above 0; else 'not supported'. Per unit (pair or model): 'supported' if all its cells (k = 1, 2, 3 for H1/H4; both steps for H3) are supported; 'inconclusive' if none is 'not supported' but at least one is inconclusive; else 'not supported'. Overall: number of supported units out of the units evaluated (4 pairs for H1 and H4; 4 pairs x 2 contrasts for H2, after the H1 condition; 12 models for H3). No multiple-comparison correction is applied (about 12 tests per hypothesis per metric); verdicts are per unit and descriptive.",
+  "exploratory": "No verdict: plausibility ratio mean(1-cos)[mlm_replace_1] / mean(1-cos)[random_replace_1] per model (same edit position, mu_rand cancels: plausible vs implausible replacement, the closest analogue of the RTD training signal), with DiffCSE - SimCSE and trans - sts on its log."
+ },
+ "_hypotheses_revision": "2026-12-09: the decision rules above were revised BEFORE the full run, after an independent methodology review (/AIClub_NAS/core_baotg/khang/CS221/notes/review_2026-12-09_probe_perturbation.md) that had seen only smoke outputs (30 and 200 sources; plumbing only), not the full run. Why: (B1) as first written, H2's 'absent' branch held automatically whenever H1 failed, so H2 could not fail -> H2 is now assessed only where H1 is supported for the reference type; (B2) the absolute difference-in-differences is confounded with edit size (swap/negation sensitivities are ~3x smaller than mlm_replace), so a uniform c-fold DiffCSE/SimCSE difference would look type-specific -> the primary H2 statistic is now a log-ratio contrast. Also added: explicit metric priority and 'inconclusive' rule, computed verdict table and aggregation rule, H3 labelled a sanity check, the no-multiple-comparison-correction note, the exploratory plausibility ratio, and the whole-sentence negator check for negation. The H1, H3 and H4 claims are unchanged. Original H2 text: 'This advantage is smaller or absent for swap_2 and negation: for each pair, difference-in-differences (D-S)[mlm_replace_2] - (D-S)[swap_2] > 0 and (D-S)[mlm_replace_1] - (D-S)[negation] > 0 (smaller), or the (D-S) CI for swap_2 / negation includes 0 or lies below 0 (absent).'",
+ "_caveats": "mlm_replace uses the DistilBERT-base-uncased generator for every model (DiffCSE-RoBERTa was trained with a distilroberta-base generator). control_punct is a near-identity edit (drop/append final punctuation), not an exact copy, and its sensitivity differs by model (not subtracted in H1/H4). Sensitivity CIs treat mu_rand as fixed (5,000 random pairs); mu_rand differs a lot between models, so sensitivity depends on this affine normalisation (hence the AUC check and the mu_rand-free plausibility ratio). negation inserts 'not' after the first auxiliary token even when it is a main verb (has/have/had/do/does/did), which can give ungrammatical text ('has not a stick'). About 39% of mlm_replace edit sites are stopwords, while random_replace draws uniformly over word types (mostly rarer content words), so mlm vs random replacement also differs in word frequency / part of speech, not only plausibility. swap_2 often swaps words of different parts of speech (word salad), so it tests order / semantic-role sensitivity on ungrammatical text; delete_1 can also be ungrammatical. AUC is unpaired (control vs perturbed cosines across sentences) and can saturate at 1.0 for large edits (mlm_replace_3), so AUC differences there are uninformative.",
+ "run_id": "PRB",
+ "out_dir": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-09-PRB-perturbation-probe",
+ "batch_size": 64,
+ "max_length": 512,
+ "bootstrap": {"resamples": 1000, "seed": 42, "ci": 0.95},
+ "source": {
+  "format": "senteval_stsb",
+  "path": "/AIClub_NAS/core_baotg/khang/CS221/data/senteval/STS/STSBenchmark/sts-test.csv",
+  "min_words": 8,
+  "max_words": 30,
+  "n_sources": 1000,
+  "seed": 42
+ },
+ "perturbation": {
+  "seed": 42,
+  "types": ["control_punct", "mlm_replace_1", "mlm_replace_2", "mlm_replace_3", "random_replace_1", "swap_2", "delete_1", "negation"],
+  "generator": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/distilbert-base-uncased",
+  "generator_device": "cpu",
+  "mlm_top_k": 10,
+  "_mlm_doc": "The k chosen words (first k of a seeded permutation of the alphabetic positions; mlm_replace_1, random_replace_1 and delete_1 edit the same position) are each replaced by one [MASK], masked jointly; per mask the top mlm_top_k vocabulary tokens by logit that are alphabetic, not '##' subwords, not special tokens and not the original word are kept and one is sampled with probability proportional to softmax(logit) renormalised over them.",
+  "control_append": ".",
+  "_control_doc": "control_punct: if the last whitespace token has no alphanumeric character it is dropped, otherwise control_append is appended as a new token.",
+  "swap_min_len": 3,
+  "_swap_doc": "swap_2: positions i < j of alphabetic words with len >= swap_min_len, not in stopwords, j - i >= 2, different words; one pair drawn uniformly.",
+  "negation_token": "not",
+  "auxiliaries": ["is", "are", "was", "were", "am", "can", "could", "will", "would", "should", "does", "do", "did", "has", "have", "had", "may", "might", "must"],
+  "already_negated": ["not", "n't", "'t", "never", "no", "nothing", "nobody", "none"],
+  "_negation_doc": "negation: insert negation_token after the first auxiliary; sources containing any token of already_negated anywhere (STS-B writes contractions as \"don 't\" / \"is n't\") or without an auxiliary are skipped (counted).",
+  "stopwords": ["i", "me", "my", "myself", "we", "our", "ours", "ourselves", "you", "your", "yours", "yourself", "yourselves", "he", "him", "his", "himself", "she", "her", "hers", "herself", "it", "its", "itself", "they", "them", "their", "theirs", "themselves", "what", "which", "who", "whom", "this", "that", "these", "those", "am", "is", "are", "was", "were", "be", "been", "being", "have", "has", "had", "having", "do", "does", "did", "doing", "a", "an", "the", "and", "but", "if", "or", "because", "as", "until", "while", "of", "at", "by", "for", "with", "about", "against", "between", "into", "through", "during", "before", "after", "above", "below", "to", "from", "up", "down", "in", "out", "on", "off", "over", "under", "again", "further", "then", "once", "here", "there", "when", "where", "why", "how", "all", "any", "both", "each", "few", "more", "most", "other", "some", "such", "no", "nor", "not", "only", "own", "same", "so", "than", "too", "very", "can", "will", "just", "don", "should", "now", "would", "could", "said", "says", "also"]
+ },
+ "random_pairs": {"n": 5000, "seed": 42},
+ "validation": {
+  "_doc": "Before encoding, re-encode STS-B test with this model and compare the per-pair cosines with the saved D11 ones (same Encoder) -> stop if max |diff| > tolerance.",
+  "model": "diffcse_bert_pub",
+  "saved_cos": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.stsb_test.cos.npy",
+  "tolerance": 0.0001
+ },
+ "models": {
+  "simcse_bert_pub": {"label": "SimCSE-BERT (public)", "path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased", "encoder": "pooler", "pooler": "cls_before_pooler",
+                      "stsb_cos_prefix": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.stsb_test"},
+  "diffcse_bert_pub": {"label": "DiffCSE-BERT (public -sts)", "path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-sts", "encoder": "pooler", "pooler": "cls_before_pooler",
+                       "stsb_cos_prefix": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.stsb_test"},
+  "simcse_bert_A02": {"label": "SimCSE-BERT (ours A02)", "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A02-simcse-1m-seed42/out", "encoder": "pooler", "pooler": "cls_before_pooler",
+                      "stsb_cos_prefix": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.stsb_test"},
+  "diffcse_bert_A05": {"label": "DiffCSE-BERT (ours A05)", "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-A05-diffcse-1m-seed42/ckpt_stripped", "encoder": "pooler", "pooler": "cls_before_pooler",
+                       "stsb_cos_prefix": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.stsb_test"},
+  "simcse_roberta_pub": {"label": "SimCSE-RoBERTa (public)", "path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base", "encoder": "pooler", "pooler": "cls_before_pooler",
+                         "stsb_cos_prefix": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public.stsb_test"},
+  "diffcse_roberta_pub": {"label": "DiffCSE-RoBERTa (public -sts)", "path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-sts", "encoder": "pooler", "pooler": "cls_before_pooler",
+                          "stsb_cos_prefix": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.stsb_test"},
+  "simcse_roberta_D01": {"label": "SimCSE-RoBERTa (ours D01)", "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D01-simcse-roberta-base-gen-distilroberta-base-lr1e-5-1m-seed42/out", "encoder": "pooler", "pooler": "cls_before_pooler",
+                         "stsb_cos_prefix": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.stsb_test"},
+  "diffcse_roberta_D02": {"label": "DiffCSE-RoBERTa (ours D02)", "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D02-diffcse-roberta-base-gen-distilroberta-base-lr1e-5-mask0.20-1m-seed42/out", "encoder": "pooler", "pooler": "cls_before_pooler",
+                          "stsb_cos_prefix": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02.stsb_test"},
+  "diffcse_bert_trans_pub": {"label": "DiffCSE-BERT (public -trans)", "path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-trans", "encoder": "pooler", "pooler": "cls_before_pooler"},
+  "diffcse_roberta_trans_pub": {"label": "DiffCSE-RoBERTa (public -trans)", "path": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-roberta-base-trans", "encoder": "pooler", "pooler": "cls_before_pooler"},
+  "diffcse_bert_trans_D03": {"label": "DiffCSE-BERT transfer cfg (ours D03)", "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D03-diffcse-lr2e-6-mask0.15-lam0.05-1m-seed42/out", "encoder": "pooler", "pooler": "cls_before_pooler"},
+  "diffcse_roberta_trans_D04": {"label": "DiffCSE-RoBERTa transfer cfg (ours D04)", "path": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-04-D04-diffcse-roberta-base-gen-distilroberta-base-lr3e-6-mask0.15-lam0.05-bs128-1m-seed42/out", "encoder": "pooler", "pooler": "cls_before_pooler"}
+ },
+ "pairs": [
+  {"name": "public_bert", "simcse": "simcse_bert_pub", "diffcse": "diffcse_bert_pub"},
+  {"name": "ours_bert", "simcse": "simcse_bert_A02", "diffcse": "diffcse_bert_A05"},
+  {"name": "public_roberta", "simcse": "simcse_roberta_pub", "diffcse": "diffcse_roberta_pub"},
+  {"name": "ours_roberta", "simcse": "simcse_roberta_D01", "diffcse": "diffcse_roberta_D02"}
+ ],
+ "lambda_pairs": [
+  {"name": "public_bert", "sts": "diffcse_bert_pub", "trans": "diffcse_bert_trans_pub"},
+  {"name": "public_roberta", "sts": "diffcse_roberta_pub", "trans": "diffcse_roberta_trans_pub"},
+  {"name": "ours_bert", "sts": "diffcse_bert_A05", "trans": "diffcse_bert_trans_D03"},
+  {"name": "ours_roberta", "sts": "diffcse_roberta_D02", "trans": "diffcse_roberta_trans_D04"}
+ ],
+ "h2_contrasts": [{"other": "swap_2", "reference": "mlm_replace_2"}, {"other": "negation", "reference": "mlm_replace_1"}],
+ "k_trend_types": ["mlm_replace_1", "mlm_replace_2", "mlm_replace_3"],
+ "h1_types": ["mlm_replace_1", "mlm_replace_2", "mlm_replace_3"],
+ "plausibility_contrast": {"plausible": "mlm_replace_1", "implausible": "random_replace_1"},
+ "metrics": ["sensitivity", "auc"],
+ "n_examples_per_type": 3,
+ "part2": {
+  "_doc": "STS-B test pairs (same loader/order as D11) whose lowercased word_regex token lists differ by exactly one substitution (same length, one position differs) or one insertion/deletion (length differs by 1, removing one token of the longer gives the shorter). Saved D11 cosines of the models in 'pairs' (stsb_cos_prefix) are verified first: data sha256 + n pairs = result JSON, Spearman recomputed = saved value (|diff| <= verify_tolerance). Metrics x100: Spearman, pairwise ranking accuracy (pairs of items with different gold; cosine ties count 1/2).",
+  "word_regex": "\\w+",
+  "verify_tolerance": 1e-06,
+  "gold_bins": [0, 1, 2, 3, 4, 5],
+  "max_examples": 10,
+  "min_n": 30,
+  "low_power_n": 100,
+  "_min_n_doc": "Subsets with n < min_n: 'not estimable' (descriptives and examples only, no Spearman / pairwise accuracy). A metric whose bootstrap CI is n/a (NaN replicates) is also printed as 'not estimable'. Subsets with n < low_power_n are labelled low-powered."
+ }
+}

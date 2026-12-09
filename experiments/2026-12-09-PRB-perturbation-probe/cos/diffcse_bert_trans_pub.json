@@ -1,0 +1,56 @@
+{
+  "key": {
+    "model": "/AIClub_NAS/core_baotg/khang/cache/cs221_models/voidism/diffcse-bert-base-uncased-trans",
+    "revision": "77046440b79536bb8d37842cf86034f69a8577bd",
+    "encoder": {
+      "encoder": "pooler",
+      "pooler": "cls_before_pooler",
+      "truncation_max_length": 512
+    },
+    "perturbations_sha256": "46b6c43604aba983ee229e666fa2b774c33284bbaaf5f3e7fa38c8937530d4aa",
+    "random_pairs": {
+      "n": 5000,
+      "seed": 42
+    },
+    "code_sha256": {
+      "probe_perturbation.py": "3d1f4c5a13d57e73205e7b4ec78c9a9d0ff6c2024f741f2c7c367d41fedb0021",
+      "encode.py": "dfb63f86b503208ed8b6d9b6e262ed4873b2b1587427d4c96a0735bdec7b7a55",
+      "eval_new_datasets.py": "fbea9ae46ed2e3815945bc8d4f5c1b8bdeb99db27ca4ed31f9e255456dead849"
+    }
+  },
+  "layout": "rows = types, cols = source_id; NaN = type skipped",
+  "types": [
+    "control_punct",
+    "mlm_replace_1",
+    "mlm_replace_2",
+    "mlm_replace_3",
+    "random_replace_1",
+    "swap_2",
+    "delete_1",
+    "negation"
+  ],
+  "shape": [
+    8,
+    1000
+  ],
+  "n_texts": 8467,
+  "mu_rand": 0.6572249192637362,
+  "utc_time": "2026-12-09T08:10:44+00:00",
+  "code": {
+    "commit": "9aa83ea988da6cf154b6079ad9344c58c23794d8",
+    "dirty": false
+  },
+  "host": "<host>",
+  "device": "Tesla P40",
+  "cuda_visible_devices": "0",
+  "torch": "1.7.1+cu110",
+  "transformers": "4.2.1",
+  "python": "/AIClub_NAS/core_baotg/khang/envs/cs221-diffcse/bin/python",
+  "argv": [
+    "probe_perturbation.py",
+    "--config",
+    "/AIClub_NAS/core_baotg/khang/CS221/code/configs/probe_perturbation.json",
+    "--exp-dir",
+    "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-09-PRB-perturbation-probe"
+  ]
+}

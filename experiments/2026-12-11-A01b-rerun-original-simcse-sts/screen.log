@@ -1,0 +1,17 @@
+[eval] simcse_bert (/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased, cls_before_pooler) start 2026-12-11T11:30:05+00:00
+[eval] simcse_bert done; table:
++------+------+------+------+------+------+------+------+
+|  MR  |  CR  | SUBJ | MPQA | SST2 | TREC | MRPC | Avg. |
++------+------+------+------+------+------+------+------+
+| 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
++------+------+------+------+------+------+------+------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased {"STS12": "68.40", "STS13": "82.41", "STS14": "74.38", "STS15": "80.91", "STS16": "78.56", "STSBenchmark": "76.85", "SICKRelatedness": "72.23", "Avg.": "76.25"}
+[eval] simcse_roberta (/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base, cls_before_pooler) start 2026-12-11T11:32:53+00:00
+[eval] simcse_roberta done; table:
++------+------+------+------+------+------+------+------+
+|  MR  |  CR  | SUBJ | MPQA | SST2 | TREC | MRPC | Avg. |
++------+------+------+------+------+------+------+------+
+| 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
++------+------+------+------+------+------+------+------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-roberta-base {"STS12": "70.15", "STS13": "81.77", "STS14": "73.24", "STS15": "81.35", "STS16": "80.65", "STSBenchmark": "80.22", "SICKRelatedness": "68.56", "Avg.": "76.56"}
+[eval] finished 2026-12-11T11:34:11+00:00

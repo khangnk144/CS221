@@ -1,0 +1,3 @@
+key	model	pooler	paper_avg
+simcse_bert	princeton-nlp/unsup-simcse-bert-base-uncased	cls_before_pooler	76.25
+simcse_roberta	princeton-nlp/unsup-simcse-roberta-base	cls_before_pooler	76.57

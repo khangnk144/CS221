@@ -1,0 +1,91 @@
+2026-12-11 11:10:43,323 WARNING analyze_new_data: Code repo is dirty (tracked files modified): commit 9aa83ea988da6cf154b6079ad9344c58c23794d8 does not fully describe this run
+2026-12-11 11:10:50,425 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_pub; sts12_vi skipped for this model
+2026-12-11 11:10:50,425 INFO analyze_new_data: No vi results configured for diffcse_roberta_trans_pub; sts12_vi skipped for this model
+2026-12-11 11:10:50,425 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_D03; sts12_vi skipped for this model
+2026-12-11 11:10:51,129 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_pub; sts13_vi skipped for this model
+2026-12-11 11:10:51,129 INFO analyze_new_data: No vi results configured for diffcse_roberta_trans_pub; sts13_vi skipped for this model
+2026-12-11 11:10:51,129 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_D03; sts13_vi skipped for this model
+2026-12-11 11:10:52,169 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_pub; sts14_vi skipped for this model
+2026-12-11 11:10:52,169 INFO analyze_new_data: No vi results configured for diffcse_roberta_trans_pub; sts14_vi skipped for this model
+2026-12-11 11:10:52,169 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_D03; sts14_vi skipped for this model
+2026-12-11 11:10:53,137 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_pub; sts15_vi skipped for this model
+2026-12-11 11:10:53,138 INFO analyze_new_data: No vi results configured for diffcse_roberta_trans_pub; sts15_vi skipped for this model
+2026-12-11 11:10:53,138 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_D03; sts15_vi skipped for this model
+2026-12-11 11:10:54,201 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_pub; sts16_vi skipped for this model
+2026-12-11 11:10:54,201 INFO analyze_new_data: No vi results configured for diffcse_roberta_trans_pub; sts16_vi skipped for this model
+2026-12-11 11:10:54,201 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_D03; sts16_vi skipped for this model
+2026-12-11 11:10:54,867 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_pub; stsb_vi skipped for this model
+2026-12-11 11:10:54,868 INFO analyze_new_data: No vi results configured for diffcse_roberta_trans_pub; stsb_vi skipped for this model
+2026-12-11 11:10:54,868 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_D03; stsb_vi skipped for this model
+2026-12-11 11:10:55,696 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_pub; sickr_vi skipped for this model
+2026-12-11 11:10:55,697 INFO analyze_new_data: No vi results configured for diffcse_roberta_trans_pub; sickr_vi skipped for this model
+2026-12-11 11:10:55,697 INFO analyze_new_data: No vi results configured for diffcse_bert_trans_D03; sickr_vi skipped for this model
+2026-12-11 11:10:55,697 INFO analyze_new_data: Loaded and verified 111 cells (0 missing)
+2026-12-11 11:10:58,182 INFO analyze_new_data: ana1 bert_oursD_vs_pubS stsb_test                D-S = +2.83 [1.4004258253775348, 4.179204260978181]
+2026-12-11 11:11:00,519 INFO analyze_new_data: ana1 roberta_oursD_vs_pubS stsb_test                D-S = -1.04 [-2.1556709269144405, 0.21194044274420298]
+2026-12-11 11:11:02,190 INFO analyze_new_data: ana1 bert_oursD_vs_pubS biosses                  D-S = +4.44 [-2.2595341758590797, 10.72496080981925]
+2026-12-11 11:11:03,960 INFO analyze_new_data: ana1 roberta_oursD_vs_pubS biosses                  D-S = -0.76 [-7.321772925260197, 5.575606783537581]
+2026-12-11 11:11:05,742 INFO analyze_new_data: ana1 bert_oursD_vs_pubS sts17_en_en              D-S = +1.58 [-0.7494694497285944, 3.7859934207170025]
+2026-12-11 11:11:07,572 INFO analyze_new_data: ana1 roberta_oursD_vs_pubS sts17_en_en              D-S = +0.78 [-1.6216879511185105, 3.4672999402213684]
+2026-12-11 11:11:09,439 INFO analyze_new_data: ana1 bert_oursD_vs_pubS sts22_en                 D-S = +1.60 [-0.5673218642006475, 3.9961799485220535]
+2026-12-11 11:11:11,246 INFO analyze_new_data: ana1 roberta_oursD_vs_pubS sts22_en                 D-S = +0.24 [-1.6136364421449072, 2.1866649904632767]
+2026-12-11 11:11:16,587 INFO analyze_new_data: ana1 bert_oursD_vs_pubS paws_labeled_final_test  D-S = -3.24 [-3.859857198661712, -2.6331650703287126]
+2026-12-11 11:11:21,961 INFO analyze_new_data: ana1 roberta_oursD_vs_pubS paws_labeled_final_test  D-S = -1.73 [-2.159932642670756, -1.287841820021417]
+2026-12-11 11:11:25,255 INFO analyze_new_data: ana1 bert_oursD_vs_pubS sts12_vi                 D-S = -2.91 [-3.888679487237725, -1.9221627582523928]
+2026-12-11 11:11:28,307 INFO analyze_new_data: ana1 roberta_oursD_vs_pubS sts12_vi                 D-S = -0.98 [-2.2996378044517045, 0.4360306413225075]
+2026-12-11 11:11:30,579 INFO analyze_new_data: ana1 bert_oursD_vs_pubS sts13_vi                 D-S = -2.46 [-4.029669853635751, -0.8121852997019657]
+2026-12-11 11:11:33,220 INFO analyze_new_data: ana1 roberta_oursD_vs_pubS sts13_vi                 D-S = -2.19 [-4.4931123357327145, 0.20546788624615936]
+2026-12-11 11:11:36,945 INFO analyze_new_data: ana1 bert_oursD_vs_pubS sts14_vi                 D-S = -1.99 [-3.0301019212533356, -0.9526765903219949]
+2026-12-11 11:11:40,884 INFO analyze_new_data: ana1 roberta_oursD_vs_pubS sts14_vi                 D-S = +4.76 [3.298324298159171, 6.245284721445516]
+2026-12-11 11:11:44,002 INFO analyze_new_data: ana1 bert_oursD_vs_pubS sts15_vi                 D-S = -1.54 [-2.792527290422306, -0.34394230555029714]
+2026-12-11 11:11:47,427 INFO analyze_new_data: ana1 roberta_oursD_vs_pubS sts15_vi                 D-S = +0.97 [-0.6697508895970874, 2.653505280460555]
+2026-12-11 11:11:49,708 INFO analyze_new_data: ana1 bert_oursD_vs_pubS sts16_vi                 D-S = -1.26 [-2.90908151410027, 0.3902195947283342]
+2026-12-11 11:11:51,987 INFO analyze_new_data: ana1 roberta_oursD_vs_pubS sts16_vi                 D-S = +0.58 [-1.4264374416815284, 2.690037166043324]
+2026-12-11 11:11:54,447 INFO analyze_new_data: ana1 bert_oursD_vs_pubS stsb_vi                  D-S = -1.29 [-3.0792587705254983, 0.33022996794024706]
+2026-12-11 11:11:56,826 INFO analyze_new_data: ana1 roberta_oursD_vs_pubS stsb_vi                  D-S = +1.93 [-0.5568388483434538, 4.167918652068085]
+2026-12-11 11:12:03,596 INFO analyze_new_data: ana1 bert_oursD_vs_pubS sickr_vi                 D-S = +0.87 [0.37897854688077603, 1.4095168904708812]
+2026-12-11 11:12:11,513 INFO analyze_new_data: ana1 roberta_oursD_vs_pubS sickr_vi                 D-S = -0.38 [-1.0174296539414018, 0.306449857488568]
+2026-12-11 11:12:11,514 INFO analyze_new_data: ana1 bert_oursD_vs_pubS vists_avg                D-S = -1.51 [-1.98, -1.04]
+2026-12-11 11:12:11,514 INFO analyze_new_data: ana1 roberta_oursD_vs_pubS vists_avg                D-S = +0.67 [0.01, 1.36]
+2026-12-11 11:12:11,580 INFO analyze_new_data: Wrote /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-11-ANA2-ours-diffcse-vs-public-simcse/ana1_paired_bootstrap.json
+2026-12-11 11:12:13,038 WARNING analyze_new_data: sts22_en bucket 1-128: only 5 pairs (< 10) -> no Spearman
+2026-12-11 11:12:20,312 INFO analyze_new_data: ana2 sts22_en: [('1-128', 5), ('129-512', 80), ('>512 (truncated)', 112)]
+2026-12-11 11:12:29,564 INFO analyze_new_data: ana2 stsb_test: [('short (<= 13)', 783), ('long (> 13)', 596)]
+2026-12-11 11:12:29,623 INFO analyze_new_data: Wrote /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-11-ANA2-ours-diffcse-vs-public-simcse/ana2_length.json
+2026-12-11 11:12:30,103 INFO analyze_new_data: Wrote /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-11-ANA2-ours-diffcse-vs-public-simcse/ana3_paws.json
+2026-12-11 11:12:43,305 INFO analyze_new_data: Wrote /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-11-ANA2-ours-diffcse-vs-public-simcse/ana4_overlap_stsb.json
+2026-12-11 11:12:50,163 INFO analyze_new_data: ana5 bert-base-uncased: {'stsb_vi': 24.14, 'stsb_test': 12.38}
+2026-12-11 11:12:51,221 INFO analyze_new_data: ana5 roberta-base: no backend normalizer (byte-level BPE keeps the raw text)
+2026-12-11 11:12:57,305 INFO analyze_new_data: ana5 roberta-base: {'stsb_vi': 52.73, 'stsb_test': 12.97}
+2026-12-11 11:13:00,361 INFO analyze_new_data: ana5 bert-base-multilingual-cased: {'stsb_vi': 16.9, 'stsb_test': 13.87}
+2026-12-11 11:13:00,462 INFO analyze_new_data: Wrote /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-11-ANA2-ours-diffcse-vs-public-simcse/ana5_tokenizers.json
+2026-12-11 11:13:00,616 INFO analyze_new_data: ana6 bert_oursD_vs_pubS x stsb_test: top-50 DiffCSE errors, SimCSE also wrong in 37
+2026-12-11 11:13:00,617 WARNING analyze_new_data: ana6 roberta_oursD_vs_pubS x stsb_test: only 1 pairs meet diffcse_right_simcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:00,734 INFO analyze_new_data: ana6 roberta_oursD_vs_pubS x stsb_test: top-50 DiffCSE errors, SimCSE also wrong in 43
+2026-12-11 11:13:00,736 WARNING analyze_new_data: ana6 bert_oursD_vs_pubS x biosses: only 1 pairs meet diffcse_right_simcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:00,737 WARNING analyze_new_data: ana6 bert_oursD_vs_pubS x biosses: only 2 pairs meet simcse_right_diffcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:01,042 INFO analyze_new_data: ana6 bert_oursD_vs_pubS x biosses: top-50 DiffCSE errors, SimCSE also wrong in 14
+2026-12-11 11:13:01,042 WARNING analyze_new_data: ana6 roberta_oursD_vs_pubS x biosses: only 1 pairs meet diffcse_right_simcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:01,043 WARNING analyze_new_data: ana6 roberta_oursD_vs_pubS x biosses: only 1 pairs meet simcse_right_diffcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:01,280 INFO analyze_new_data: ana6 roberta_oursD_vs_pubS x biosses: top-50 DiffCSE errors, SimCSE also wrong in 20
+2026-12-11 11:13:01,283 WARNING analyze_new_data: ana6 bert_oursD_vs_pubS x sts17_en_en: only 0 pairs meet diffcse_right_simcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:01,283 WARNING analyze_new_data: ana6 bert_oursD_vs_pubS x sts17_en_en: only 0 pairs meet simcse_right_diffcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:01,393 INFO analyze_new_data: ana6 bert_oursD_vs_pubS x sts17_en_en: top-50 DiffCSE errors, SimCSE also wrong in 17
+2026-12-11 11:13:01,394 WARNING analyze_new_data: ana6 roberta_oursD_vs_pubS x sts17_en_en: only 0 pairs meet diffcse_right_simcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:01,394 WARNING analyze_new_data: ana6 roberta_oursD_vs_pubS x sts17_en_en: only 1 pairs meet simcse_right_diffcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:01,493 INFO analyze_new_data: ana6 roberta_oursD_vs_pubS x sts17_en_en: top-50 DiffCSE errors, SimCSE also wrong in 15
+2026-12-11 11:13:01,496 WARNING analyze_new_data: ana6 bert_oursD_vs_pubS x sts22_en: only 0 pairs meet diffcse_right_simcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:01,496 WARNING analyze_new_data: ana6 bert_oursD_vs_pubS x sts22_en: only 0 pairs meet simcse_right_diffcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:05,759 INFO analyze_new_data: ana6 bert_oursD_vs_pubS x sts22_en: top-50 DiffCSE errors, SimCSE also wrong in 34
+2026-12-11 11:13:05,759 WARNING analyze_new_data: ana6 roberta_oursD_vs_pubS x sts22_en: only 0 pairs meet diffcse_right_simcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:05,759 WARNING analyze_new_data: ana6 roberta_oursD_vs_pubS x sts22_en: only 0 pairs meet simcse_right_diffcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:10,816 INFO analyze_new_data: ana6 roberta_oursD_vs_pubS x sts22_en: top-50 DiffCSE errors, SimCSE also wrong in 34
+2026-12-11 11:13:10,974 INFO analyze_new_data: ana6 bert_oursD_vs_pubS x paws_labeled_final_test: top-50 DiffCSE errors, SimCSE also wrong in 50
+2026-12-11 11:13:10,977 WARNING analyze_new_data: ana6 roberta_oursD_vs_pubS x paws_labeled_final_test: only 2 pairs meet diffcse_right_simcse_wrong (right <= 0.10, wrong >= 0.30); showing the top-3 by error gap anyway, flagged meets_thresholds
+2026-12-11 11:13:11,161 INFO analyze_new_data: ana6 roberta_oursD_vs_pubS x paws_labeled_final_test: top-50 DiffCSE errors, SimCSE also wrong in 50
+2026-12-11 11:13:11,208 INFO analyze_new_data: ana6 bert_oursD_vs_pubS x stsb_vi: top-50 DiffCSE errors, SimCSE also wrong in 49
+2026-12-11 11:13:11,246 INFO analyze_new_data: ana6 roberta_oursD_vs_pubS x stsb_vi: top-50 DiffCSE errors, SimCSE also wrong in 50
+2026-12-11 11:13:11,314 INFO analyze_new_data: ana6 bert_oursD_vs_pubS x sickr_vi: top-50 DiffCSE errors, SimCSE also wrong in 50
+2026-12-11 11:13:11,355 INFO analyze_new_data: ana6 roberta_oursD_vs_pubS x sickr_vi: top-50 DiffCSE errors, SimCSE also wrong in 50
+2026-12-11 11:13:11,463 INFO analyze_new_data: Wrote /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-11-ANA2-ours-diffcse-vs-public-simcse/failure_cases.json
+2026-12-11 11:13:11,474 INFO analyze_new_data: Wrote /AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-11-ANA2-ours-diffcse-vs-public-simcse/summary.md

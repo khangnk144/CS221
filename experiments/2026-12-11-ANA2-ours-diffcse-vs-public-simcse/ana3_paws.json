@@ -1,0 +1,170 @@
+{
+  "dataset": "paws_labeled_final_test",
+  "n_pairs": 8000,
+  "n_pos": 3536,
+  "positive_rate_x100": 44.2,
+  "definition": "label 1 = paraphrase. AP/ROC-AUC x100 of cosine; chance AP = positive rate. Jaccard over lowercased \\w+ token sets; bag_equal = identical multiset of tokens.",
+  "models": {
+    "simcse_bert_pub": {
+      "ap": 52.52346349094049,
+      "roc_auc": 58.489817103950756,
+      "cos_mean_pos": 0.9749332052290639,
+      "cos_mean_neg": 0.9690242379918869,
+      "cos_median_pos": 0.9844890997878707,
+      "cos_median_neg": 0.9787293822110985,
+      "cos_gap_mean": 0.005908967237177043,
+      "saved_ap": 52.52346349094049,
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/simcse_bert.paws_labeled_final_test.json"
+    },
+    "diffcse_bert_pub": {
+      "ap": 50.84354222257065,
+      "roc_auc": 56.54611261636582,
+      "cos_mean_pos": 0.9908948804763046,
+      "cos_mean_neg": 0.9893597340804764,
+      "cos_median_pos": 0.9941914851148101,
+      "cos_median_neg": 0.9927834579195458,
+      "cos_gap_mean": 0.0015351463958281908,
+      "saved_ap": 50.84354222257065,
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-11-30-D11-new-en-public/results/diffcse_bert.paws_labeled_final_test.json"
+    },
+    "simcse_roberta_pub": {
+      "ap": 48.22360045326267,
+      "roc_auc": 54.86795634558621,
+      "cos_mean_pos": 0.9781567346188977,
+      "cos_mean_neg": 0.9740487616349559,
+      "cos_median_pos": 0.9872019771407157,
+      "cos_median_neg": 0.9844364119977025,
+      "cos_gap_mean": 0.004107972983941832,
+      "saved_ap": 48.22360045326267,
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/simcse_roberta_public.paws_labeled_final_test.json"
+    },
+    "diffcse_roberta_pub": {
+      "ap": 49.2042298670099,
+      "roc_auc": 56.2072085735659,
+      "cos_mean_pos": 0.9921627704728048,
+      "cos_mean_neg": 0.9902701450036996,
+      "cos_median_pos": 0.9950988084286045,
+      "cos_median_neg": 0.9938777904396845,
+      "cos_gap_mean": 0.0018926254691051803,
+      "saved_ap": 49.2042298670099,
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_sts_public.paws_labeled_final_test.json"
+    },
+    "simcse_bert_A02": {
+      "ap": 48.40001642252284,
+      "roc_auc": 54.91692147030442,
+      "cos_mean_pos": 0.9905182751680659,
+      "cos_mean_neg": 0.9891357889578574,
+      "cos_median_pos": 0.9935749771968375,
+      "cos_median_neg": 0.9923503263410367,
+      "cos_gap_mean": 0.0013824862102085334,
+      "saved_ap": 48.40001642252284,
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_bert_A02.paws_labeled_final_test.json"
+    },
+    "diffcse_bert_A05": {
+      "ap": 49.2848162207245,
+      "roc_auc": 55.5595942755721,
+      "cos_mean_pos": 0.9907970769785078,
+      "cos_mean_neg": 0.9893849080938,
+      "cos_median_pos": 0.9939331084554502,
+      "cos_median_neg": 0.9927177636041847,
+      "cos_gap_mean": 0.001412168884707854,
+      "saved_ap": 49.2848162207245,
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_bert_A05.paws_labeled_final_test.json"
+    },
+    "simcse_roberta_D01": {
+      "ap": 50.21406978444969,
+      "roc_auc": 56.96447332810295,
+      "cos_mean_pos": 0.9934860002234774,
+      "cos_mean_neg": 0.9918974205103707,
+      "cos_median_pos": 0.996156605892766,
+      "cos_median_neg": 0.9949459395174531,
+      "cos_gap_mean": 0.0015885797131067747,
+      "saved_ap": 50.21406978444969,
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/simcse_roberta_D01.paws_labeled_final_test.json"
+    },
+    "diffcse_roberta_D02": {
+      "ap": 46.49320355871518,
+      "roc_auc": 54.07211943917352,
+      "cos_mean_pos": 0.9934905398065151,
+      "cos_mean_neg": 0.9923826102119929,
+      "cos_median_pos": 0.9960871810806764,
+      "cos_median_neg": 0.9953093145794076,
+      "cos_gap_mean": 0.0011079295945222167,
+      "saved_ap": 46.49320355871518,
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-01-D11-new-en-ours/results/diffcse_roberta_D02.paws_labeled_final_test.json"
+    },
+    "diffcse_bert_trans_pub": {
+      "ap": 50.212590774169705,
+      "roc_auc": 56.87103160122611,
+      "cos_mean_pos": 0.9885670185885229,
+      "cos_mean_neg": 0.9864272893517713,
+      "cos_median_pos": 0.9921250251043612,
+      "cos_median_neg": 0.9902563075789559,
+      "cos_gap_mean": 0.002139729236751653,
+      "saved_ap": 50.212590774169705,
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_public.paws_labeled_final_test.json"
+    },
+    "diffcse_roberta_trans_pub": {
+      "ap": 49.35713698309363,
+      "roc_auc": 56.14288997753775,
+      "cos_mean_pos": 0.993125385436264,
+      "cos_mean_neg": 0.9916747642557974,
+      "cos_median_pos": 0.9955916322819112,
+      "cos_median_neg": 0.9944534829416511,
+      "cos_gap_mean": 0.0014506211804666824,
+      "saved_ap": 49.35713698309363,
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_roberta_trans_public.paws_labeled_final_test.json"
+    },
+    "diffcse_bert_trans_D03": {
+      "ap": 49.746195827959795,
+      "roc_auc": 56.43076677269335,
+      "cos_mean_pos": 0.9892701775439299,
+      "cos_mean_neg": 0.98743223142718,
+      "cos_median_pos": 0.9927469387146848,
+      "cos_median_neg": 0.9911405559873718,
+      "cos_gap_mean": 0.0018379461167499223,
+      "saved_ap": 49.746195827959795,
+      "source": "/AIClub_NAS/core_baotg/khang/CS221/experiments/2026-12-03-D11-new-en-more/results/diffcse_bert_trans_D03.paws_labeled_final_test.json"
+    }
+  },
+  "jaccard": {
+    "pos": {
+      "n": 3536,
+      "mean": 0.894128523280092,
+      "p10": 0.8181818181818182,
+      "p25": 0.8461538461538461,
+      "median": 0.8888888888888888,
+      "p75": 0.9375,
+      "p90": 1.0
+    },
+    "neg": {
+      "n": 4464,
+      "mean": 0.8944463468480192,
+      "p10": 0.8095238095238095,
+      "p25": 0.8421052631578947,
+      "median": 0.8888888888888888,
+      "p75": 0.9444444444444444,
+      "p90": 1.0
+    },
+    "ap_of_jaccard": 42.69537691129528,
+    "roc_auc_of_jaccard": 49.530219255299315
+  },
+  "bag_equal": {
+    "pos_rate_x100": 7.1832579185520355,
+    "neg_rate_x100": 13.418458781362009
+  },
+  "identical_text": {
+    "pos": 9,
+    "neg": 4
+  },
+  "key": {
+    "config_sha256": "e738f1ad35dfd0b88a21e03117ac52f75bbd55978e189acdd12dd3157e2708bc",
+    "script_sha256": "55498f7f50c8dc0ec94039941af1c32a4b22b2dafef4663ab46e74d966ab54f5"
+  },
+  "config": "/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/configs/analysis_ours_vs_public_simcse.json",
+  "code": {
+    "commit": "9aa83ea988da6cf154b6079ad9344c58c23794d8",
+    "dirty": true
+  },
+  "utc_time": "2026-12-11T11:12:30+00:00"
+}

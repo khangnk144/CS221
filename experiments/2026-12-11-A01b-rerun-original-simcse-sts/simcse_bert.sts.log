@@ -1,0 +1,99 @@
+2026-12-11 11:31:51,526 : ***** Transfer task : STS12 *****
+
+
+/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/diffcse/./SentEval/senteval/sts.py:42: VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray
+  sent1 = np.array([s.split() for s in sent1])[not_empty_idx]
+/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/diffcse/./SentEval/senteval/sts.py:43: VisibleDeprecationWarning: Creating an ndarray from ragged nested sequences (which is a list-or-tuple of lists-or-tuples-or ndarrays with different lengths or shapes) is deprecated. If you meant to do this, you must specify 'dtype=object' when creating the ndarray
+  sent2 = np.array([s.split() for s in sent2])[not_empty_idx]
+2026-12-11 11:31:56,249 : MSRpar : pearson = 0.6408, spearman = 0.6531
+2026-12-11 11:31:57,171 : MSRvid : pearson = 0.8645, spearman = 0.8563
+2026-12-11 11:31:57,858 : SMTeuroparl : pearson = 0.5178, spearman = 0.6202
+2026-12-11 11:31:59,140 : surprise.OnWN : pearson = 0.7495, spearman = 0.7091
+2026-12-11 11:31:59,815 : surprise.SMTnews : pearson = 0.6695, spearman = 0.5809
+2026-12-11 11:31:59,818 : ALL : Pearson = 0.7569,             Spearman = 0.6840
+2026-12-11 11:31:59,818 : ALL (weighted average) : Pearson = 0.7065,             Spearman = 0.7015
+2026-12-11 11:31:59,818 : ALL (average) : Pearson = 0.6884,             Spearman = 0.6839
+
+2026-12-11 11:31:59,823 : ***** Transfer task : STS13 (-SMT) *****
+
+
+2026-12-11 11:32:00,702 : FNWN : pearson = 0.6380, spearman = 0.6449
+2026-12-11 11:32:01,665 : headlines : pearson = 0.7935, spearman = 0.7977
+2026-12-11 11:32:02,424 : OnWN : pearson = 0.8687, spearman = 0.8435
+2026-12-11 11:32:02,427 : ALL : Pearson = 0.8210,             Spearman = 0.8241
+2026-12-11 11:32:02,427 : ALL (weighted average) : Pearson = 0.8020,             Spearman = 0.7956
+2026-12-11 11:32:02,427 : ALL (average) : Pearson = 0.7667,             Spearman = 0.7620
+
+2026-12-11 11:32:02,429 : ***** Transfer task : STS14 *****
+
+
+2026-12-11 11:32:03,916 : deft-forum : pearson = 0.6084, spearman = 0.5940
+2026-12-11 11:32:04,678 : deft-news : pearson = 0.7977, spearman = 0.7593
+2026-12-11 11:32:05,755 : headlines : pearson = 0.7789, spearman = 0.7670
+2026-12-11 11:32:06,816 : images : pearson = 0.8164, spearman = 0.7782
+2026-12-11 11:32:07,903 : OnWN : pearson = 0.8830, spearman = 0.8547
+2026-12-11 11:32:09,265 : tweet-news : pearson = 0.8075, spearman = 0.7353
+2026-12-11 11:32:09,268 : ALL : Pearson = 0.7810,             Spearman = 0.7438
+2026-12-11 11:32:09,268 : ALL (weighted average) : Pearson = 0.7940,             Spearman = 0.7591
+2026-12-11 11:32:09,268 : ALL (average) : Pearson = 0.7820,             Spearman = 0.7481
+
+2026-12-11 11:32:09,273 : ***** Transfer task : STS15 *****
+
+
+2026-12-11 11:32:10,837 : answers-forums : pearson = 0.7818, spearman = 0.7865
+2026-12-11 11:32:11,911 : answers-students : pearson = 0.7502, spearman = 0.7566
+2026-12-11 11:32:12,857 : belief : pearson = 0.8234, spearman = 0.8410
+2026-12-11 11:32:13,973 : headlines : pearson = 0.8211, spearman = 0.8263
+2026-12-11 11:32:15,037 : images : pearson = 0.8496, spearman = 0.8616
+2026-12-11 11:32:15,040 : ALL : Pearson = 0.8022,             Spearman = 0.8091
+2026-12-11 11:32:15,040 : ALL (weighted average) : Pearson = 0.8059,             Spearman = 0.8146
+2026-12-11 11:32:15,040 : ALL (average) : Pearson = 0.8052,             Spearman = 0.8144
+
+2026-12-11 11:32:15,045 : ***** Transfer task : STS16 *****
+
+
+2026-12-11 11:32:15,905 : answer-answer : pearson = 0.6943, spearman = 0.6929
+2026-12-11 11:32:16,227 : headlines : pearson = 0.8067, spearman = 0.8222
+2026-12-11 11:32:16,643 : plagiarism : pearson = 0.8518, spearman = 0.8614
+2026-12-11 11:32:17,313 : postediting : pearson = 0.8590, spearman = 0.8713
+2026-12-11 11:32:17,628 : question-question : pearson = 0.6994, spearman = 0.7000
+2026-12-11 11:32:17,630 : ALL : Pearson = 0.7757,             Spearman = 0.7856
+2026-12-11 11:32:17,630 : ALL (weighted average) : Pearson = 0.7832,             Spearman = 0.7907
+2026-12-11 11:32:17,630 : ALL (average) : Pearson = 0.7822,             Spearman = 0.7896
+
+2026-12-11 11:32:17,632 : 
+
+***** Transfer task : STSBenchmark*****
+
+
+2026-12-11 11:32:28,751 : train : pearson = 0.7974, spearman = 0.7770
+2026-12-11 11:32:31,934 : dev : pearson = 0.8223, spearman = 0.8245
+2026-12-11 11:32:34,624 : test : pearson = 0.7788, spearman = 0.7685
+2026-12-11 11:32:34,629 : ALL : Pearson = 0.7996,             Spearman = 0.7875
+2026-12-11 11:32:34,630 : ALL (weighted average) : Pearson = 0.7988,             Spearman = 0.7839
+2026-12-11 11:32:34,630 : ALL (average) : Pearson = 0.7995,             Spearman = 0.7900
+
+2026-12-11 11:32:34,640 : 
+
+***** Transfer task : SICKRelatedness*****
+
+
+2026-12-11 11:32:42,385 : train : pearson = 0.8038, spearman = 0.7271
+2026-12-11 11:32:43,282 : dev : pearson = 0.7935, spearman = 0.7442
+2026-12-11 11:32:50,970 : test : pearson = 0.7986, spearman = 0.7223
+2026-12-11 11:32:50,977 : ALL : Pearson = 0.8008,             Spearman = 0.7255
+2026-12-11 11:32:50,978 : ALL (weighted average) : Pearson = 0.8007,             Spearman = 0.7256
+2026-12-11 11:32:50,978 : ALL (average) : Pearson = 0.7986,             Spearman = 0.7312
+
+------ test ------
++-------+-------+-------+-------+-------+--------------+-----------------+-------+
+| STS12 | STS13 | STS14 | STS15 | STS16 | STSBenchmark | SICKRelatedness |  Avg. |
++-------+-------+-------+-------+-------+--------------+-----------------+-------+
+| 68.40 | 82.41 | 74.38 | 80.91 | 78.56 |    76.85     |      72.23      | 76.25 |
++-------+-------+-------+-------+-------+--------------+-----------------+-------+
++------+------+------+------+------+------+------+------+
+|  MR  |  CR  | SUBJ | MPQA | SST2 | TREC | MRPC | Avg. |
++------+------+------+------+------+------+------+------+
+| 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
++------+------+------+------+------+------+------+------+
+/AIClub_NAS/core_baotg/khang/cache/cs221_models/princeton-nlp/unsup-simcse-bert-base-uncased {"STS12": "68.40", "STS13": "82.41", "STS14": "74.38", "STS15": "80.91", "STS16": "78.56", "STSBenchmark": "76.85", "SICKRelatedness": "72.23", "Avg.": "76.25"}

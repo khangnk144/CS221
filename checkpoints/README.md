@@ -11,9 +11,9 @@ Model weights are **not stored in this git repository**. The trained checkpoints
 
 Only the runs that the report evaluates on test sets were trained with `keep_ckpt: true` (`code/configs/runs.json`):
 
-- **A02** – SimCSE-BERT
+- **A02** – λ = 0 control run (SimCSE loss, DiffCSE recipe), BERT
 - **A05** – DiffCSE-BERT
-- **D01** – SimCSE-RoBERTa
+- **D01** – λ = 0 control run (SimCSE loss, DiffCSE recipe), RoBERTa
 - **D02** – DiffCSE-RoBERTa
 - **D03** – DiffCSE-BERT, transfer config
 - **D04** – DiffCSE-RoBERTa, transfer config (used by the perturbation probe, PRB)
@@ -49,9 +49,9 @@ The table below was generated from the files on the training server by the scrip
 
 What each run is:
 
-- **A02**: SimCSE-BERT. bert-base-uncased, `--lambda_weight 0 --skip_rtd`, with BatchNorm, lr 7e-6. STS test avg 77.98.
+- **A02**: λ = 0 control run (SimCSE loss only) with DiffCSE's recipe: bert-base-uncased, `--lambda_weight 0 --skip_rtd`, with BatchNorm, lr 7e-6. Used as the λ = 0 / BatchNorm row of the ablations.
 - **A05**: DiffCSE-BERT. Generator distilbert-base-uncased, λ 0.005, mask 0.30, lr 7e-6. STS test avg 77.45.
-- **D01**: SimCSE-RoBERTa. roberta-base, lr 1e-5. STS test avg 76.90.
+- **D01**: λ = 0 control run with DiffCSE's recipe on roberta-base, lr 1e-5.
 - **D02**: DiffCSE-RoBERTa. Generator distilroberta-base, lr 1e-5, mask 0.20. STS test avg 75.97.
 - **D03**: DiffCSE-BERT with the paper's transfer configuration (lr 2e-6, mask 0.15, λ 0.05). STS test avg 74.45; transfer test avg 86.71.
 - **D04**: DiffCSE-RoBERTa with the transfer configuration (generator distilroberta-base, lr 3e-6, mask 0.15, λ 0.05, batch 128). STS test avg 76.63; its transfer test was not run.

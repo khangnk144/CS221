@@ -1,0 +1,185 @@
+{
+  "dataset": "stsb_test",
+  "n_pairs": 1379,
+  "definition": "Token Jaccard = |A n B| / |A u B| over sets of lowercased \\w+ tokens (Python re, Unicode). STS-B test split into equal-count bins (quantiles) of Jaccard.",
+  "jaccard_edges": [
+    0.0,
+    0.3333333333333333,
+    0.5,
+    1.0
+  ],
+  "models": [
+    "simcse_bert_pub",
+    "diffcse_bert_pub",
+    "simcse_bert_A02",
+    "diffcse_bert_A05",
+    "simcse_roberta_pub",
+    "diffcse_roberta_pub",
+    "simcse_roberta_D01",
+    "diffcse_roberta_D02"
+  ],
+  "bins": [
+    {
+      "bucket": "bin0 [0.000, 0.333]",
+      "n_pairs": 447,
+      "gold_mean": 1.6216577181208056,
+      "spearman": {
+        "simcse_bert_pub": 76.45260910898249,
+        "diffcse_bert_pub": 79.54672121561796,
+        "simcse_bert_A02": 78.77767784888933,
+        "diffcse_bert_A05": 79.3597873817117,
+        "simcse_roberta_pub": 79.97096802338307,
+        "diffcse_roberta_pub": 80.41413059437004,
+        "simcse_roberta_D01": 77.93427875312962,
+        "diffcse_roberta_D02": 76.9265005293787
+      },
+      "pair_diffs": [
+        {
+          "pair": "bert_oursD_vs_pubS",
+          "diff": 2.9071782727292117,
+          "ci_low": -0.014306475567723877,
+          "ci_high": 6.113999943063996,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.026,
+          "nan_reps": 0
+        },
+        {
+          "pair": "roberta_oursD_vs_pubS",
+          "diff": -3.0444674940043654,
+          "ci_low": -5.847311807517128,
+          "ci_high": -0.6181276369250766,
+          "excludes_zero": true,
+          "frac_reps_diff_le_0": 0.997,
+          "nan_reps": 0
+        }
+      ],
+      "jaccard_mean": 0.21603077579070631,
+      "spearman_jaccard_gold": 33.07449894725902
+    },
+    {
+      "bucket": "bin1 [0.333, 0.500]",
+      "n_pairs": 458,
+      "gold_mean": 2.581006550218341,
+      "spearman": {
+        "simcse_bert_pub": 62.74913268259831,
+        "diffcse_bert_pub": 67.45730051644851,
+        "simcse_bert_A02": 67.63105310091636,
+        "diffcse_bert_A05": 66.67205865970934,
+        "simcse_roberta_pub": 68.77963504520596,
+        "diffcse_roberta_pub": 72.5602531340556,
+        "simcse_roberta_D01": 70.93856234568892,
+        "diffcse_roberta_D02": 67.68675048842925
+      },
+      "pair_diffs": [
+        {
+          "pair": "bert_oursD_vs_pubS",
+          "diff": 3.922925977111028,
+          "ci_low": 0.05047947079504976,
+          "ci_high": 7.639180202490135,
+          "excludes_zero": true,
+          "frac_reps_diff_le_0": 0.024,
+          "nan_reps": 0
+        },
+        {
+          "pair": "roberta_oursD_vs_pubS",
+          "diff": -1.0928845567767098,
+          "ci_low": -3.730383546901852,
+          "ci_high": 1.5784261887861768,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.778,
+          "nan_reps": 0
+        }
+      ],
+      "jaccard_mean": 0.3918405486414083,
+      "spearman_jaccard_gold": 16.827419840742667
+    },
+    {
+      "bucket": "bin2 [0.500, 1.000]",
+      "n_pairs": 474,
+      "gold_mean": 3.563997890295359,
+      "spearman": {
+        "simcse_bert_pub": 60.621122185348156,
+        "diffcse_bert_pub": 68.77381236020892,
+        "simcse_bert_A02": 65.30220297086025,
+        "diffcse_bert_A05": 65.34858950200646,
+        "simcse_roberta_pub": 69.41113796145206,
+        "diffcse_roberta_pub": 72.95711171291256,
+        "simcse_roberta_D01": 69.24359899550777,
+        "diffcse_roberta_D02": 68.15099315403894
+      },
+      "pair_diffs": [
+        {
+          "pair": "bert_oursD_vs_pubS",
+          "diff": 4.727467316658306,
+          "ci_low": 1.2971273028721364,
+          "ci_high": 8.36889667565186,
+          "excludes_zero": true,
+          "frac_reps_diff_le_0": 0.005,
+          "nan_reps": 0
+        },
+        {
+          "pair": "roberta_oursD_vs_pubS",
+          "diff": -1.2601448074131127,
+          "ci_low": -4.086925269066162,
+          "ci_high": 1.4849928406318624,
+          "excludes_zero": false,
+          "frac_reps_diff_le_0": 0.83,
+          "nan_reps": 0
+        }
+      ],
+      "jaccard_mean": 0.6151378689499155,
+      "spearman_jaccard_gold": 30.502179751427054
+    }
+  ],
+  "spearman_jaccard_gold_all": 56.48493262405997,
+  "all_pairs_spearman": {
+    "simcse_bert_pub": 76.85349386294106,
+    "diffcse_bert_pub": 80.59050018252253,
+    "simcse_bert_A02": 80.03148085275906,
+    "diffcse_bert_A05": 79.6814595298127,
+    "simcse_roberta_pub": 80.21804817374966,
+    "diffcse_roberta_pub": 82.37988363367688,
+    "simcse_roberta_D01": 80.51407412620061,
+    "diffcse_roberta_D02": 79.17566359943316
+  },
+  "gold_bins": [
+    "[0, 1)",
+    "[1, 2)",
+    "[2, 3)",
+    "[3, 4)",
+    "[4, 5]"
+  ],
+  "crosstab_bin_x_gold": [
+    [
+      163,
+      96,
+      92,
+      73,
+      23
+    ],
+    [
+      66,
+      67,
+      107,
+      125,
+      93
+    ],
+    [
+      14,
+      35,
+      66,
+      137,
+      222
+    ]
+  ],
+  "key": {
+    "config_sha256": "e738f1ad35dfd0b88a21e03117ac52f75bbd55978e189acdd12dd3157e2708bc",
+    "script_sha256": "55498f7f50c8dc0ec94039941af1c32a4b22b2dafef4663ab46e74d966ab54f5"
+  },
+  "config": "/AIClub_NAS/WorkingSpace/Personal/core_baotg/khang/CS221/code/configs/analysis_ours_vs_public_simcse.json",
+  "code": {
+    "commit": "9aa83ea988da6cf154b6079ad9344c58c23794d8",
+    "dirty": true
+  },
+  "utc_time": "2026-12-11T11:12:43+00:00"
+}
